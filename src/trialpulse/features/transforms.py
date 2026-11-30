@@ -1,4 +1,4 @@
-"""Transforms fitted per walk-forward origin (CLAUDE.md Section 6: "Fitted transforms are
+"""Transforms fitted per walk-forward origin (SPEC.md Section 6: "Fitted transforms are
 fit on each origin's training rows only").
 
 Two things in the feature set are estimated from data and are therefore fitted once per

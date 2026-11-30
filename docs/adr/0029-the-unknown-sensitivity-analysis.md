@@ -2,7 +2,7 @@
 
 - Date: 2026-10-21
 - Status: **Accepted.** Approved by Aakrisht in the review of the Step 10 follow-up and the pre-registration draft on 2026-10-21 ("Section 5.1: the UNKNOWN sensitivity analysis is approved as proposed").
-- Refines CLAUDE.md Section 6 ("A sensitivity analysis treats UNKNOWN as an early stop") as amended by ADR 0014.
+- Refines SPEC.md Section 6 ("A sensitivity analysis treats UNKNOWN as an early stop") as amended by ADR 0014.
 
 ## Context
 

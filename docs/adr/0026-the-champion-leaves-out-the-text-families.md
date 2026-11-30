@@ -2,7 +2,7 @@
 
 - Date: 2026-10-19
 - Status: **Accepted.** Decided by Aakrisht in the review of Step 10 on 2026-10-19: "M4 from here on is the full model without the text families; the text families stay in the report as an ablation and leave the production pipeline. The declared selection rule then picks the new M4." Decisions 3 to 5 are how Claude built it; they are flagged in the report of the follow-up.
-- Changes CLAUDE.md Section 9 (M4 is no longer "all feature families"), Section 8 (the text families are computed for an ablation only), Section 13 (the drivers shown with a prediction are named features), ADR 0019 (where the text components are used) and ADR 0024 (the rungs of the ablation).
+- Changes SPEC.md Section 9 (M4 is no longer "all feature families"), Section 8 (the text families are computed for an ablation only), Section 13 (the drivers shown with a prediction are named features), ADR 0019 (where the text components are used) and ADR 0024 (the rungs of the ablation).
 
 ## Context
 
@@ -25,6 +25,6 @@ On the development origins of Step 10 the ablation of M4 added the text families
 
 ## Consequences
 
-- CLAUDE.md gains through the Amendments: "ADR 0026, the champion leaves out the text families: M4 is the discrete-time LightGBM on every feature family but text (54 features) and the champion candidate; the text families are the ablation rung m4-text and leave the production pipeline (Steps 13 and 14 compute no text feature); M4 keeps the settings tuned in Step 10; M1 is unchanged."
+- SPEC.md gains through the Amendments: "ADR 0026, the champion leaves out the text families: M4 is the discrete-time LightGBM on every feature family but text (54 features) and the champion candidate; the text families are the ablation rung m4-text and leave the production pipeline (Steps 13 and 14 compute no text feature); M4 keeps the settings tuned in Step 10; M1 is unchanged."
 - The SHAP drivers of Step 12 and the API of Step 15 show named features only.
 - Step 11 evaluates M4 as defined here; `m4-text` may be run there as a declared secondary comparison.

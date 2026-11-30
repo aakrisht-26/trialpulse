@@ -1,4 +1,4 @@
-"""Choosing the settings of M2, M3 and M4 (CLAUDE.md Section 9).
+"""Choosing the settings of M2, M3 and M4 (SPEC.md Section 9).
 
     uv run python -m trialpulse.models.tuning --model m4
 

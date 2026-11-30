@@ -1,4 +1,4 @@
-"""Landmarks and the point-in-time population (CLAUDE.md Section 6, ADRs 0013 and 0014).
+"""Landmarks and the point-in-time population (SPEC.md Section 6, ADRs 0013 and 0014).
 
 For every trial first posted on or after the population's first date, interventional in at
 least one version and without a status reversal, the candidate landmarks are L_k = t0 + 6k

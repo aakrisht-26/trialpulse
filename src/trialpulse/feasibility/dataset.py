@@ -56,7 +56,7 @@ FIELD_NAME_FRAGMENTS: dict[str, tuple[str, ...]] = {
     "arm_count": ("arm", "group"),
     "locations": ("location", "site", "facilit", "countr", "city"),
 }
-# Columns that can hold a person's name or contact details (CLAUDE.md Section 2). Their
+# Columns that can hold a person's name or contact details (SPEC.md Section 2). Their
 # values are never read by the spike; Step 3 drops them at ingestion.
 PERSONAL_DATA_PATTERN = r"investigator|old_name_title|contact|official_name|email|phone"
 PER_VERSION_LIST_FIELDS: tuple[str, ...] = (

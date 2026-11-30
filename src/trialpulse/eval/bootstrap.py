@@ -1,4 +1,4 @@
-"""Cluster bootstrap confidence intervals (CLAUDE.md Section 6: resample trials).
+"""Cluster bootstrap confidence intervals (SPEC.md Section 6: resample trials).
 
 A trial can contribute several landmark rows, and those rows are not independent.
 Resampling whole trials keeps each trial's rows together, so the intervals reflect the

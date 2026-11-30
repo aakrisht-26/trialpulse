@@ -1,4 +1,4 @@
-"""Competition as of the landmark (CLAUDE.md Section 8, ADR 0007).
+"""Competition as of the landmark (SPEC.md Section 8, ADR 0007).
 
 The number of interventional trials in the registry that are open on the landmark day, from
 every trial's status history. A record counts as open from the post date of a version with

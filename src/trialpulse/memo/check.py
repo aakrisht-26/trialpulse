@@ -31,7 +31,7 @@ A memo passes only if all of these hold (the reason codes in brackets):
   number goes through the number rule (change A);
 - [comparison] no multiplier or ratio words ("doubled", "twice", "3 times", "x times", "2x",
   "twofold"), so no comparison the payload does not hold (change A);
-- [banned_language] none of CLAUDE.md Section 2's forbidden claims: outcome claims ("fail",
+- [banned_language] none of SPEC.md Section 2's forbidden claims: outcome claims ("fail",
   "will stop", and since memo_v3 "was terminated", "has stopped", "likely to end"), efficacy
   or safety claims, advice to patients, certainty words; the word rules read a snake_case
   token as words ("the_trial_will_fail"), while the number rule skips feature names;

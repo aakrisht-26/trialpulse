@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 15 decision 3: option a).
-- Refines CLAUDE.md Section 13 (`/v1/model`) and guidance item 24.
+- Refines SPEC.md Section 13 (`/v1/model`) and guidance item 24.
 
 ## Decision
 

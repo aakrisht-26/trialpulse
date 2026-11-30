@@ -1,6 +1,6 @@
 # Labeling guide: why trials stop
 
-This guide defines the eight labels used for the `why_stopped` text of early stops (TERMINATED or WITHDRAWN). It is the standard for the gold set, which holds reference labels from an adjudicated model panel (ADR 0010), and for the LLM prompt in Step 6. The label set and the operational and scientific groups are fixed in CLAUDE.md Section 11 and `config/project.yaml`.
+This guide defines the eight labels used for the `why_stopped` text of early stops (TERMINATED or WITHDRAWN). It is the standard for the gold set, which holds reference labels from an adjudicated model panel (ADR 0010), and for the LLM prompt in Step 6. The label set and the operational and scientific groups are fixed in SPEC.md Section 11 and `config/project.yaml`.
 
 Research demo. Not medical advice. Not for patient decision-making.
 

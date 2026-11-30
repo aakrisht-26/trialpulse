@@ -1,4 +1,4 @@
-# CLAUDE.md: TrialPulse, a Dynamic Clinical Trial Risk Engine
+# SPEC.md: TrialPulse, a Dynamic Clinical Trial Risk Engine
 
 ## 1. What this project is
 
@@ -249,7 +249,7 @@ Supporting pieces:
 
 ```
 trialpulse/
-  CLAUDE.md
+  SPEC.md
   README.md
   LICENSE
   pyproject.toml

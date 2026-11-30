@@ -2,7 +2,7 @@
 
 - Date: 2026-10-07
 - Status: **Accepted** by Aakrisht on 2026-10-07 (Step 5 review, open question 1): "estimate the IPCW censoring weights separately by sponsor class as the primary method, and keep the single curve as the sensitivity check." The rule for small classes (decision 2) and the tie convention (decision 5) were **accepted on 2026-10-07** in his review of the follow-up: "Decide the small-class groups once per origin on all evaluation rows and reuse them at every landmark index. The 200-row threshold is approved", and "events first at tied times in the censoring curve".
-- Changes CLAUDE.md Section 6 ("Metrics") and the Step 8 harness. Replaces the note logged for Step 11 in the Step 8 review ("a sensitivity check that estimates the censoring weights separately by sponsor class").
+- Changes SPEC.md Section 6 ("Metrics") and the Step 8 harness. Replaces the note logged for Step 11 in the Step 8 review ("a sensitivity check that estimates the censoring weights separately by sponsor class").
 
 ## Context
 

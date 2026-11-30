@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 14 decisions 1 and 4: Option 3, compact rows with the export adapter).
-- Refines CLAUDE.md Section 12 (what the live tables hold) and Step 14. Replaces the live tables of Step 3 (Alembic revision 0001) with compact ones. No locked definition, feature or result changes.
+- Refines SPEC.md Section 12 (what the live tables hold) and Step 14. Replaces the live tables of Step 3 (Alembic revision 0001) with compact ones. No locked definition, feature or result changes.
 
 ## Context
 

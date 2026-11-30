@@ -1,4 +1,4 @@
-"""Text normalization shared by the offline and live paths (CLAUDE.md Section 2, Step 3).
+"""Text normalization shared by the offline and live paths (SPEC.md Section 2, Step 3).
 
 The two sources store the same registry text in different markup. The history dataset holds
 most long texts as HTML (`<p>`, `<ul><li>`, entities such as `&gt;` and `&#x27;`), some as

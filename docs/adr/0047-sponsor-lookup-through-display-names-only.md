@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 15 decision 2: option a).
-- Refines CLAUDE.md Section 13 (`/v1/sponsors/{name}/portfolio`) and ADR 0044.
+- Refines SPEC.md Section 13 (`/v1/sponsors/{name}/portfolio`) and ADR 0044.
 
 ## Context
 

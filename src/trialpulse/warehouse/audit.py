@@ -1,4 +1,4 @@
-"""Data audit, part 1 (CLAUDE.md Step 3): docs/data_audit.md, generated from the warehouse.
+"""Data audit, part 1 (SPEC.md Step 3): docs/data_audit.md, generated from the warehouse.
 
 Reports duplicates, version order and post dates, impossible dates, enum drift, status
 reversals, schema drift, text normalization, personal-data handling and validation. It gives
@@ -201,7 +201,7 @@ def _order_section(con: duckdb.DuckDBPyConnection, cutoff: str) -> list[str]:
     return [
         "## Version order and post dates",
         "",
-        "The version clock is `last_update_post_date` (CLAUDE.md Section 6): the state at time "
+        "The version clock is `last_update_post_date` (SPEC.md Section 6): the state at time "
         "t is the latest version posted on or before t.",
         "",
         *_table(
@@ -346,7 +346,7 @@ def _reversal_section(con: duckdb.DuckDBPyConnection, cfg: ProjectConfig) -> lis
         "## Status reversals",
         "",
         "For each trial, the first version with a terminal status (TERMINATED, WITHDRAWN or "
-        "COMPLETED), and what later versions show. CLAUDE.md Section 6 excludes a trial from "
+        "COMPLETED), and what later versions show. SPEC.md Section 6 excludes a trial from "
         "training and evaluation when a terminal status is later replaced by an open one; Step "
         "4 applies that rule. Counts are trials, all study types and years.",
         "",

@@ -1,9 +1,9 @@
-"""The numbers behind docs/eda.md (CLAUDE.md Step 5).
+"""The numbers behind docs/eda.md (SPEC.md Step 5).
 
 Every function returns plain rows (lists of dicts) or arrays; `document.py` turns them into
 tables and `charts.py` into figures.
 
-Two rules decide what may inform modeling (CLAUDE.md Section 10):
+Two rules decide what may inform modeling (SPEC.md Section 10):
 
 - **Modeling-relevant analysis reads nothing dated on or after 2018-01-01.** Its tables
   (`landmarks` and `outcomes`) are the cohort as it would have been built on that date
@@ -104,7 +104,7 @@ class Sources:
     reasons: Path | None = None  # the final reason labels of Step 6, when they exist
 
 
-# The reason labels of Step 6 (CLAUDE.md Section 11), in the taxonomy's order.
+# The reason labels of Step 6 (SPEC.md Section 11), in the taxonomy's order.
 REASON_LABELS: tuple[str, ...] = (
     "accrual", "business", "funding", "administrative", "covid19", "safety", "efficacy", "other",
 )  # fmt: skip

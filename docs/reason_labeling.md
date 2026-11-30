@@ -57,7 +57,7 @@ Confusion matrix (rows: reference label, columns: LLM label):
 | efficacy | 1 | 0 | 0 | 0 | 1 | 2 | 17 | 1 |
 | other | 3 | 3 | 0 | 7 | 0 | 0 | 3 | 50 |
 
-The largest confusion is reference `other` labeled `administrative` (7 texts). Efficacy is the weakest label (F1 0.756 on 22 texts), which fits CLAUDE.md Section 2: headline claims focus on operational stops.
+The largest confusion is reference `other` labeled `administrative` (7 texts). Efficacy is the weakest label (F1 0.756 on 22 texts), which fits SPEC.md Section 2: headline claims focus on operational stops.
 
 ## The 10,000-text LLM sample
 
@@ -75,7 +75,7 @@ TF-IDF (word 1- and 2-grams, character 3- to 5-grams) plus logistic regression, 
 
 Expected refusals in these commands (for example a test split already scored, a provisional model sent to test scoring, or a wrong API key) print one `refused:` line and exit with code 2. A labeling run stopped by the daily limit or a provider outage saves its labels, prints its summary and one `stopped:` line, and exits with code 4.
 
-The commands that made the final model and labels (`distill` with no flag also trains, as in the CLAUDE.md Step 6 verify list; the test scoring is refused a second time):
+The commands that made the final model and labels (`distill` with no flag also trains, as in the SPEC.md Step 6 verify list; the test scoring is refused a second time):
 
 ```powershell
 uv run python -m trialpulse.nlp.distill --train

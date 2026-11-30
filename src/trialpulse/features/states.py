@@ -1,4 +1,4 @@
-"""What the registry showed at a landmark (CLAUDE.md Section 8, rule 1).
+"""What the registry showed at a landmark (SPEC.md Section 8, rule 1).
 
 Everything here follows one rule: **a feature at landmark L reads only versions posted on
 or before L.** The state at L is the latest such version (the higher version number when

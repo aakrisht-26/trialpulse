@@ -3,7 +3,7 @@
 Two kinds of configuration are kept apart on purpose:
 
 - ProjectConfig holds the locked definitions and tunable constants from
-  CLAUDE.md Section 6. It is read only from config/project.yaml, which is
+  SPEC.md Section 6. It is read only from config/project.yaml, which is
   version controlled, so a commit fully determines the constants a run used.
   Environment variables and .env files cannot override it, so a stray shell
   variable can never silently change a locked definition.
@@ -57,7 +57,7 @@ class _Section(BaseModel):
 
 
 class DatasetConfig(_Section):
-    """The version-history dataset on Hugging Face (CLAUDE.md Section 7)."""
+    """The version-history dataset on Hugging Face (SPEC.md Section 7)."""
 
     repo_id: str
     config_name: str
@@ -171,7 +171,7 @@ class EvaluationConfig(_Section):
 
 
 class FeatureConfig(_Section):
-    """Constants of the point-in-time features (CLAUDE.md Section 8)."""
+    """Constants of the point-in-time features (SPEC.md Section 8)."""
 
     recent_versions_months: PositiveInt
     sponsor_prior_weight: PositiveInt
@@ -183,7 +183,7 @@ class FeatureConfig(_Section):
 
 
 class TuningConfig(_Section):
-    """The tuning budget (CLAUDE.md Section 9)."""
+    """The tuning budget (SPEC.md Section 9)."""
 
     n_trials: PositiveInt
     trial_sample_share: float = Field(gt=0.0, le=1.0)
@@ -271,7 +271,7 @@ class AlertsConfig(_Section):
 
 
 class ProjectConfig(BaseSettings):
-    """Locked definitions and tunable constants (CLAUDE.md Section 6).
+    """Locked definitions and tunable constants (SPEC.md Section 6).
 
     Build it with load_project_config(). The class derives from BaseSettings only
     so that the pydantic-settings YAML source can read into it. Environment and

@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 14 decision 5, his reading of rule 2 confirmed).
-- Changes CLAUDE.md Section 12 (the bootstrap), Section 14 (where the retrain and the promotion gate run) and Step 17 (`retrain.yml`, its verify and acceptance).
+- Changes SPEC.md Section 12 (the bootstrap), Section 14 (where the retrain and the promotion gate run) and Step 17 (`retrain.yml`, its verify and acceptance).
 
 ## Context
 

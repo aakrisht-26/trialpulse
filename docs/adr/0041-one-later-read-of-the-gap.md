@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 14 decision 6: Gap (b)). His access to `anamnesis-data/clinical_trials_history` is approved.
-- Adds a second, one-time offline source to CLAUDE.md Section 7 item 1, for the bootstrap only. Refines Section 12 ("Bootstrap").
+- Adds a second, one-time offline source to SPEC.md Section 7 item 1, for the bootstrap only. Refines Section 12 ("Bootstrap").
 
 ## Context
 

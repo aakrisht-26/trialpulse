@@ -1,4 +1,4 @@
-"""Training-serving parity (CLAUDE.md Step 13): on a historical date, score(as_of_date) with
+"""Training-serving parity (SPEC.md Step 13): on a historical date, score(as_of_date) with
 a development origin's champion reproduces the evaluation harness's saved scores of the
 landmark rows dated that day. Runs on the real data and the cached development model
 (written by `uv run python -m trialpulse.scoring.checks`); skipped where they are missing.

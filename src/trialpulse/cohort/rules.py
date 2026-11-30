@@ -1,4 +1,4 @@
-"""The rules the cohort is built from, in one place (CLAUDE.md Section 6, ADRs 0013 and 0014).
+"""The rules the cohort is built from, in one place (SPEC.md Section 6, ADRs 0013 and 0014).
 
 - **Submitted status.** The registry computes UNKNOWN; no sponsor submits it. Where a
   version shows UNKNOWN, its submitted status is `last_known_status` (ADR 0014).

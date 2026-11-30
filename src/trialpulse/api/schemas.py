@@ -1,4 +1,4 @@
-"""Response models of the API (CLAUDE.md Section 13). Every response carries the notice, the
+"""Response models of the API (SPEC.md Section 13). Every response carries the notice, the
 ADR 0008 attribution and the data-as-of date (`Envelope`)."""
 
 import datetime as dt

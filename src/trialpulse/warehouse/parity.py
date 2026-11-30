@@ -39,7 +39,7 @@ from trialpulse.warehouse.build import WAREHOUSE_PATH
 
 STUDIES_URL = "https://clinicaltrials.gov/api/v2/studies"
 PAGE_SIZE = 1000  # the API's maximum
-SECONDS_BETWEEN_REQUESTS = 1.5  # at most 40 requests per minute (CLAUDE.md Section 7)
+SECONDS_BETWEEN_REQUESTS = 1.5  # at most 40 requests per minute (SPEC.md Section 7)
 COMPARED: tuple[str, ...] = tuple(
     c for c in CANONICAL_COLUMNS if c not in ("nct_version", "source")
 )

@@ -48,7 +48,7 @@ from trialpulse.models.discrete_time import (
     DiscreteTimeBoosting,
 )
 
-TOP = 5  # drivers stored with each prediction (CLAUDE.md Section 13)
+TOP = 5  # drivers stored with each prediction (SPEC.md Section 13)
 PROBE_ROWS = 16  # rows of each call checked against the full pass (ADR 0035)
 PROBE_TOLERANCE = 1e-9
 

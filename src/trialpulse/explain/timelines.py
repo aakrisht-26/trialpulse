@@ -66,7 +66,7 @@ class Timeline:
     sponsor_class: str = ""
     updates: list[Update] = field(default_factory=list)
     updates_not_listed: int = 0
-    first_post: dt.date | None = None  # t0, from the record (CLAUDE.md Section 6)
+    first_post: dt.date | None = None  # t0, from the record (SPEC.md Section 6)
 
 
 def outcome_kind(event: int, event_date: dt.date, cutoff: dt.date) -> str | None:

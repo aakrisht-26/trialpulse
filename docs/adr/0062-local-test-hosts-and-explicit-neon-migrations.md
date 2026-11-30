@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (review of Steps 14 to 16, finding 10).
-- Refines CLAUDE.md Section 17 (DATABASE_URL and NEON_DATABASE_URL) and ADR 0045 (migrations run by hand).
+- Refines SPEC.md Section 17 (DATABASE_URL and NEON_DATABASE_URL) and ADR 0045 (migrations run by hand).
 
 ## Context
 

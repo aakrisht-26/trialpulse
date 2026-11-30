@@ -1,6 +1,6 @@
 # Interview guide: TrialPulse
 
-For placement interviews. Plain English, every claim backed by the repository's documents; every number on the numbers sheet at the end is copied from the file and line it cites (line numbers as of 2026-11-17). Positioning (CLAUDE.md Section 2): operational early-stop risk of trial portfolios, never whether a treatment works; research demo, not medical advice.
+For placement interviews. Plain English, every claim backed by the repository's documents; every number on the numbers sheet at the end is copied from the file and line it cites (line numbers as of 2026-11-17). Positioning (SPEC.md Section 2): operational early-stop risk of trial portfolios, never whether a treatment works; research demo, not medical advice.
 
 ## The 2-minute pitch
 
@@ -30,7 +30,7 @@ Then I made it live: a daily GitHub Actions job pulls changed records from the o
 
 1. **Why is an AUC around 0.72 useful?** Early stops are rare (a few percent within 12 months), so ranking is what a portfolio team needs: the top tenth of predicted risk held about three times the average early-stop rate (lift at 10% of 3.23 and 3.06 on the locked origins). It is a triage tool for operations, not a decision rule, and the documents say so.
 
-2. **Why not a random survival forest?** The library forests do not handle competing risks; a comparison that ignores completion as a competing event would be biased, so they were excluded rather than compared unfairly (CLAUDE.md Section 9).
+2. **Why not a random survival forest?** The library forests do not handle competing risks; a comparison that ignores completion as a competing event would be biased, so they were excluded rather than compared unfairly (SPEC.md Section 9).
 
 3. **What leaks, and how did you prevent it?** The current record: after a stop, status, dates and enrollment are rewritten. Prevention: every feature from versions posted by the landmark only, outcomes from the version history, training labels as of each walk-forward origin, transforms fitted on training rows only, a future-perturbation leakage test, and a test lock.
 

@@ -1,4 +1,4 @@
-"""The test lock (CLAUDE.md Section 10, ADR 0004, ADR 0009).
+"""The test lock (SPEC.md Section 10, ADR 0004, ADR 0009).
 
 Locked origins (roles "test" and "stress") are evaluated only when every condition holds:
 

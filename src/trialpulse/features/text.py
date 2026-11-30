@@ -1,4 +1,4 @@
-"""Text features (CLAUDE.md Section 8, text family; ADR 0019).
+"""Text features (SPEC.md Section 8, text family; ADR 0019).
 
 **Eligibility statistics.** Texts are stored in one canonical form (ADR 0012): one line per
 paragraph or list item. The exclusion criteria start at the first line that holds the words

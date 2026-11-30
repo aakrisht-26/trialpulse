@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 16 decision 4: option a).
-- Refines CLAUDE.md Section 13, ADR 0034 and guidance item 24 (flagged scores ran above the observed risk in development).
+- Refines SPEC.md Section 13, ADR 0034 and guidance item 24 (flagged scores ran above the observed risk in development).
 
 ## Context
 

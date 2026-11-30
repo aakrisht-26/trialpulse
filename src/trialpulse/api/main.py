@@ -1,4 +1,4 @@
-"""The read-only API of CLAUDE.md Section 13 (Step 15, ADRs 0046 to 0051).
+"""The read-only API of SPEC.md Section 13 (Step 15, ADRs 0046 to 0051).
 
     uvicorn trialpulse.api.main:app
 
@@ -41,7 +41,7 @@ NCT = r"^NCT\d{8}$"
 FLAG = "outside the validated range"
 REASON_TEXT = {
     "reversal": "A terminal status was later replaced by an open one; such trials are not scored "
-    "(CLAUDE.md Section 6).",
+    "(SPEC.md Section 6).",
     "beyond_120_months": "Registered 120 months or more ago: beyond every trial the model was "
     "trained or checked on.",
     "band_not_validated": "Registered in an age band whose development check failed (ADR 0034).",

@@ -1,4 +1,4 @@
-"""Experiment tracking with MLflow (CLAUDE.md Step 9 and Section 15).
+"""Experiment tracking with MLflow (SPEC.md Step 9 and Section 15).
 
 Every model run is logged with the git commit it ran from, the dataset revision, the
 configuration, its metrics and its result files.

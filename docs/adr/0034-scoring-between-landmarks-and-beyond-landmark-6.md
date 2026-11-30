@@ -2,7 +2,7 @@
 
 - Date: 2026-10-27
 - Status: **Accepted.** Decided by Aakrisht in the review of the Step 12 follow-ups on 2026-10-27 (questions 1 and 2 of his rule 1 for Step 13). Committed before any measurement of the two checks below.
-- Refines CLAUDE.md Sections 6, 8, 12 and 13 for the served scores (Steps 13 to 17). Amends ADR 0021 item 8 (the recent-versions window) for rows off the landmark grid. The registered results (`docs/results.md`) cover landmark rows only and are not touched.
+- Refines SPEC.md Sections 6, 8, 12 and 13 for the served scores (Steps 13 to 17). Amends ADR 0021 item 8 (the recent-versions window) for rows off the landmark grid. The registered results (`docs/results.md`) cover landmark rows only and are not touched.
 
 ## Context
 

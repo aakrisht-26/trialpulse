@@ -1,4 +1,4 @@
-"""M1, the static classifier at registration (CLAUDE.md Section 9), on simulated rows."""
+"""M1, the static classifier at registration (SPEC.md Section 9), on simulated rows."""
 
 import datetime as dt
 from typing import Any

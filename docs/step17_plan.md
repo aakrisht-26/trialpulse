@@ -1,6 +1,6 @@
 # Step 17 plan: monitoring, retraining and replay (proposal)
 
-Status: a proposal for Aakrisht's review, written 2026-11-10. Nothing in it is built. It follows Section 14 and Step 17 of CLAUDE.md, as amended by ADRs 0032 (calibration after the locked test), 0039 (grades as aggregates, replay rows on the laptop), 0040 (the dataset stays on the laptop; retrain and gate on the laptop) and 0053 (the Model health page before monitoring). The numbered decisions at the end are his.
+Status: a proposal for Aakrisht's review, written 2026-11-10. Nothing in it is built. It follows Section 14 and Step 17 of SPEC.md, as amended by ADRs 0032 (calibration after the locked test), 0039 (grades as aggregates, replay rows on the laptop), 0040 (the dataset stays on the laptop; retrain and gate on the laptop) and 0053 (the Model health page before monitoring). The numbered decisions at the end are his.
 
 ## Where things stand
 

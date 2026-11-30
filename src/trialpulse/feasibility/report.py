@@ -183,7 +183,7 @@ def _part_a(r: Mapping[str, Any]) -> list[str]:
         if others:
             line += (
                 f" Only `core` is used. Adopting {', '.join(f'`{c}`' for c in others)} would "
-                "need an ADR (CLAUDE.md Section 7)."
+                "need an ADR (SPEC.md Section 7)."
             )
         lines.append(line)
     return lines
@@ -259,7 +259,7 @@ def _per_version_columns(r: Mapping[str, Any] | None) -> list[str]:
     if personal or in_text:
         lines += [
             "",
-            f"Personal data (CLAUDE.md Section 2): core holds {len(personal)} columns that name "
+            f"Personal data (SPEC.md Section 2): core holds {len(personal)} columns that name "
             f"a person ({', '.join(f'`{c}`' for c in personal)}). Beyond them, person names and "
             "contact details also appear inside other columns. Counts over each trial's latest "
             "version (no value was read out, and this report shows none):",

@@ -1,4 +1,4 @@
-"""The daily job of the live system (CLAUDE.md Step 14, Section 12, ADR 0045).
+"""The daily job of the live system (SPEC.md Step 14, Section 12, ADR 0045).
 
     uv run python -m trialpulse.live.daily --target local
     uv run python -m trialpulse.live.daily --target neon --bundle data/scoring/champion

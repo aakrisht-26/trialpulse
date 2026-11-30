@@ -1,6 +1,6 @@
 # Resume bullets
 
-Bullets chosen by Aakrisht on 2026-11-17 for a data science or machine learning engineering resume. Each number is rounded on purpose from the source line cited in the comment under its bullet (line numbers as of 2026-11-17). The positioning follows CLAUDE.md Section 2: operational early-stop risk of trial portfolios, never treatment efficacy.
+Bullets chosen by Aakrisht on 2026-11-17 for a data science or machine learning engineering resume. Each number is rounded on purpose from the source line cited in the comment under its bullet (line numbers as of 2026-11-17). The positioning follows SPEC.md Section 2: operational early-stop risk of trial portfolios, never treatment efficacy.
 
 - Built TrialPulse, an end-to-end risk engine that estimates each open clinical trial's probability of stopping early within 12 and 24 months, rebuilding trials point in time from 4.4M registry versions of about 605K trials to prevent data leakage.
   <!-- 4.4M from 4,444,542 versions and about 605K from 604,583 trials (rounded to the nearest thousand): docs/progress.md line 445 (Step 3, the warehouse). -->

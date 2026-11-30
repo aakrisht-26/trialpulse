@@ -1,4 +1,4 @@
-"""The served champion's bundle on disk: its files and how it is loaded (CLAUDE.md Step 13).
+"""The served champion's bundle on disk: its files and how it is loaded (SPEC.md Step 13).
 Nothing here reads the dataset, so the daily job loads the champion with it (ADR 0040);
 `trialpulse.scoring.champion` fits and registers it.
 """

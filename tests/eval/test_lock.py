@@ -20,7 +20,7 @@ STEP1_STUB = (
     "# Pre-registration\n\n"
     "Status: not yet registered. Hypotheses with numeric predictions, acceptable ranges and "
     "empty results blocks are drafted and committed in Step 11, before the test lock is "
-    "opened (CLAUDE.md Section 10).\n"
+    "opened (SPEC.md Section 10).\n"
 )
 COMPLETE = (
     "# Pre-registration\n\n"

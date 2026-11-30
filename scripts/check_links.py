@@ -1,4 +1,4 @@
-"""Check the links of README.md, CLAUDE.md and docs/ (Step 18).
+"""Check the links of README.md, SPEC.md and docs/ (Step 18).
 
     uv run python scripts/check_links.py              (offline: relative links and anchors)
     uv run python scripts/check_links.py --external   (also each external link, by hand)
@@ -37,7 +37,7 @@ class Broken:
 
 
 def documents(root: Path = ROOT) -> list[Path]:
-    found = [root / "README.md", root / "CLAUDE.md", root / "CHANGELOG.md"]
+    found = [root / "README.md", root / "SPEC.md", root / "CHANGELOG.md"]
     found += sorted((root / "docs").rglob("*.md"))
     return [p for p in found if p.is_file()]
 

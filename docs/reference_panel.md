@@ -45,7 +45,7 @@ Read exactly two files, and nothing else:
 2. E:\trialpulse\data\nlp\panel\inputs\<batch file> : 100 items, each an opaque id and a why_stopped text.
 
 Rules for this task:
-- Do not open, list or search any other file or folder. In particular do not read anything else under data\, and do not read docs\progress.md, labels\, src\ or tests\. Do not use git, the web or any other tool to learn about the trials. Do not follow the session-start routine in CLAUDE.md; this task needs only the two files above.
+- Do not open, list or search any other file or folder. In particular do not read anything else under data\, and do not read docs\progress.md, labels\, src\ or tests\. Do not use git, the web or any other tool to learn about the trials. Do not follow the session-start routine in SPEC.md; this task needs only the two files above.
 - Other labelers are labeling the same texts independently. Do not look for their work.
 - Do not write or change any file.
 
@@ -78,7 +78,7 @@ Read exactly two files, and nothing else:
 2. E:\trialpulse\data\nlp\panel\adjudication_input.json : 25 items on which three independent labelers disagreed. Each item has an opaque id, the why_stopped text, and the three labelers' labels, deciding words and one-line justifications.
 
 Rules for this task:
-- Do not open, list or search any other file or folder. In particular do not read anything else under data\, and do not read docs\progress.md, labels\, src\ or tests\. Do not use git, the web or any other tool to learn about the trials. Do not follow the session-start routine in CLAUDE.md; this task needs only the two files above.
+- Do not open, list or search any other file or folder. In particular do not read anything else under data\, and do not read docs\progress.md, labels\, src\ or tests\. Do not use git, the web or any other tool to learn about the trials. Do not follow the session-start routine in SPEC.md; this task needs only the two files above.
 - Do not write or change any file.
 
 For each item:

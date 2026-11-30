@@ -1,4 +1,4 @@
-"""The canonical version schema (CLAUDE.md Step 3): one row per registry version, the same for
+"""The canonical version schema (SPEC.md Step 3): one row per registry version, the same for
 the offline history dataset and live API v2 records, so downstream code is source-agnostic.
 
 - Enums use the API v2 names. Older spellings are mapped (ANTICIPATED is today's ESTIMATED).

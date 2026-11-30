@@ -1,4 +1,4 @@
-# Local development database. Neon hosts the cloud database (CLAUDE.md Section 12).
+# Local development database. Neon hosts the cloud database (SPEC.md Section 12).
 #
 # The credentials below are for this local container only and are not secrets:
 # the port is bound to 127.0.0.1, so nothing outside this machine can connect.

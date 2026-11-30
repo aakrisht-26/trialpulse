@@ -6,14 +6,14 @@
 
 ## Context
 
-CLAUDE.md Section 8 rule 2 allows a current-record-only field as a feature only if it changed after version 0 in under 3% of sampled trials. The Step 2 stability audit (part f: 150 seeded cohort trials, all 973 versions) found:
+SPEC.md Section 8 rule 2 allows a current-record-only field as a feature only if it changed after version 0 in under 3% of sampled trials. The Step 2 stability audit (part f: 150 seeded cohort trials, all 973 versions) found:
 
 - phases changed after version 0 in 6 of 150 trials, 4.0% (Wilson 95% interval 1.8% to 8.5%);
 - phase group (early, mid, late, post-approval, N/A) changed in 5 of 150, 3.3% (1.4% to 7.6%).
 
 Both fail the rule. Part b, which says whether the core config has a per-version phase column, is blocked on Hugging Face access. The dataset card describes `core` as scalar protocol-section columns, while phases is a list in the registry, so a per-version phase column is not expected (unverified). The card also lists titles among the core columns ("The remaining ~70 columns cover titles, brief/detailed descriptions, eligibility criteria ..."), so the official title has version history. Sponsors often state the phase in it (for example "A Phase 2, Randomized ...").
 
-Phase matters to the model plan: it is a design feature, M0 stratifies by phase group when phase is allowed, and CLAUDE.md already names sponsor class as M0's fallback.
+Phase matters to the model plan: it is a design feature, M0 stratifies by phase group when phase is allowed, and SPEC.md already names sponsor class as M0's fallback.
 
 **Evidence from the cached part g pull:** none. The pull requested no title field. The cohort Parquet file has no title column, and none of the 856 cached API v2 pages contains `officialTitle` or `briefTitle`. As instructed, nothing was pulled again. The share of cohort trials whose title states a phase, and its agreement with the current phase field, will be measured from the dataset in Step 7.
 
@@ -35,6 +35,6 @@ Phase matters to the model plan: it is a design feature, M0 stratifies by phase 
 
 ## Consequences
 
-- CLAUDE.md Section 8, design family: "phase (if allowed)" becomes "phase stated in the title". Section 9: M0 uses its documented fallback (sponsor class).
+- SPEC.md Section 8, design family: "phase (if allowed)" becomes "phase stated in the title". Section 9: M0 uses its documented fallback (sponsor class).
 - The feature registry records the new feature as versioned, with the title fields as its source.
 - Trials whose titles do not state a phase (most N/A trials, and some others) fall into "not stated", which is itself informative and is kept as a category.

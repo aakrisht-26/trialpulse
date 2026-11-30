@@ -28,4 +28,4 @@ The unlock record gains the remote's name, and it is stored with the results tog
 
 - Unlocking needs network access to origin at evaluation time.
 - Step 11 must push the tag (`git push origin prereg-v1`) before unlocking. The push timestamp on GitHub is public evidence of when the registration was made.
-- When this branch is merged, ADR 0009 is added to the Amendments section of CLAUDE.md, next to ADR 0004.
+- When this branch is merged, ADR 0009 is added to the Amendments section of SPEC.md, next to ADR 0004.

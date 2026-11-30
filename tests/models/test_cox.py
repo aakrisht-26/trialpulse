@@ -1,4 +1,4 @@
-"""The cause-specific Cox models at registration (CLAUDE.md Section 9), on simulated rows
+"""The cause-specific Cox models at registration (SPEC.md Section 9), on simulated rows
 whose hazards are known."""
 
 import datetime as dt

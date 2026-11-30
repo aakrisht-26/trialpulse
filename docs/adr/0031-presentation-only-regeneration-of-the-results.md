@@ -2,7 +2,7 @@
 
 - Date: 2026-10-25
 - Status: **Accepted.** Decided by Aakrisht in the review of Step 11 on 2026-10-25 (open questions 1 and 3 of the Step 11 report).
-- Refines CLAUDE.md Step 11 and section 4 of `docs/preregistration.md` ("After the run").
+- Refines SPEC.md Step 11 and section 4 of `docs/preregistration.md` ("After the run").
 
 ## Context
 

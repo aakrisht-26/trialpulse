@@ -1,4 +1,4 @@
-"""Design features as of the landmark (CLAUDE.md Section 8, design family).
+"""Design features as of the landmark (SPEC.md Section 8, design family).
 
 Each entry is a SQL expression over one row of `states.AT_LANDMARK_TABLE`: the version in
 effect at the landmark. Dates are compared by calendar month (see `states`).

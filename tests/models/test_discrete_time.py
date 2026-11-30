@@ -1,4 +1,4 @@
-"""The discrete-time models M2, M3 and M4 (CLAUDE.md Sections 6 and 9), on hand-built and
+"""The discrete-time models M2, M3 and M4 (SPEC.md Sections 6 and 9), on hand-built and
 simulated rows. One slow test reads the real cohort where it is built."""
 
 import datetime as dt

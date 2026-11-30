@@ -1,4 +1,4 @@
-"""The distilled reason classifier (CLAUDE.md Section 11): TF-IDF plus logistic regression,
+"""The distilled reason classifier (SPEC.md Section 11): TF-IDF plus logistic regression,
 trained on the LLM labels of the 10,000-text sample. It is the only reason model used in
 production, and it labels every early stop in the cohort.
 
@@ -18,7 +18,7 @@ production, and it labels every early stop in the cohort.
     uv run python -m trialpulse.nlp.distill --load-table
 
 `--label-all` writes the labels of every early stop as CSV and Parquet, and as the table
-`stop_reasons` of the warehouse (data/warehouse.duckdb, CLAUDE.md Step 6), with how many of
+`stop_reasons` of the warehouse (data/warehouse.duckdb, SPEC.md Step 6), with how many of
 the cohort's early stops it covers. A warehouse build replaces the whole file, so after a
 rebuild `--load-table` writes the table again from the labels on disk, without labeling
 anything: the labels file stays as it is, byte for byte, which the registered H3 analysis

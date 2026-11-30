@@ -2,7 +2,7 @@
 
 - Date: 2026-10-06
 - Status: **Accepted** by Aakrisht on 2026-10-07 (Step 4 review). Proposed on 2026-10-06 from the independent review of Step 4, and implemented in `trialpulse.cohort.person_period`.
-- Refines CLAUDE.md Section 6 ("Discrete-time formulation").
+- Refines SPEC.md Section 6 ("Discrete-time formulation").
 
 ## Context
 
@@ -37,4 +37,4 @@ A model with any calendar feature (registration year is in the design family) wo
 
 - An event that falls in an interval the observation window cuts short is not a training row; the trial's earlier intervals remain, as continuations. Evaluation is unaffected: it uses landmark rows and IPCW, not person-period rows.
 - The newest landmarks contribute fewer rows: a landmark needs 6 months of observation after it to contribute its first interval.
-- CLAUDE.md Section 6, "Discrete-time formulation", gains through the Amendments: "An interval that ends after the end of observation (the data cutoff, or the origin when training) is dropped for every trial."
+- SPEC.md Section 6, "Discrete-time formulation", gains through the Amendments: "An interval that ends after the end of observation (the data cutoff, or the origin when training) is dropped for every trial."

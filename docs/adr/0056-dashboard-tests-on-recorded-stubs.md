@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 16 decision 5: option b).
-- Refines CLAUDE.md Step 16 and the test rule of Step 16 ("Tests use Streamlit's AppTest against a stubbed API").
+- Refines SPEC.md Step 16 and the test rule of Step 16 ("Tests use Streamlit's AppTest against a stubbed API").
 
 ## Context
 

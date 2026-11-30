@@ -2,7 +2,7 @@
 
 - Date: 2026-11-04
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-04 (review of Steps 14 to 16, finding 2).
-- Amends CLAUDE.md Section 13 (Deployment) and Step 15 (Build). Refines ADR 0049 (the API's connection and rate limit).
+- Amends SPEC.md Section 13 (Deployment) and Step 15 (Build). Refines ADR 0049 (the API's connection and rate limit).
 
 ## Context
 

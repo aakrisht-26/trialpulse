@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 14 decisions 10 to 14, the defaults approved; backups as a weekly scheduled task on his laptop).
-- Refines CLAUDE.md Section 12 (the daily job and its schedule) and Step 14's verify list.
+- Refines SPEC.md Section 12 (the daily job and its schedule) and Step 14's verify list.
 
 ## Decision
 
@@ -40,4 +40,4 @@
 
 ## Amendment of 2026-11-17: the crons off the half hour
 
-Decided by Aakrisht on 2026-11-17. GitHub started the scheduled daily runs 3.6 to 7.1 hours late at 21:30 and 00:30 UTC, the busiest minutes of its scheduler. The two crons move to odd minutes in the same order: the first at 21:43 UTC (CLAUDE.md Section 12's job), the second at 00:47 UTC, about 3 hours later, still doing nothing when the day already succeeded. The laptop's tasks follow: the backup waits out 21:43 to 00:47 UTC, the retrain 21:43 to 08:00 UTC (docs/deploy.md, Parts 4 and 5). The effect is measured on the run start times of the next two weeks (docs/progress.md).
+Decided by Aakrisht on 2026-11-17. GitHub started the scheduled daily runs 3.6 to 7.1 hours late at 21:30 and 00:30 UTC, the busiest minutes of its scheduler. The two crons move to odd minutes in the same order: the first at 21:43 UTC (SPEC.md Section 12's job), the second at 00:47 UTC, about 3 hours later, still doing nothing when the day already succeeded. The laptop's tasks follow: the backup waits out 21:43 to 00:47 UTC, the retrain 21:43 to 08:00 UTC (docs/deploy.md, Parts 4 and 5). The effect is measured on the run start times of the next two weeks (docs/progress.md).

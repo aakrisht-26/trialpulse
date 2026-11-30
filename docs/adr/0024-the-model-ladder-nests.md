@@ -2,7 +2,7 @@
 
 - Date: 2026-10-10
 - Status: **Accepted.** Decided by Aakrisht in the review of Steps 4 and 5 on 2026-10-07 ("Step 10: sponsor class enters M2 and M3, so that each rung of the ladder contains the one before", recorded as guidance item 8 with an ADR promised for Step 10) and repeated in the review of Step 9 on 2026-10-10 ("Sponsor class goes into M2 and M3 so the ladder nests (M0 sponsor class, M2 plus design, M3 plus amendment signals, M4 plus everything else). Record it as the ADR promised in Step 5."). Decisions 2 and 3 are how Claude built it; they are flagged in the Step 10 report.
-- Changes CLAUDE.md Section 9 (the model ladder) and names the rungs of the Step 10 ablation.
+- Changes SPEC.md Section 9 (the model ladder) and names the rungs of the Step 10 ablation.
 
 ## Context
 
@@ -33,5 +33,5 @@ The sponsor class belongs to the sponsor family of Section 8, so M2 and M3 as wr
 
 ## Consequences
 
-- CLAUDE.md gains through the Amendments: "ADR 0024, the ladder nests: the sponsor class is a feature of M2 and M3, so each rung holds the one below (M0 sponsor class; M2 plus design; M3 plus amendment signals; M4 every family). Every discrete-time rung also has the interval and the landmark index. The ablation of Step 10 adds the same families one at a time to M4's learner."
+- SPEC.md gains through the Amendments: "ADR 0024, the ladder nests: the sponsor class is a feature of M2 and M3, so each rung holds the one below (M0 sponsor class; M2 plus design; M3 plus amendment signals; M4 every family). Every discrete-time rung also has the interval and the landmark index. The ablation of Step 10 adds the same families one at a time to M4's learner."
 - Step 11's hypothesis "the gain from amendment signals grows with landmark index" is the difference M3 minus M2 by landmark index, which `trialpulse.eval.compare` reports with a paired interval.

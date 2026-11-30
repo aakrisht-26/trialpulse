@@ -1,4 +1,4 @@
-"""M1: a static classifier at registration (CLAUDE.md Section 9).
+"""M1: a static classifier at registration (SPEC.md Section 9).
 
 One gradient-boosted binary classifier per horizon, trained on landmark 0 only: the
 features of a trial on the day it is first posted, and whether it stopped early within the

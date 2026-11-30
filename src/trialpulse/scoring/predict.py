@@ -1,4 +1,4 @@
-"""Scores of served rows from their features (CLAUDE.md Step 13, ADR 0034): the population's
+"""Scores of served rows from their features (SPEC.md Step 13, ADR 0034): the population's
 classes, the served keys, the priors, the risks and the drivers. Nothing here reads the
 dataset, so the daily job of the live system uses it (ADR 0040); `scoring.score` re-exports
 these names for the offline path.

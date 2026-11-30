@@ -1,4 +1,4 @@
-"""Experiment tracking (CLAUDE.md Step 9): where runs go, what is logged, and that the
+"""Experiment tracking (SPEC.md Step 9): where runs go, what is logged, and that the
 credentials of the server never show."""
 
 import json

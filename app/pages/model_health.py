@@ -7,7 +7,7 @@ from typing import Any
 import streamlit as st
 from dashboard import charts, ui
 
-STALE_AFTER_DAYS = 3  # CLAUDE.md Section 14: watermark lag at most 3 days
+STALE_AFTER_DAYS = 3  # SPEC.md Section 14: watermark lag at most 3 days
 METRICS = (("auc", "AUC"), ("brier", "Brier score"), ("lift", "Lift at 10%"),
            ("calibration_slope", "Calibration slope"))  # fmt: skip
 REASONS = {"reversal": "Status reversal", "beyond_120_months": "Registered 120+ months ago",

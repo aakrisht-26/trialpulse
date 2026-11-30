@@ -13555,7 +13555,7 @@
    "not_scored": {
     "as_of_date": "2026-09-25",
     "reason": "reversal",
-    "reason_text": "A terminal status was later replaced by an open one; such trials are not scored (CLAUDE.md Section 6)."
+    "reason_text": "A terminal status was later replaced by an open one; such trials are not scored (SPEC.md Section 6)."
    },
    "notice": "Research demo. Not medical advice. Not for patient decision-making.",
    "risk_language": "Scores describe elevated early-stop risk, not whether a trial will fail.",

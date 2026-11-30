@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 16 decision 2: option a).
-- Refines CLAUDE.md Sections 13 and 14 and Step 16 ("Model health: freshness, drift, graded performance"), with ADRs 0039, 0048 and 0049.
+- Refines SPEC.md Sections 13 and 14 and Step 16 ("Model health: freshness, drift, graded performance"), with ADRs 0039, 0048 and 0049.
 
 ## Context
 

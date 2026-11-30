@@ -6,7 +6,7 @@
 
 ## Context
 
-The five drivers stored with every served score (CLAUDE.md Section 13) need TreeSHAP for every scored trial. On the served champion (1,642 rounds of 3 classes, 4,926 trees) the pass of ADR 0033 took 51.5 ms a trial on a seeded sample of 5,000 open trials at the cutoff, an estimated 76 minutes for the 88,895 scored trials: past the one-hour line of Section 3.
+The five drivers stored with every served score (SPEC.md Section 13) need TreeSHAP for every scored trial. On the served champion (1,642 rounds of 3 classes, 4,926 trees) the pass of ADR 0033 took 51.5 ms a trial on a seeded sample of 5,000 open trials at the cutoff, an estimated 76 minutes for the 88,895 scored trials: past the one-hour line of Section 3.
 
 More threads or processes did not help at the time: one pass over 4,000 real rows took between 52.7 s and 59.3 s on every mix tried, from 8 threads to 12 processes of 1 thread. That flat time was not a limit of the work or of the laptop's memory, as this ADR first said. The review found Windows holding these background processes on the four efficiency cores (per-CPU samples). A CPU spin of 8 processes ran at about 31 million counts a second, and at about 124 million when each process opted out of execution-speed throttling (`SetProcessInformation` with `ProcessPowerThrottling`), alternating twice. The same script, rerun later, took 12 s for the pass until the throttling set in and 54 s after it. Why Windows applies it at some moments and not at others is not established, and whether a run from a terminal in the foreground is affected is untested. The times in this ADR are as measured from this session, so they are probably throttled unless it says otherwise.
 

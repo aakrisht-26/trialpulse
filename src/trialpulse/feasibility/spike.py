@@ -65,7 +65,7 @@ DATA_DICTIONARY_PATH = DOCS_DIR / "data_dictionary_history.md"
 
 PART_ORDER = ("a", "b", "c", "g", "d", "e", "f", "i", "h")
 
-# Sample sizes and windows from the Step 2 specification (CLAUDE.md Section 18).
+# Sample sizes and windows from the Step 2 specification (SPEC.md Section 18).
 AUTOMATED_CHECK_SAMPLE = 200
 MANUAL_CHECK_SAMPLE = 10  # the optional human spot check
 VERSION_CHECK_SAMPLE = 50  # part e (ADR 0011)

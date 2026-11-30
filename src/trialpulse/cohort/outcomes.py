@@ -1,4 +1,4 @@
-"""States and trial-level outcomes (CLAUDE.md Section 6, ADR 0014).
+"""States and trial-level outcomes (SPEC.md Section 6, ADR 0014).
 
 Input: a table or view `versions` with the canonical version columns. Output tables, in the
 same DuckDB connection:

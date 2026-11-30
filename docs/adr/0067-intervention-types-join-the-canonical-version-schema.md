@@ -2,7 +2,7 @@
 
 - Date: 2026-11-04
 - Status: **Accepted.** Decided by Aakrisht: guidance item 13 of 2026-10-10 (review of Step 7, confirming ADR 0020) asked for intervention types in the canonical version schema at the start of Step 14, with a parity test between the dataset path and the API v2 path; his instruction for phase A of 2026-11-04 (item 1) ordered it built with its rebuild and an old-against-new guard.
-- Changes the canonical version contract (CLAUDE.md Step 3, `trialpulse.contracts.versions`). Refines ADR 0020 (its consequence "The canonical version schema does not carry intervention types yet") and ADR 0037 (the compact row's intervention types). Warehouse schema version 4, together with ADR 0066.
+- Changes the canonical version contract (SPEC.md Step 3, `trialpulse.contracts.versions`). Refines ADR 0020 (its consequence "The canonical version schema does not carry intervention types yet") and ADR 0037 (the compact row's intervention types). Warehouse schema version 4, together with ADR 0066.
 
 ## Context
 

@@ -1,4 +1,4 @@
-"""Build the cohort (CLAUDE.md Step 4) from the warehouse.
+"""Build the cohort (SPEC.md Step 4) from the warehouse.
 
     uv run python -m trialpulse.cohort.build
 

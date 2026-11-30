@@ -1,4 +1,4 @@
-"""Scoring reason labels against the gold reference labels (CLAUDE.md Section 11, ADR 0010).
+"""Scoring reason labels against the gold reference labels (SPEC.md Section 11, ADR 0010).
 
 The gold labels are reference labels from an adjudicated model panel, so every score here
 measures agreement with that panel, not with human judgment.

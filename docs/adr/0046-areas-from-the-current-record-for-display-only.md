@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 15 decision 1: option a, with two additions).
-- Refines CLAUDE.md Section 13 (`/v1/areas/{area}/landscape`, the Landscape page). ADR 0007 is unchanged: no score reads an area.
+- Refines SPEC.md Section 13 (`/v1/areas/{area}/landscape`, the Landscape page). ADR 0007 is unchanged: no score reads an area.
 
 ## Context
 

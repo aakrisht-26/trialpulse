@@ -1,5 +1,5 @@
 """Build the offline warehouse, data/warehouse.duckdb, from the pinned dataset revision
-(CLAUDE.md Step 3).
+(SPEC.md Step 3).
 
     uv run python -m trialpulse.warehouse.build
 

@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 14 decision 8). **Amended 2026-11-18** (below): a marker on the trial's first-post date is named the first posting, never a change.
-- Refines CLAUDE.md Section 13 (the trial-detail timeline) and Step 16's acceptance wording.
+- Refines SPEC.md Section 13 (the trial-detail timeline) and Step 16's acceptance wording.
 
 ## Context
 

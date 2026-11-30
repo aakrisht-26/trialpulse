@@ -1,4 +1,4 @@
-"""`serving.publish` against a real Postgres (CLAUDE.md Step 13, ADR 0034 decision 5): a
+"""`serving.publish` against a real Postgres (SPEC.md Step 13, ADR 0034 decision 5): a
 second run on the same day changes nothing, and a later run writes history rows that say why
 each score changed. The test makes a scratch database on the server of DATABASE_URL, applies
 the migrations to it and drops it afterwards; it is skipped when no server answers (CI sets

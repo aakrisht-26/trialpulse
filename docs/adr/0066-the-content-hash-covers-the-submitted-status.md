@@ -2,7 +2,7 @@
 
 - Date: 2026-11-04
 - Status: **Accepted.** Decided by Aakrisht: guidance item 10 of 2026-10-07 (review of Steps 4 and 5) asked for it at the start of Step 14, with an ADR, because it changes the Step 3 contract and needs a warehouse rebuild; his instruction for phase A of 2026-11-04 (item 1) ordered it built with its rebuild and an old-against-new guard.
-- Changes the canonical version contract (CLAUDE.md Step 3, `trialpulse.contracts.versions`). Refines ADR 0014 (decision 1, the submitted status) and ADR 0037 (decision 2, the identity of a record). Warehouse schema version 4, together with ADR 0067.
+- Changes the canonical version contract (SPEC.md Step 3, `trialpulse.contracts.versions`). Refines ADR 0014 (decision 1, the submitted status) and ADR 0037 (decision 2, the identity of a record). Warehouse schema version 4, together with ADR 0067.
 
 ## Context
 

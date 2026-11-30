@@ -31,7 +31,7 @@ Optional human spot check (no criterion depends on it): 0 of 10 recorded (0 pass
 Status: **done**.
 
 - Revision `v2026.09.26` (commit `3007d00a5a0787a75b52b0baa705c5511d73ed04`), 9 Parquet files, 1,020.4 MB, in `E:/trialpulse/data/raw/history/v2026.09.26/core`.
-- Configs published at this revision: `core`, `interventions`. Only `core` is used. Adopting `interventions` would need an ADR (CLAUDE.md Section 7).
+- Configs published at this revision: `core`, `interventions`. Only `core` is used. Adopting `interventions` would need an ADR (SPEC.md Section 7).
 
 ## b. Profile
 
@@ -63,7 +63,7 @@ Evidence: all 96 columns are listed in the data dictionary; none of them are lis
 | arm counts | none | n/a |
 | locations | none | n/a |
 
-Personal data (CLAUDE.md Section 2): core holds 4 columns that name a person (`responsible_party_investigator_affiliation`, `responsible_party_investigator_full_name`, `responsible_party_investigator_title`, `responsible_party_old_name_title`). Beyond them, person names and contact details also appear inside other columns. Counts over each trial's latest version (no value was read out, and this report shows none):
+Personal data (SPEC.md Section 2): core holds 4 columns that name a person (`responsible_party_investigator_affiliation`, `responsible_party_investigator_full_name`, `responsible_party_investigator_title`, `responsible_party_old_name_title`). Beyond them, person names and contact details also appear inside other columns. Counts over each trial's latest version (no value was read out, and this report shows none):
 
 - brief_title with an email address: 2 trials
 - official_title with an email address: 3 trials

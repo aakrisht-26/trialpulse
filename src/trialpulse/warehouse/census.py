@@ -101,7 +101,7 @@ from trialpulse.live import contract
 from trialpulse.live.pull import live_fields
 from trialpulse.warehouse.build import TEMP_DIR, WAREHOUSE_PATH, dataset_glob, interventions_glob
 
-PER_MINUTE = 30  # under the project's limit of 40 (CLAUDE.md Section 7)
+PER_MINUTE = 30  # under the project's limit of 40 (SPEC.md Section 7)
 REFETCH_IDS = 200  # ids per request when the differing records are read again (the
 # census of 2026-11-01 used 200; a read of 500 ended the first run with an HTTP error)
 WORKERS = 6  # processes converting the pulled pages, so the pull waits on the API only

@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 16 decision 1: option a, with two additions).
-- Refines CLAUDE.md Sections 13 and 18 (Step 16, "Trial detail: risk timeline with amendment markers, top drivers") and ADRs 0033 and 0043.
+- Refines SPEC.md Sections 13 and 18 (Step 16, "Trial detail: risk timeline with amendment markers, top drivers") and ADRs 0033 and 0043.
 
 ## Context
 

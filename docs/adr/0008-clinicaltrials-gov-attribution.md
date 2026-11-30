@@ -30,7 +30,7 @@ This is a requirement for:
 - the **data card** (Step 12);
 - **every dashboard page** (Step 16), next to the existing disclaimer.
 
-"Keep the data current" is met by the daily job (CLAUDE.md Section 12), and the Model health page already shows data freshness.
+"Keep the data current" is met by the daily job (SPEC.md Section 12), and the Model health page already shows data freshness.
 
 ## Alternatives
 

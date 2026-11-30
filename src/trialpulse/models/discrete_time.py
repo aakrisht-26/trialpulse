@@ -1,4 +1,4 @@
-"""M2, M3 and M4: discrete-time models of early stop and completion (CLAUDE.md Sections 6
+"""M2, M3 and M4: discrete-time models of early stop and completion (SPEC.md Sections 6
 and 9).
 
 Follow-up after a landmark is cut into four 6-month intervals. For an interval that a trial

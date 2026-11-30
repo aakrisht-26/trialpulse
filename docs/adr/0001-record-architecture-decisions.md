@@ -5,7 +5,7 @@
 
 ## Context
 
-TrialPulse involves many decisions with real tradeoffs: data sources, locked outcome definitions, modeling methods, evaluation protocol and tooling. CLAUDE.md requires every accepted decision to be recorded with its reasons, and the locked definitions in Section 6 may change only through an ADR that Aakrisht approves. Without a written record, the reasons behind a choice are lost, and a reviewer cannot tell a considered decision from an accident.
+TrialPulse involves many decisions with real tradeoffs: data sources, locked outcome definitions, modeling methods, evaluation protocol and tooling. SPEC.md requires every accepted decision to be recorded with its reasons, and the locked definitions in Section 6 may change only through an ADR that Aakrisht approves. Without a written record, the reasons behind a choice are lost, and a reviewer cannot tell a considered decision from an accident.
 
 ## Decision
 

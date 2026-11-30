@@ -1,4 +1,4 @@
-"""Streamlit app for reviewing the gold set's dev texts by hand (CLAUDE.md Section 11,
+"""Streamlit app for reviewing the gold set's dev texts by hand (SPEC.md Section 11,
 ADR 0010).
 
 The gold set's reference labels come from an adjudicated model panel (ADR 0010), so this

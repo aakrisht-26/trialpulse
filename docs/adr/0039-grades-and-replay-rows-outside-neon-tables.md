@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 14 decision 3: Grades 1, monthly files).
-- Changes CLAUDE.md Section 12 (step 5 of the daily job, and `monitoring.graded_predictions`) and Step 17 (where replay rows live).
+- Changes SPEC.md Section 12 (step 5 of the daily job, and `monitoring.graded_predictions`) and Step 17 (where replay rows live).
 
 ## Context
 

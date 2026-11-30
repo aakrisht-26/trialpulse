@@ -5,10 +5,10 @@
 
 ## Context
 
-Step 3 builds one canonical version schema for the offline history dataset and the live API v2 path (CLAUDE.md Step 3, Section 12 serving parity). Two findings from building it need a decision.
+Step 3 builds one canonical version schema for the offline history dataset and the live API v2 path (SPEC.md Step 3, Section 12 serving parity). Two findings from building it need a decision.
 
 1. **The two sources hold the same text in different markup.** The dataset stores most long texts as HTML: 4.42 million of 4.44 million versions have HTML tags in `eligibility_criteria`, with entities such as `&gt;` and `&#x27;`. API v2 returns Markdown for the same record (`* item`, `1. item`, backslash escapes such as `\>` and `\^`), and joins a paragraph's lines with a space where the dataset keeps a line break. Without a shared normal form, an unchanged trial would get a different text hash from each source, and the live path would look like a new version.
-2. **Individual sponsors are not only class INDIV.** Step 2 found 567 trials with an INDIV-class sponsor, and 3,574 more trials (2,163 distinct names) whose lead sponsor name is a person's name with a degree title (for example "Jane Doe, MD") under another class, mostly OTHER. Aakrisht's instruction for Step 3 is to store no names for individual sponsors; CLAUDE.md Section 8 defines sponsor identity as the normalized lead sponsor name.
+2. **Individual sponsors are not only class INDIV.** Step 2 found 567 trials with an INDIV-class sponsor, and 3,574 more trials (2,163 distinct names) whose lead sponsor name is a person's name with a degree title (for example "Jane Doe, MD") under another class, mostly OTHER. Aakrisht's instruction for Step 3 is to store no names for individual sponsors; SPEC.md Section 8 defines sponsor identity as the normalized lead sponsor name.
 
 ## Decision
 
@@ -33,11 +33,11 @@ Step 3 builds one canonical version schema for the offline history dataset and t
 
 - **Keep the raw markup and compare sources loosely.** Simpler, but every live record would hash differently from its dataset version, which breaks change detection, idempotency and the Step 14 parity test.
 - **A full HTML-to-Markdown converter.** Heavier (a new dependency), and API v2's Markdown flavor would still need its own rules; the block-level plain form is what the features need (eligibility items are counted per line).
-- **Individuals by class INDIV only.** Would store about 2,000 people's names that sit under class OTHER, against the Step 3 instruction's intent and CLAUDE.md Section 2.
+- **Individuals by class INDIV only.** Would store about 2,000 people's names that sit under class OTHER, against the Step 3 instruction's intent and SPEC.md Section 2.
 - **Fuzzy person-name detection (a name model).** Catches more, but is heavier, less predictable and not explainable in one line; the degree-title rule is transparent and tested.
 
 ## Consequences
 
 - Line breaks inside a paragraph are not kept; list numbering is not kept. Features count items per line.
 - The degree-title rule misses individuals named without a title, and could in principle flag an organization with a title and no organization word; the audit reports its counts each build.
-- CLAUDE.md Section 8 sponsor family: "Sponsor identity is the normalized lead sponsor name" gains "except for individual sponsors (this ADR), whose track record is the class-level rate."
+- SPEC.md Section 8 sponsor family: "Sponsor identity is the normalized lead sponsor name" gains "except for individual sponsors (this ADR), whose track record is the class-level rate."

@@ -22,7 +22,7 @@ The year pages linked above differ only in the `year=` parameter. The earliest a
 
 **Content per snapshot.** The data dictionary lists 51 tables. `studies` holds "study title, date study registered ..., dates for study start and completion, phase of study, enrollment status". `conditions` holds the conditions as entered. `browse_conditions` holds NLM's MeSH terms for the conditions, and a `mesh_archive` schema keeps older MeSH versions ([data dictionary, captured 2024-05-17](https://web.archive.org/web/20240517143732/https://aact.ctti-clinicaltrials.org/data_dictionary?trk=article-ssr-frontend-pulse_little-text-block)). So every snapshot gives the phase, conditions and MeSH terms **as they stood on that date**. These are exactly the fields that the Step 2 stability audit showed change too often to use from the current record (phase 4.0%, phase group 3.3%, conditions 8.0%).
 
-**Terms of use.** AACT pages carry this disclaimer: "CTTI encourages the use of all materials listed on this site ... We do ask that you acknowledge the source", with a suggested citation (footer of the [2026-02-07 capture](https://web.archive.org/web/20260207045218/https://aact.ctti-clinicaltrials.org/downloads/snapshots?type=pgdump&year=2017)). No non-commercial restriction is stated there. TrialPulse stays non-commercial under CLAUDE.md Section 2 either way.
+**Terms of use.** AACT pages carry this disclaimer: "CTTI encourages the use of all materials listed on this site ... We do ask that you acknowledge the source", with a suggested citation (footer of the [2026-02-07 capture](https://web.archive.org/web/20260207045218/https://aact.ctti-clinicaltrials.org/downloads/snapshots?type=pgdump&year=2017)). No non-commercial restriction is stated there. TrialPulse stays non-commercial under SPEC.md Section 2 either way.
 
 **Would it support our landmarks?** Partly.
 
@@ -52,16 +52,16 @@ Measured in Step 2 part f: 150 trials needed 150 change-log requests plus 973 ve
 | Full cohort, 420,073 trials | 3.15M to 3.54M | 109 to 123 days, running nonstop | 55 to 62 days |
 | Stratified sample, 20,000 trials | 150K to 169K | 5.2 to 5.9 days | 2.6 to 2.9 days |
 
-Using the endpoint this way would need an ADR. CLAUDE.md Section 7 item 3 allows it only for small verification samples in Step 2, at 20 requests per minute or less, and never as a production dependency. A multi-day job also falls under the one-hour rule (Section 3). A 20,000-trial sample would fail the "at least 20,000 early stops" GO criterion by construction, unless early stops were oversampled and weighted back.
+Using the endpoint this way would need an ADR. SPEC.md Section 7 item 3 allows it only for small verification samples in Step 2, at 20 requests per minute or less, and never as a production dependency. A multi-day job also falls under the one-hour rule (Section 3). A 20,000-trial sample would fail the "at least 20,000 early stops" GO criterion by construction, unless early stops were oversampled and weighted back.
 
 ## 4. Ranked recommendation
 
 1. **AACT snapshots from 2017, used with the Hugging Face dataset if access ever arrives, or alone if it does not.**
    - Effort: medium to high. Download about 20 semiannual archives (25 to 35 GB, a few hours), harmonize the 2017 to 2026 schemas, and build point-in-time tables per snapshot date. It replaces Step 2 parts a to d and changes Step 3.
    - Gain: point-in-time phase, conditions and MeSH terms at snapshot dates, which could let phase and therapeutic area back into the model.
-   - CLAUDE.md changes: Section 7 (new primary source and its citation); Section 6 (version clock becomes the snapshot date, the event-time definition gains snapshot resolution, and the walk-forward origins move later because coverage starts in 2017); Section 8 rule 2 (list fields become versioned at snapshot resolution); Step 2 criteria and Step 3 build.
+   - SPEC.md changes: Section 7 (new primary source and its citation); Section 6 (version clock becomes the snapshot date, the event-time definition gains snapshot resolution, and the walk-forward origins move later because coverage starts in 2017); Section 8 rule 2 (list fields become versioned at snapshot resolution); Step 2 criteria and Step 3 build.
    - First step for Aakrisht: create a free AACT account and confirm the 2017 archives are still downloadable.
-2. **Keep waiting for Hugging Face access.** No effort and no CLAUDE.md change. The risk is an indefinite wait, since the dataset has not changed since 2026-05-12. Asking the author through the dataset's discussion page would be a public action, so it is Aakrisht's decision.
+2. **Keep waiting for Hugging Face access.** No effort and no SPEC.md change. The risk is an indefinite wait, since the dataset has not changed since 2026-05-12. Asking the author through the dataset's discussion page would be a public action, so it is Aakrisht's decision.
 3. **Rebuild a 20,000-trial stratified sample through the internal endpoint.** Effort: medium, and about 5 to 6 days of polite background requests. It gives full versioned records, including list fields. It needs an ADR changing Section 7 item 3 and the one-hour rule, and a rethink of the early-stop criterion. The full cohort (about 109 to 123 days) is impractical.
 4. **Not viable:** `cthist` (same endpoint as option 3), the Wayback `AllPublicXML.zip` captures (5 dates in four years), and the single-date Figshare and Zenodo copies.
 

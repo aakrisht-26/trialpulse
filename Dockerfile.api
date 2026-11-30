@@ -1,4 +1,4 @@
-# The read-only API of Step 15 (CLAUDE.md Section 13). It installs the `api` dependency group
+# The read-only API of Step 15 (SPEC.md Section 13). It installs the `api` dependency group
 # only: no model, no dataset client, no offline code. It holds no data and no secret; the
 # database URL comes from the platform's secret store (API_DATABASE_URL, ADR 0049). It listens on
 # PORT, 10000 by default as on Render (ADR 0065, render.yaml).

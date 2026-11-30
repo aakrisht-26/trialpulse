@@ -1,7 +1,7 @@
 # 0011. Step 2: an automated version check replaces the manual check
 
 - Date: 2026-09-30
-- Status: Accepted (decided by Aakrisht on 2026-09-30). Changes a Step 2 GO criterion in CLAUDE.md Section 18.
+- Status: Accepted (decided by Aakrisht on 2026-09-30). Changes a Step 2 GO criterion in SPEC.md Section 18.
 
 ## Context
 
@@ -9,7 +9,7 @@ Step 2 part e asked Aakrisht to compare version 0 of 10 trials in the dataset wi
 
 ## Decision
 
-Part e becomes an automated check against the internal history endpoint (verification only, as CLAUDE.md Section 7 allows):
+Part e becomes an automated check against the internal history endpoint (verification only, as SPEC.md Section 7 allows):
 
 1. **Sample:** 50 cohort trials, drawn with the project seed from the cohort trials that have at least 2 versions, so that every trial contributes version 0 and one later version (100 versions in all).
 2. **Versions:** for each trial, version 0 and one later version chosen at random with a seed. Cached change logs (from part f) are reused where they exist. Requests stay at 20 per minute or less, and only a projection of the compared fields is cached, never a raw record.

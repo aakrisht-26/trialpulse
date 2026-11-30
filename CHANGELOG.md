@@ -1,6 +1,6 @@
 # Changelog
 
-One entry per roadmap step (CLAUDE.md, Section 18), newest first. Dates are the dates a step was approved or, for the live system, went live. The evidence for each entry is in [docs/progress.md](docs/progress.md), and every decision has an ADR in [docs/adr/](docs/adr/).
+One entry per roadmap step (SPEC.md, Section 18), newest first. Dates are the dates a step was approved or, for the live system, went live. The evidence for each entry is in [docs/progress.md](docs/progress.md), and every decision has an ADR in [docs/adr/](docs/adr/).
 
 ## Stretch item 2: the per-trial risk memo (built 2026-11-17, memo_v4 2026-11-19)
 

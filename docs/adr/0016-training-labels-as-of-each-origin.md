@@ -2,7 +2,7 @@
 
 - Date: 2026-10-07
 - Status: **Accepted** by Aakrisht on 2026-10-07 (Step 4 review, open question 1): "Rebuild walk-forward training labels as of each origin, so a training row's outcome, censoring, lapse resolution and reversal exclusion use only versions posted before the origin. Evaluation rows keep outcomes through the data cutoff."
-- Refines CLAUDE.md Section 6 ("Walk-forward origins", "Reversals") and the Step 8 harness.
+- Refines SPEC.md Section 6 ("Walk-forward origins", "Reversals") and the Step 8 harness.
 
 ## Context
 

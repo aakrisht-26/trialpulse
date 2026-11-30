@@ -29,7 +29,7 @@
 ### Open questions for Aakrisht
 
 1. **Dataset access.** Hugging Face reports the request as awaiting the authors' review, so parts a to e cannot run until they approve it. Also, the dataset's main branch was last modified on 2026-05-12, although the card says weekly refreshes. The data cutoff would then be about May 2026, and the live bootstrap (Section 12) would start with about four months of API deltas.
-2. **No list field passes the stability rule** (phases 4.0%, conditions 8.0%, interventions 13.3%, arm count 6.7%, location count 21.3%). By CLAUDE.md, current-record phases are therefore not allowed: M0 would stratify by sponsor class, and the design features lose phase. Phases is the closest (interval 1.8% to 8.5%). Any exception needs an ADR; I recommend keeping the rule as written.
+2. **No list field passes the stability rule** (phases 4.0%, conditions 8.0%, interventions 13.3%, arm count 6.7%, location count 21.3%). By SPEC.md, current-record phases are therefore not allowed: M0 would stratify by sponsor class, and the design features lose phase. Phases is the closest (interval 1.8% to 8.5%). Any exception needs an ADR; I recommend keeping the rule as written.
 3. **Therapeutic areas.** API v2 no longer returns MeSH browse branches (0 of 50 full records, 0 of 420,073 cohort trials). MeSH terms (77.5% of the cohort) and ancestors (76.0%) exist, but NLM derives them from the current conditions, which change in 8% of trials, and they have no history to audit. Options:
    - (a) Keep only the fully versioned competition count: open interventional trials overall. **Recommended.**
    - (b) Use current MeSH ancestor terms and accept the leakage risk.
@@ -160,7 +160,7 @@ Date: 2026-09-23. Status: **approved and fully verified** by Aakrisht on 2026-09
 
 - uv project on Python 3.12, src layout, typed package `trialpulse`, build backend `uv_build`.
 - `src/trialpulse/config.py`: `load_project_config()` reads `config/project.yaml` into a frozen, strictly validated `ProjectConfig` that environment variables cannot override. `Secrets` reads credentials from the environment or `.env` as `SecretStr` (ADR 0002).
-- `config/project.yaml` with every tunable constant from CLAUDE.md Section 6. `dataset.revision` and `dataset.cutoff` are `null` until Step 2.
+- `config/project.yaml` with every tunable constant from SPEC.md Section 6. `dataset.revision` and `dataset.cutoff` are `null` until Step 2.
 - `tests/test_config.py`: 17 tests, including the smoke test that loads the committed config and checks it against Section 6.
 - pre-commit: end-of-file-fixer, trailing-whitespace, check-added-large-files, and ruff check, ruff format and mypy as local `uv run` hooks (ADR 0003).
 - `.github/workflows/ci.yml`: on push and pull request, runs `uv sync --locked`, ruff check, ruff format check, mypy on src, and pytest with coverage.
@@ -290,7 +290,7 @@ Hugging Face approved access to `brbk/clinical_trials_history`. Parts a to e ran
 
 **Access.** One read-only call (`HfApi.auth_check`, the token never printed): granted.
 
-**Part a: download.** The latest (and only) tag, `v2026.09.26` (commit `3007d00`), is pinned in `config/project.yaml`. All 9 core Parquet files downloaded to `data/raw/history/v2026.09.26/core/`: 1,020,446,428 bytes, matching the published sizes. The download took about 16 minutes and did not stall. The dataset now also publishes an `interventions` config besides `core`; adopting it would need an ADR (CLAUDE.md Section 7).
+**Part a: download.** The latest (and only) tag, `v2026.09.26` (commit `3007d00`), is pinned in `config/project.yaml`. All 9 core Parquet files downloaded to `data/raw/history/v2026.09.26/core/`: 1,020,446,428 bytes, matching the published sizes. The download took about 16 minutes and did not stall. The dataset now also publishes an `interventions` config besides `core`; adopting it would need an ADR (SPEC.md Section 7).
 
 **Part b: profile.** 4,444,542 versions across 604,583 trials, 0 duplicate (nct_id, nct_version) rows, 96 columns (all listed with types and null rates in `docs/data_dictionary_history.md`), no expected column missing. `status_verified_date` and `eligibility_criteria` exist as columns.
 
@@ -342,7 +342,7 @@ All 96 columns are scalar (no list, struct or map types). What this means for AD
 6. **Study type changes across versions (Step 4).** 7,409 trials changed study type between versions. The spike uses each trial's latest version; which version defines the population is for Step 4 to settle.
 7. **MeSH browse branches are not returned by API v2.** The report now marks that path as not available to ingest.
 
-**Review of 2026-09-30 (Aakrisht).** Approved: the four decisions from the report (fresh records for part d, the cohort from each trial's latest version for Step 2's counts, the cutoff written to config with the refusal on a mismatch, and the mismatch labels with the strict share unchanged). ADRs 0006 and 0007 are **accepted** and in the CLAUDE.md Amendments section. Guidance for Steps 4, 7 and 14 is recorded in "Guidance for later steps" near the top of this file. `docs/feasibility_manual_check.csv` is Aakrisht's to fill in and was not touched.
+**Review of 2026-09-30 (Aakrisht).** Approved: the four decisions from the report (fresh records for part d, the cohort from each trial's latest version for Step 2's counts, the cutoff written to config with the refusal on a mismatch, and the mismatch labels with the strict share unchanged). ADRs 0006 and 0007 are **accepted** and in the SPEC.md Amendments section. Guidance for Steps 4, 7 and 14 is recorded in "Guidance for later steps" near the top of this file. `docs/feasibility_manual_check.csv` is Aakrisht's to fill in and was not touched.
 
 **Part i: version history against the official change logs (2026-09-30, no new request).** The part f cache holds the official change log of each of its 150 trials, with every version's number, date and status. Part i compares them with the dataset, reading the cache only:
 
@@ -360,7 +360,7 @@ All 96 columns are scalar (no list, struct or map types). What this means for AD
 
 ### Part e automated, and the GO decision (2026-09-30)
 
-Aakrisht replaced the manual check with an automated one (**ADR 0011, accepted**; its line is in the CLAUDE.md Amendments section). The Record History page is fed by the same internal history API the dataset was built from, so a script checks the same source as a person, on a larger sample.
+Aakrisht replaced the manual check with an automated one (**ADR 0011, accepted**; its line is in the SPEC.md Amendments section). The Record History page is fed by the same internal history API the dataset was built from, so a script checks the same source as a person, on a larger sample.
 
 **Part e: automated version check.** 50 seeded cohort trials with at least 2 versions; for each, version 0 and one seeded later version, fetched from the internal history endpoint (verification only, 20 requests per minute or less, projections cached). 150 requests (50 change logs not already cached, 100 versions), about 7.5 minutes, 0 failures.
 
@@ -385,7 +385,7 @@ Aakrisht replaced the manual check with an automated one (**ADR 0011, accepted**
 
 **Decision flagged for approval.** The sample is drawn from cohort trials with at least 2 versions, so that every trial contributes version 0 and a later version, as ADR 0011 records. Single-version trials are covered by part d, which compares each trial's latest version.
 
-**Files touched:** `docs/adr/0011-automated-version-check-replaces-the-manual-check.md` (new), `CLAUDE.md` (Amendments line), `src/trialpulse/feasibility/{checks,history_api,report,spike}.py`, `tests/feasibility/{test_checks,test_report_and_spike}.py`, `docs/feasibility_report.md`, `docs/progress.md`, `docs/interview_notes.md`. Tests: 88 in `tests/feasibility/`.
+**Files touched:** `docs/adr/0011-automated-version-check-replaces-the-manual-check.md` (new), `SPEC.md` (Amendments line), `src/trialpulse/feasibility/{checks,history_api,report,spike}.py`, `tests/feasibility/{test_checks,test_report_and_spike}.py`, `docs/feasibility_report.md`, `docs/progress.md`, `docs/interview_notes.md`. Tests: 88 in `tests/feasibility/`.
 
 **Verify (PowerShell):**
 
@@ -461,7 +461,7 @@ The additions from Aakrisht's Step 3 instruction:
 4. **Columns kept for planned uses**: both titles (ADR 0006, phase stated in the title), `why_stopped` (the Step 6 label) and `last_update_submit_date` (version-order audit, live parity). The drifting columns are loaded for the audit only.
 5. **Ages in years** in `versions` ("6 Months" is 0.5); the raw strings stay in `raw_versions`.
 6. **Quarantined rows leave `versions`** (none today); `trials.quarantined_versions` counts them so that Step 4 can exclude such trials.
-7. **Two live tables beyond the names in CLAUDE.md**: `live.texts` (the normalized texts that versions reference by hash) and `live.quarantine` (Section 12's quarantined records). The columns of the empty serving and monitoring tables are provisional; Steps 13, 14 and 17 may change them with new migrations.
+7. **Two live tables beyond the names in SPEC.md**: `live.texts` (the normalized texts that versions reference by hash) and `live.quarantine` (Section 12's quarantined records). The columns of the empty serving and monitoring tables are provisional; Steps 13, 14 and 17 may change them with new migrations.
 8. **The local DATABASE_URL host is 127.0.0.1, not localhost.** In my shell `localhost` resolves to IPv6 first and stalls, because the container port is bound to 127.0.0.1 only. `.env.example` and `alembic.ini` now show `postgresql+psycopg://trialpulse:trialpulse@127.0.0.1:15432/trialpulse`, and `alembic/env.py` sets a 10-second connect timeout.
 9. **Tooling**: mypy treats pandas as untyped, like scikit-learn (pandas-stubs would be a new dependency); ruff treats `alembic` as a third-party import; CI gets a Postgres 16 service and a migrations step.
 10. **API v2 requests during Step 3**: 8 in total (a first look at two records, text samples of 60, 200 and 300 trials, two diagnostics, and two parity runs), far below 40 per minute.
@@ -502,7 +502,7 @@ Then open `docs/data_audit.md`.
 
 ### Review of 2026-09-30 (Aakrisht)
 
-**Approved:** Step 2 GO and Step 3; sampling only trials with at least 2 versions for part e (ADR 0011); ADR 0012 (the canonical text form and the individual-sponsor rule), now **accepted** and in the CLAUDE.md Amendments section; placeholder dates stored as missing and ages in years; both titles kept; quarantined rows leaving the versions table; `live.texts` and `live.quarantine`; 127.0.0.1 in the local URL; mypy treating pandas as untyped; the CI Postgres service. pyarrow is approved as a direct dependency wherever it makes builds meaningfully faster.
+**Approved:** Step 2 GO and Step 3; sampling only trials with at least 2 versions for part e (ADR 0011); ADR 0012 (the canonical text form and the individual-sponsor rule), now **accepted** and in the SPEC.md Amendments section; placeholder dates stored as missing and ages in years; both titles kept; quarantined rows leaving the versions table; `live.texts` and `live.quarantine`; 127.0.0.1 in the local URL; mypy treating pandas as untyped; the CI Postgres service. pyarrow is approved as a direct dependency wherever it makes builds meaningfully faster.
 
 **Verification on Aakrisht's machine:** he added DATABASE_URL to `.env` and ran `uv sync`, `uv run alembic upgrade head`, `uv run alembic current` and `uv run pytest -q`, all as expected. He skipped the two full rebuilds, because they were run in this session on the same machine with identical checksums (builds B and C above).
 
@@ -514,7 +514,7 @@ Date: 2026-09-30 to 2026-10-06. Status: **approved by Aakrisht on 2026-10-07** a
 
 ### What was built
 
-- **ADRs 0013 and 0014**, written first as instructed, accepted by Aakrisht on 2026-10-05 and added to the CLAUDE.md Amendments:
+- **ADRs 0013 and 0014**, written first as instructed, accepted by Aakrisht on 2026-10-05 and added to the SPEC.md Amendments:
   - ADR 0013: the population is decided at each landmark, from the version in effect then.
   - ADR 0014: UNKNOWN is derived from the registry's rule on versioned fields. The dataset stores the registry's computed UNKNOWN over the latest version's submitted status, which it keeps in `last_known_status`.
 - **A change back into Step 3** (approved): `last_known_status` in the canonical contract (API v2 `statusModule.lastKnownStatus`), the warehouse (schema version 2) and `live.study_versions` (Alembic revision 0002). pyarrow (approved) carries text batches and version chunks to the workers, and the version stage is read once instead of once per chunk.
@@ -618,7 +618,7 @@ Two independent reviewers, as instructed (the earlier four-reviewer attempts fai
 ### Files touched
 
 - New: `src/trialpulse/cohort/{__init__,rules,outcomes,landmarks,person_period,audit,build}.py`, `src/trialpulse/reports.py`, `alembic/versions/0002_last_known_status.py`, `tests/cohort/{conftest,test_cohort,test_rules,test_person_period,test_build}.py`, `tests/test_reports.py`, `tests/conftest.py`, `docs/adr/0013-population-decided-at-each-landmark.md`, `docs/adr/0014-unknown-from-the-registry-rule.md`, `docs/adr/0015-intervals-end-within-the-observation-window.md`.
-- Changed: `CLAUDE.md` (Amendments: ADRs 0012, 0013, 0014), `config/project.yaml`, `src/trialpulse/config.py`, `src/trialpulse/contracts/versions.py`, `src/trialpulse/warehouse/{build,audit,parity}.py`, `tests/warehouse/{conftest,test_build,test_migrations,test_parity}.py`, `tests/test_config.py`, `tests/nlp/{test_labeling_app,test_llm_labeler}.py`, `pyproject.toml`, `uv.lock`, `.github/workflows/ci.yml`, `docs/data_audit.md`, `docs/adr/0012-canonical-text-and-individual-sponsors.md`, `docs/progress.md`, `docs/interview_notes.md`.
+- Changed: `SPEC.md` (Amendments: ADRs 0012, 0013, 0014), `config/project.yaml`, `src/trialpulse/config.py`, `src/trialpulse/contracts/versions.py`, `src/trialpulse/warehouse/{build,audit,parity}.py`, `tests/warehouse/{conftest,test_build,test_migrations,test_parity}.py`, `tests/test_config.py`, `tests/nlp/{test_labeling_app,test_llm_labeler}.py`, `pyproject.toml`, `uv.lock`, `.github/workflows/ci.yml`, `docs/data_audit.md`, `docs/adr/0012-canonical-text-and-individual-sponsors.md`, `docs/progress.md`, `docs/interview_notes.md`.
 
 ### Verify (PowerShell)
 
@@ -645,7 +645,7 @@ Then open `docs/data_audit.md` (part 2).
 
 **Approved.** Aakrisht verified Step 4 on his machine: migration 0002 applied, the cohort build identical to the previous build, 410 tests passed.
 
-- **ADR 0015 is accepted;** its line is in the CLAUDE.md Amendments. The other Step 4 decisions are approved as listed.
+- **ADR 0015 is accepted;** its line is in the SPEC.md Amendments. The other Step 4 decisions are approved as listed.
 - **Open question 1: yes.** Walk-forward training labels are rebuilt as of each origin, so that a training row's outcome, censoring, lapse resolution and reversal exclusion use only versions posted before the origin; evaluation rows keep outcomes through the data cutoff. Recorded as ADR 0016 and implemented (see "Follow-up to Steps 4, 5 and 8" below).
 - **Open question 2:** the 35,938 trials censored at or before registration are kept as approved.
 - **Open question 3: yes,** the content hash will cover the submitted status. To be implemented at the start of Step 14 with its ADR ("Guidance for later steps", item 10).
@@ -736,7 +736,7 @@ Two independent reviewers, as for Step 4. One re-derived the numbers with its ow
 
 1. **Outcomes in modeling-relevant analysis are censored at 2018-01-01**, in addition to using landmarks before that date. It is the stricter reading of "anything later is descriptive only", and it matches how training rows are censored at an origin (Section 6). The alternative, following outcomes to the data cutoff as the Step 4 sanity table does, gives the same conclusions (cells move by at most 0.4 points) and keeps the 2016 and 2017 rows of the registration-year table and the 10-year horizon. If this is accepted, the Step 4 sanity table in `docs/data_audit.md` could follow the same rule; it is unchanged here.
 2. **The command refuses to write the report when a finding no longer holds.** The thresholds behind each direction are mine (`src/trialpulse/eda/findings.py`).
-3. **Package layout:** nine modules under `src/trialpulse/eda/`, where CLAUDE.md Section 16 lists `report.py`.
+3. **Package layout:** nine modules under `src/trialpulse/eda/`, where SPEC.md Section 16 lists `report.py`.
 4. **Analyses beyond the Step 5 list:** the landmark-index table, UNKNOWN-rule censoring by sponsor class, the early-stop incidence by registration timing with its withdrawn and terminated parts, the posting lag, suspensions in the COVID view.
 5. **Signal definitions at the 12-month landmark:** 10% thresholds for enrollment changes, a 6-month quiet rule, "start overdue" and "primary completion passed" by calendar month, and the enrollment signals split by enrollment type.
 6. **Dates are compared by calendar month** throughout the EDA, because the registry's precision changes in 2017.
@@ -919,7 +919,7 @@ Two reviewers were started, as usual: one on the training labels, one on the cen
 | --- | --- |
 | ADR 0017 held two unfilled placeholders and the results file was a 20-resample run | Already resolved when the review returned: the ADR is filled from the 1,000-resample run |
 | The small-class rule pools the most heavily censored class (OTHER_GOV, 11.4% censored within 24 months) with NIH (almost never censored) at the late landmarks; the scheme differs between landmark indices; the pooled group itself can be under 200 rows (92 and 71) | Not changed. Recorded in ADR 0017 with three options and their measured effect on M0 (at most 0.0003 of AUC at one landmark index). Open question 1 |
-| The CLAUDE.md Amendments line stated the pooling rule as accepted | The line now states only what you accepted and says the small-class rule is not accepted yet |
+| The SPEC.md Amendments line stated the pooling rule as accepted | The line now states only what you accepted and says the small-class rule is not accepted yet |
 | No test put a censoring on the horizon day: weighting rows past the horizon by G just before it passed every test | Test added, by hand: a stop on day 3, a censoring on day 5, a stop on day 8, horizon 5 give weights 1, 0, 2; also with per-row horizons and in two groups |
 | The harness wiring was only partly tested (lift, the walk-forward run, the grouping in the bootstrap) | Three tests added or extended: the lift of the harness with and without the classes; a walk-forward run on synthetic rows whose censoring depends on the stratum, compared slice by slice with the metrics computed directly; a bootstrap with two rows per trial and a class just above the minimum, compared with the bootstrap on fixed groups |
 | The censoring curve's tie convention: weights sum to 0.99998 of the rows, not exactly to the rows (Step 8 code, effect in the seventh decimal of the AUC) | Not changed. Noted in ADR 0017. Open question 2 |
@@ -964,7 +964,7 @@ Checked on 2026-10-07 with `uv run python -m trialpulse.nlp.llm_labeler --status
 ### Files touched
 
 - New: `docs/adr/0016-training-labels-as-of-each-origin.md`, `docs/adr/0017-ipcw-censoring-weights-by-sponsor-class.md`, `tests/cohort/test_training.py`, `tests/eval/test_censoring_groups.py`.
-- Changed: `CLAUDE.md` (Amendments: ADRs 0015, 0016, 0017), `config/project.yaml`, `src/trialpulse/config.py`, `src/trialpulse/cohort/{rules,outcomes,build,audit,person_period}.py`, `src/trialpulse/eval/{ipcw,metrics,walkforward}.py`, `tests/cohort/{test_build,test_person_period}.py`, `tests/eval/test_walkforward.py`, `tests/test_config.py`, `docs/adr/0015-intervals-end-within-the-observation-window.md`, `docs/data_audit.md`, `docs/progress.md`, `docs/interview_notes.md`.
+- Changed: `SPEC.md` (Amendments: ADRs 0015, 0016, 0017), `config/project.yaml`, `src/trialpulse/config.py`, `src/trialpulse/cohort/{rules,outcomes,build,audit,person_period}.py`, `src/trialpulse/eval/{ipcw,metrics,walkforward}.py`, `tests/cohort/{test_build,test_person_period}.py`, `tests/eval/test_walkforward.py`, `tests/test_config.py`, `docs/adr/0015-intervals-end-within-the-observation-window.md`, `docs/data_audit.md`, `docs/progress.md`, `docs/interview_notes.md`.
 
 ### Verify (PowerShell)
 
@@ -1093,7 +1093,7 @@ Date: 2026-10-07 to 2026-10-08. Status: **built and independently reviewed, wait
 
 ### Acceptance criteria
 
-| Criterion (CLAUDE.md Step 7) | Met | Evidence |
+| Criterion (SPEC.md Step 7) | Met | Evidence |
 | --- | --- | --- |
 | All three leakage tests pass | Yes | Future perturbation: `test_features_at_a_landmark_ignore_every_later_version` samples 500 landmark rows and, for each of their 42 dates, rewrites every later version and recomputes; 0 rows on or before the date change. Two controls: the same rewrite changes more than 30% of the later rows, in every family, and it reaches every whitelisted field and every post date. Whitelist: `test_features_read_only_whitelisted_fields` (the queries cannot see another column), `test_the_whitelist_names_real_fields_and_leaves_out_the_label` and `test_every_whitelisted_field_is_the_source_of_a_feature`. Sponsor track record: `test_only_outcomes_posted_before_the_landmark_count` by hand, and `test_the_sponsor_record_ignores_versions_posted_on_the_landmark_day` |
 | The registry completeness test passes | Yes | `test_every_computed_feature_is_registered_and_every_registered_one_is_computed`, and `test_the_feature_table_holds_each_landmark_row_once_with_the_registered_columns` on the built file |
@@ -1170,7 +1170,7 @@ Neither found a feature that reads a version posted after its landmark. They fou
 
 ### Decisions made without asking
 
-Each of these is mine. The ones that change or refine CLAUDE.md are in an ADR; ADR 0018 and decisions 3 to 8 of ADR 0021 are **proposed** and wait for you.
+Each of these is mine. The ones that change or refine SPEC.md are in an ADR; ADR 0018 and decisions 3 to 8 of ADR 0021 are **proposed** and wait for you.
 
 1. **The alias rule is not the one you described** (ADR 0018, proposed). Guidance item 5 says names that replace each other on a trial are aliases of one sponsor. On the real data that joins 6,615 names into one sponsor, because most replacements are trials changing hands. The rule built: a name passes its record to the name that took at least 2 of the trials that left it, if those are more than half of the trials that left it or still post under it, and once the first replacement is more than 365 days old. Three rules were tried and measured before this one, and its wait went from 90 days to a year on 2026-10-08, after the measurement in ADR 0018.
 2. **Placeholder names and person-titled names get no track record,** beside the individuals you named: `redacted` stands for 2,744 trials of many companies, and 934 keys open with a personal title and hold no organization word. They get the class rate.
@@ -1214,7 +1214,7 @@ Each of these is mine. The ones that change or refine CLAUDE.md are in an ADR; A
 ### Files touched
 
 - New: `src/trialpulse/features/` (11 modules), `src/trialpulse/ingest/history.py`, `src/trialpulse/parquet.py`, `tests/features/` (7 files), `tests/ingest/test_history.py`, `docs/features.md`, `docs/adr/0018` to `0021`.
-- Changed: `config/project.yaml`, `src/trialpulse/config.py` (the `features` section), `src/trialpulse/contracts/sponsor.py` (`has_identity`), `src/trialpulse/cohort/build.py` (uses the shared writer), `tests/test_config.py`, `.gitattributes` and `.gitignore` (one line each), `pyproject.toml` (the mypy override for libraries without type information), `CLAUDE.md` (Amendments: ADRs 0019, 0020 and decisions 1 and 2 of 0021), `docs/progress.md`, `docs/interview_notes.md`.
+- Changed: `config/project.yaml`, `src/trialpulse/config.py` (the `features` section), `src/trialpulse/contracts/sponsor.py` (`has_identity`), `src/trialpulse/cohort/build.py` (uses the shared writer), `tests/test_config.py`, `.gitattributes` and `.gitignore` (one line each), `pyproject.toml` (the mypy override for libraries without type information), `SPEC.md` (Amendments: ADRs 0019, 0020 and decisions 1 and 2 of 0021), `docs/progress.md`, `docs/interview_notes.md`.
 
 ### Verify (PowerShell)
 
@@ -1329,7 +1329,7 @@ Decisions in this part that were mine: the five categories and the order of the 
 
 ### Acceptance criteria
 
-| Criterion (CLAUDE.md Step 9 and your review of Step 7) | Met | Evidence |
+| Criterion (SPEC.md Step 9 and your review of Step 7) | Met | Evidence |
 | --- | --- | --- |
 | The calibration diagnosis first, reported before anything else was fitted | Yes, as I read it (decision 1) | Part 1 was committed as `8ecf914` before the M1 commit `2a8f47b`, and no model other than M0 had been fitted on real rows before that commit; `docs/calibration_diagnosis.md`. I did not stop for your answer between the two |
 | M0 and M1 on the development origins | Yes | `data/results/walkforward/m0_dev.json` and `m1_dev.json`, 1,000 resamples each, 0 invalid; origins 2016-01-01 and 2017-01-01 only |
@@ -1421,7 +1421,7 @@ Two reviewers ran in parallel without contact, read-only on the repository, with
 
 ### Decisions made without asking
 
-Each of these is mine. The one that refines CLAUDE.md is in a proposed ADR.
+Each of these is mine. The one that refines SPEC.md is in a proposed ADR.
 
 1. **How I read "report it before fitting anything else".** I finished the diagnosis, wrote Part 1 and committed it, and only then fitted M1 on real rows (four minutes later). I did not stop and wait for your answer in between, because your message asks for one stop, after Step 9. If you meant a stop after the diagnosis, I did not make it. Two things to know: no number of Part 1 depends on M1, and the code of M1 and of the Cox models, with their tests on simulated rows, was written before the diagnosis ran.
 2. **Which rows M1 trains on** (ADR 0023, proposed). For a horizon of H months, only the landmark 0 rows first posted more than H months before the origin. Section 6 read literally gives every landmark 0 row before the origin, with censoring weights. I measured that reading on the development origins: among the registrations of the last H months only the trials that already ended have a label, the model sees how recent a row is, and it predicts a mean risk of 24.9% against an observed 1.9% (2016, 12 months), with an AUC of 0.599 instead of 0.677. The same ADR records the validation year (the latest 12 months of those registrations), the fixed settings, and the smaller selection that remains (finding 1).
@@ -1493,7 +1493,7 @@ uv run python -m trialpulse.nlp.llm_labeler --status
 
 **Approved.** His decisions, and what followed from each:
 
-- **ADR 0023 is accepted** and is in the Amendments of CLAUDE.md. **Stage 2 of ADR 0022 stays.** The 13 decisions of the Step 9 report are approved, "including continuing after committing the diagnosis".
+- **ADR 0023 is accepted** and is in the Amendments of SPEC.md. **Stage 2 of ADR 0022 stays.** The 13 decisions of the Step 9 report are approved, "including continuing after committing the diagnosis".
 - **DagsHub: "create a public repository named trialpulse under my account through the API".** Creating a public repository publishes outside this repository, so I asked once in chat before doing it, as the standing rule for pasted reviews says, and he confirmed. The repository exists (public, empty of code; it holds the MLflow experiment `trialpulse-development`). Three of the four runs were logged from commit `6d36e97`, each with its commit, dataset revision, parameters, metrics and files: `cox-l0`, `m0-calibration-diagnosis` and `m1-dev`. M0 is logged with the runs of Step 10 (see below), from the harness that also saves the scores.
   - **A failure on the way, fixed:** the first run arrived complete and was then reported as failed and left open on the server. At the end of a run on a server MLflow prints the run's address with an emoji in front, and the output of a command redirected to a file on Windows cannot encode that character. The print is switched off (commit `6d36e97`, with a test). I marked the open run as failed and moved it to the deleted runs of the experiment, which MLflow keeps and can restore; the experiment lists the complete runs only.
   - **M0's first run to DagsHub was lost to standby:** the laptop was in Modern Standby from 19:01 to 20:23 (the keep-awake hold of the app prevents idle sleep only). The run was throttled, was still computing 20 minutes after the wake and had logged nothing. I stopped it and its script (and checked by process list that both were gone, after the stray run of Step 9).
@@ -1509,7 +1509,7 @@ Date: 2026-10-10 to 2026-10-11. Status: **built and independently reviewed, wait
 **The three answers first.**
 
 1. **Acceptance criteria:** met, with one working agreement broken: three jobs ran longer than about an hour (the tuning of M4, 78 minutes; the walk-forward run of M4, 74 minutes; the paired comparison, 87 minutes, 86 of them for the pairs) and I did not stop to propose a cheaper plan first. See "Acceptance criteria" and decision 1.
-2. **Decisions made without asking:** 14, listed under "Decisions made without asking". The ones that refine CLAUDE.md are in ADR 0025, which is proposed, not accepted.
+2. **Decisions made without asking:** 14, listed under "Decisions made without asking". The ones that refine SPEC.md are in ADR 0025, which is proposed, not accepted.
 3. **Blocked, skipped or deferred:** nothing of Step 10 is blocked. The calibration remedy is a recommendation only, as you asked. Step 6 stands at 5,250 of 10,000 labels.
 
 ### What was built
@@ -1524,7 +1524,7 @@ Date: 2026-10-10 to 2026-10-11. Status: **built and independently reviewed, wait
 
 ### Acceptance criteria
 
-| Criterion (CLAUDE.md Step 10 and your review of Step 9) | Met | Evidence |
+| Criterion (SPEC.md Step 10 and your review of Step 9) | Met | Evidence |
 | --- | --- | --- |
 | M2, M3 and M4 with person-period training and CIF computation | Yes | `models/discrete_time.py`; `data/results/walkforward/m2_dev.json`, `m3_dev.json`, `m4_dev.json`, 1,000 resamples each, 0 invalid |
 | The no-covariate CIF matches Aalen-Johansen within tolerance (tested) | Yes | `tests/models/test_discrete_time.py::test_without_covariates_the_discrete_cif_matches_aalen_johansen`: within 0.004 at 6, 12, 18 and 24 months on 40,000 simulated trials with staggered entry and one end of observation |
@@ -1746,14 +1746,14 @@ Not covered by reviewer B: anything needing the network (the runs on DagsHub, wh
 ### Files touched
 
 - New: `src/trialpulse/models/discrete_time.py`, `src/trialpulse/models/tuning.py`, `src/trialpulse/eval/compare.py`, `config/tuned/m2.json`, `config/tuned/m3.json`, `config/tuned/m4.json`, `tests/models/test_discrete_time.py`, `tests/models/test_tuning.py`, `tests/models/test_tuned_files.py`, `tests/eval/test_compare.py`, `docs/adr/0024-the-model-ladder-nests.md`, `docs/adr/0025-discrete-time-models-tuning-and-comparison.md`.
-- Changed: `src/trialpulse/eval/walkforward.py`, `src/trialpulse/eval/bootstrap.py`, `src/trialpulse/eval/metrics.py`, `src/trialpulse/eval/results_dev.py`, `src/trialpulse/eval/diagnosis.py` (the later-fate table, from your review of Step 9), `src/trialpulse/tracking.py`, `src/trialpulse/config.py`, `config/project.yaml` (`tuning`), `pyproject.toml` and `uv.lock` (Optuna, which is in the locked stack), `tests/conftest.py`, `tests/eval/test_walkforward.py`, `tests/eval/test_metrics.py`, `tests/eval/test_results_dev.py`, `tests/eval/test_diagnosis.py`, `tests/test_tracking.py`, `tests/test_config.py`, `CLAUDE.md` (Amendments: ADRs 0023 and 0024), `docs/adr/0022-...md` and `docs/adr/0023-...md` (status lines), `docs/calibration_diagnosis.md`, `docs/results_dev.md`, `docs/progress.md`, `docs/interview_notes.md`.
+- Changed: `src/trialpulse/eval/walkforward.py`, `src/trialpulse/eval/bootstrap.py`, `src/trialpulse/eval/metrics.py`, `src/trialpulse/eval/results_dev.py`, `src/trialpulse/eval/diagnosis.py` (the later-fate table, from your review of Step 9), `src/trialpulse/tracking.py`, `src/trialpulse/config.py`, `config/project.yaml` (`tuning`), `pyproject.toml` and `uv.lock` (Optuna, which is in the locked stack), `tests/conftest.py`, `tests/eval/test_walkforward.py`, `tests/eval/test_metrics.py`, `tests/eval/test_results_dev.py`, `tests/eval/test_diagnosis.py`, `tests/test_tracking.py`, `tests/test_config.py`, `SPEC.md` (Amendments: ADRs 0023 and 0024), `docs/adr/0022-...md` and `docs/adr/0023-...md` (status lines), `docs/calibration_diagnosis.md`, `docs/results_dev.md`, `docs/progress.md`, `docs/interview_notes.md`.
 
 ### Verify (PowerShell)
 
 What to expect:
 
-- `uv run pytest tests/models -q` is CLAUDE.md's first verify command for this step and takes about two minutes.
-- CLAUDE.md's second command, with `--tune`, tunes M4 again (about 80 minutes) and then runs it (about 75 minutes). It is the last block below, apart from the rest, for when you have that time (with the comparison after it, about four hours): the tuning should choose the committed settings again, so `git status` should stay clean after it. The block before it runs M4 with the committed settings and no tuning.
+- `uv run pytest tests/models -q` is SPEC.md's first verify command for this step and takes about two minutes.
+- SPEC.md's second command, with `--tune`, tunes M4 again (about 80 minutes) and then runs it (about 75 minutes). It is the last block below, apart from the rest, for when you have that time (with the comparison after it, about four hours): the tuning should choose the committed settings again, so `git status` should stay clean after it. The block before it runs M4 with the committed settings and no tuning.
 - Run the model commands one at a time and keep the laptop awake: the lid or the power button puts it in standby, and a run then takes ten times as long.
 - M2 takes about 15 minutes, M3 about 15, each ablation rung about 35, M4 about 75, the comparison about 90. M0 and M1 take 10 and 3 minutes, as in Step 9.
 - After any model is run again, run the comparison again before `results_dev`: the document refuses a comparison that was made from other scores, and says so.
@@ -1789,7 +1789,7 @@ uv run python -m trialpulse.eval.results_dev
 git diff --stat docs/results_dev.md
 ```
 
-CLAUDE.md's verify command with the tuning (about four hours with the comparison):
+SPEC.md's verify command with the tuning (about four hours with the comparison):
 
 ```powershell
 uv run python -m trialpulse.eval.walkforward --model m4 --origins dev --tune
@@ -1802,7 +1802,7 @@ uv run python -m trialpulse.eval.results_dev
 
 **Approved.** His decisions, and what followed from each (the three answers: what was done with evidence is below; my own decisions are listed and flagged after it; nothing was skipped, and what waits is named at the end):
 
-- **ADR 0025 is accepted** and is in the Amendments of CLAUDE.md. **The 14 decisions are approved, including the three runs over an hour.** From now on a job expected to pass an hour is estimated and proposed first, except under the Step 11 rule below. Every job of this follow-up was under an hour (the longest, M4 at origin 2017, took 30 minutes).
+- **ADR 0025 is accepted** and is in the Amendments of SPEC.md. **The 14 decisions are approved, including the three runs over an hour.** From now on a job expected to pass an hour is estimated and proposed first, except under the Step 11 rule below. Every job of this follow-up was under an hour (the longest, M4 at origin 2017, took 30 minutes).
 - **The champion is M4 without the text families** (ADR 0026, accepted, in the Amendments). The text families stay in the report as the ablation rung `m4-text` and leave the production pipeline (Steps 13 and 14 compute no text feature). The rung that Step 10 called `m4-sponsor` is the new M4. M4 keeps the settings tuned in Step 10, which were chosen for the same learner on every family (decision of mine, flagged: a new tuning would cost about an hour and was not asked for). M1 is unchanged. Done in commit `1577bb0`.
   - **The runs** (ten jobs, all from commit `af27a17` with a clean tree, each logged to DagsHub): M4 for origin 2016 and for origin 2017; `m4-text` for each origin; the recalibration measurement; and the comparisons M4 against M1, M3, M0 and `m4-amendments`, and `m4-text` against M4. M4's AUC at 12 months over all landmark indices is 0.7196 at 2016 and 0.7295 at 2017, and `m4-text`'s 0.7138 and 0.7242: the numbers of `m4-sponsor` and of the old M4 in Step 10, as they should be (the fits are deterministic and only the names changed). The paired differences in AUC at 12 months, over both origins: M4 minus M1 at landmark 0 +0.0071 (-0.0092 to +0.0227); M4 minus M3 +0.0281 (+0.0218 to +0.0346); M4 minus M0 +0.1766 (+0.1655 to +0.1889); M4 minus `m4-amendments` +0.0146 (+0.0106 to +0.0184); `m4-text` minus M4 -0.0055 (-0.0101 to -0.0011). `docs/results_dev.md` was regenerated from these files.
   - **The result files of Step 10 under the old names** (`m4_dev.json` with text, `m4-sponsor_dev.json`, their scores, the combined comparison file, and three probe files of Step 9 that were never logged) were moved to `data/results/superseded/step10/`, not deleted. The comparisons that do not involve M4 (M2 against M0, M3 against M2, `m4-amendments` against `m4-design`) were split from the combined file into one file per pair, keeping the record of the run that made them.
@@ -1832,7 +1832,7 @@ Open questions:
 
 Waiting, not skipped: Step 6 (the sample, then the final model, the reasons table and the EDA addendum); the code of the locked run (item 3 of the draft's run plan); the two decisions above; then the registration and the locked run.
 
-Files touched in this follow-up: `CLAUDE.md` (Amendments: ADRs 0025 and 0026), `docs/adr/0025-...md`, `docs/adr/0026-the-champion-leaves-out-the-text-families.md` (new), `docs/adr/0027-recalibration-of-m4.md` (new; its Result section added after the measurement), `src/trialpulse/models/discrete_time.py`, `src/trialpulse/models/recalibration.py` (new), `src/trialpulse/eval/compare.py`, `src/trialpulse/eval/results_dev.py`, `scripts/labeling_batch.ps1` (new), `tests/models/test_recalibration.py` (new), `tests/models/test_discrete_time.py`, `tests/models/test_tuned_files.py`, `tests/eval/test_compare.py`, `tests/eval/test_results_dev.py`, `tests/eval/test_walkforward.py`, the slow marks in 33 test modules (commit `8947465`), `docs/results_dev.md`, `docs/preregistration.md`, `docs/progress.md`, `docs/interview_notes.md`.
+Files touched in this follow-up: `SPEC.md` (Amendments: ADRs 0025 and 0026), `docs/adr/0025-...md`, `docs/adr/0026-the-champion-leaves-out-the-text-families.md` (new), `docs/adr/0027-recalibration-of-m4.md` (new; its Result section added after the measurement), `src/trialpulse/models/discrete_time.py`, `src/trialpulse/models/recalibration.py` (new), `src/trialpulse/eval/compare.py`, `src/trialpulse/eval/results_dev.py`, `scripts/labeling_batch.ps1` (new), `tests/models/test_recalibration.py` (new), `tests/models/test_discrete_time.py`, `tests/models/test_tuned_files.py`, `tests/eval/test_compare.py`, `tests/eval/test_results_dev.py`, `tests/eval/test_walkforward.py`, the slow marks in 33 test modules (commit `8947465`), `docs/results_dev.md`, `docs/preregistration.md`, `docs/progress.md`, `docs/interview_notes.md`.
 
 #### Verify (PowerShell)
 
@@ -1882,7 +1882,7 @@ uv run python -m trialpulse.eval.results_dev
 git diff --stat docs/results_dev.md
 ```
 
-`git diff` should then show changes in the "Runs" and "Run time and size" tables only. Do not run CLAUDE.md's Step 10 command with `--tune`: it would tune the new M4 again (about an hour) and rewrite `config/tuned/m4.json`, which ADR 0026 keeps as it is.
+`git diff` should then show changes in the "Runs" and "Run time and size" tables only. Do not run SPEC.md's Step 10 command with `--tune`: it would tune the new M4 again (about an hour) and rewrite `config/tuned/m4.json`, which ADR 0026 keeps as it is.
 
 ### Review of the Step 10 follow-up and the pre-registration draft (Aakrisht, 2026-10-21) and what was done
 
@@ -1940,7 +1940,7 @@ What to expect:
 
 - The full test run takes about eight minutes; the default run about thirty seconds.
 - `llm_labeler --status` shows 10,000 labeled and 0 remaining, with no request. `distill --dev` reprints the dev score of the final model (macro-F1 0.790) without changing a file.
-- **Do not run `uv run python -m trialpulse.nlp.distill` with no flag** (CLAUDE.md's Step 6 verify command): it trains again, which rewrites the model file and its training time, changes the model's hash (which the registration will pin) and the model name in `docs/eda.md`. `--dev` checks the model without that.
+- **Do not run `uv run python -m trialpulse.nlp.distill` with no flag** (SPEC.md's Step 6 verify command): it trains again, which rewrites the model file and its training time, changes the model's hash (which the registration will pin) and the model name in `docs/eda.md`. `--dev` checks the model without that.
 - `eda.report` should print "Up to date" and `git status --short` nothing.
 - The scheduled task is gone: `Get-ScheduledTask` prints an error that it cannot find it.
 
@@ -1981,7 +1981,7 @@ uv run python -m trialpulse.eval.hypotheses h3 --origins dev
 - 2026-10-21 15:49: the dry run found a real defect: the variant run at 2017 stopped on a singular matrix in the calibration fit (Newton-Raphson overshooting when predicted and observed risks are far apart). Fixed and committed: step-halving on the log-likelihood and a least-squares solve; the 24 stored calibration slopes and intercepts of M2, M3 and M4 on the development origins are reproduced to 3e-16, and a new test fails on the old solver with the same error. Next: the 2017 variant run again.
 - 2026-10-21 16:01: the variant run at 2017 with the fixed fit completed (run m4-2017-unknown-as-stop from ececc62, 12 minutes): the main 480,046 training rows, 95,924 variant rows; development evidence only: AUC at 12 months 0.729 to 0.696, at 24 months 0.707 to 0.595, calibration slope at 24 months 0.851 to 0.398. The dry run covered every piece that can run without the unlock: the variant cohort, its features, the variant runs and the recorded inputs of a comparison. H5, the comparisons on the test origins and the generator need the locked files and are covered by the synthetic tests.
 
-Files touched in this round: `CLAUDE.md` (Amendments: ADRs 0028 and 0029), `docs/adr/0028-cause-specific-results-without-a-cause-specific-model.md` and `docs/adr/0029-the-unknown-sensitivity-analysis.md` (new), `src/trialpulse/eval/compare.py`, `src/trialpulse/eval/hypotheses.py` (new), `src/trialpulse/eval/results.py` (new), `src/trialpulse/eval/results_dev.py`, `src/trialpulse/eval/walkforward.py`, `src/trialpulse/eval/rows.py`, `src/trialpulse/cohort/outcomes.py`, `src/trialpulse/cohort/build.py`, `src/trialpulse/features/build.py`, `src/trialpulse/nlp/distill.py`, `src/trialpulse/eda/analysis.py`, `src/trialpulse/eda/results.py`, `src/trialpulse/eda/document.py`, `src/trialpulse/eda/charts.py`, `src/trialpulse/eda/refs.py`, `src/trialpulse/eda/report.py`, `tests/eval/test_compare.py`, `tests/eval/test_hypotheses.py` (new), `tests/eval/test_results.py` (new), `tests/eval/test_results_dev.py`, `tests/eval/test_walkforward.py`, `tests/models/test_discrete_time.py`, `tests/cohort/test_cohort.py`, `tests/cohort/test_build.py`, `tests/features/test_build.py`, `tests/nlp/test_distill.py`, `tests/eda/test_reasons.py` (new), `tests/eda/test_report.py`, `tests/eda/test_charts.py`, `docs/preregistration.md`, `docs/reason_labeling.md`, `docs/eda.md`, `docs/figures/eda_10_reasons_by_year_descriptive.png` (new), `docs/results/test_distilled.json` (new), `docs/progress.md`, `docs/interview_notes.md`.
+Files touched in this round: `SPEC.md` (Amendments: ADRs 0028 and 0029), `docs/adr/0028-cause-specific-results-without-a-cause-specific-model.md` and `docs/adr/0029-the-unknown-sensitivity-analysis.md` (new), `src/trialpulse/eval/compare.py`, `src/trialpulse/eval/hypotheses.py` (new), `src/trialpulse/eval/results.py` (new), `src/trialpulse/eval/results_dev.py`, `src/trialpulse/eval/walkforward.py`, `src/trialpulse/eval/rows.py`, `src/trialpulse/cohort/outcomes.py`, `src/trialpulse/cohort/build.py`, `src/trialpulse/features/build.py`, `src/trialpulse/nlp/distill.py`, `src/trialpulse/eda/analysis.py`, `src/trialpulse/eda/results.py`, `src/trialpulse/eda/document.py`, `src/trialpulse/eda/charts.py`, `src/trialpulse/eda/refs.py`, `src/trialpulse/eda/report.py`, `tests/eval/test_compare.py`, `tests/eval/test_hypotheses.py` (new), `tests/eval/test_results.py` (new), `tests/eval/test_results_dev.py`, `tests/eval/test_walkforward.py`, `tests/models/test_discrete_time.py`, `tests/cohort/test_cohort.py`, `tests/cohort/test_build.py`, `tests/features/test_build.py`, `tests/nlp/test_distill.py`, `tests/eda/test_reasons.py` (new), `tests/eda/test_report.py`, `tests/eda/test_charts.py`, `docs/preregistration.md`, `docs/reason_labeling.md`, `docs/eda.md`, `docs/figures/eda_10_reasons_by_year_descriptive.png` (new), `docs/results/test_distilled.json` (new), `docs/progress.md`, `docs/interview_notes.md`.
 
 #### The two-reviewer check of this round
 
@@ -2056,7 +2056,7 @@ What else the run shows (secondary, in `docs/results.md`):
 
 ### Acceptance criteria
 
-| Criterion (CLAUDE.md Step 11, the registration and your instructions of 2026-10-21) | Met | Evidence |
+| Criterion (SPEC.md Step 11, the registration and your instructions of 2026-10-21) | Met | Evidence |
 | --- | --- | --- |
 | The registration commit precedes the results commit, both hashes cited | Yes | Registration `2ee8498` (2026-10-21); results `4991ea5` and `9c635aa` (2026-10-23), both descendants of the tag. The hashes are cited in this report, not in `docs/results.md` (next row). `git log --oneline -- docs/preregistration.md docs/results.md` lists the two results commits above `2ee8498` (newest first) |
 | `docs/results.md` cites the tagged commit and the results commit (registration, section 4) | **No** | It cites the tagged commit only (its "Registration" line); the generator is frozen at the tag, and a file cannot name the commit that holds it. Open question 1 |
@@ -2093,7 +2093,7 @@ None was a failing job: twice the network, once the laptop shutting down. The lo
    - (a) Leave the generated file as it is; the hashes are cited here and in the Step 11 report. **Recommended:** nothing the registration protects is affected, and the generator stays the tagged code.
    - (b) In Step 12, add a line to the generator that names the first commit after the tag that holds `docs/results.md`, and regenerate. The numbers cannot change, but the file would then come from code newer than the tag, which needs saying in the file.
    - (c) Add the line by hand. Not recommended: the file says it is generated and must not be edited by hand.
-2. **CLAUDE.md's Step 11 verify command** `walkforward --model all --origins test --unlock-test` does not exist: the harness takes one model per run, and the approved run plan (section 4 of the registration) runs one job per origin and per comparison pair. The verify block below gives the commands that reproduce the results without running the models again.
+2. **SPEC.md's Step 11 verify command** `walkforward --model all --origins test --unlock-test` does not exist: the harness takes one model per run, and the approved run plan (section 4 of the registration) runs one job per origin and per comparison pair. The verify block below gives the commands that reproduce the results without running the models again.
 3. **One reading in `docs/results.md` prints a false inequality.** Its table of hypotheses reads H1 as "absolute difference 0.0027 < 0.02 at 12 months, and -0.0013 > 0 at 24 months": the generator fills a fixed template with the observed values whether or not the condition held. The verdict beside it ("Condition met: no") and every other place say it correctly ("not above 0"). Like open question 1, it needs a change to the frozen generator; I recommend fixing both in Step 12, with `docs/results.md` regenerated from the same result files and a line saying which commit generated it.
 
 ### Files touched
@@ -2142,7 +2142,7 @@ Two reviewers, one on the numbers and the registered rules, one on the claims an
 | B9 | The verify block's expectation for `eval.results` was right for one place and wrong for the other | Both outcomes given, with a warning not to run the commands a refusal lists |
 | Nits | A3 and A4 (two times rounded or off by a minute), A7 (H3's "on these origins" read per origin contradicts the 2019 interval), A8 (the false inequality in the generated H1 reading), A10 (git log lists newest first), B3 (the text families lowered the AUC on the development origins, not "as on"), B10 (`docs/results.md` missing from `.gitattributes`), B13 (a correction counted as a decision) | All applied; A8 is open question 3 |
 
-Rejected by the refuters: B2 (the sentence that the lapsed trials are mostly not ranked high was called unmeasured; the calibration tables of the main and variant files support it, but I replaced it with the plainer statement the AUC itself shows) and B12 (a forward note that H3's falsification limits what Steps 12 and 18 may claim; not a defect of Step 11, and CLAUDE.md Section 2 already binds those steps).
+Rejected by the refuters: B2 (the sentence that the lapsed trials are mostly not ranked high was called unmeasured; the calibration tables of the main and variant files support it, but I replaced it with the plainer statement the AUC itself shows) and B12 (a forward note that H3's falsification limits what Steps 12 and 18 may claim; not a defect of Step 11, and SPEC.md Section 2 already binds those steps).
 
 #### Checkpoints
 
@@ -2157,7 +2157,7 @@ Date: 2026-10-25 to 2026-10-26. Status: **approved by Aakrisht on 2026-10-26** (
 **The three answers first.**
 
 1. **Acceptance criteria:** met, with evidence in the table below, and so are your four rules and the three follow-ups of the Step 11 review.
-2. **Decisions made without asking:** nine, listed and flagged under "Decisions made without asking". The ones that refine CLAUDE.md are in ADR 0033, which is proposed, not accepted.
+2. **Decisions made without asking:** nine, listed and flagged under "Decisions made without asking". The ones that refine SPEC.md are in ADR 0033, which is proposed, not accepted.
 3. **Blocked, skipped or deferred:** nothing of Step 12. The card of the served model waits for Step 13, which trains it (the model card says so). Nothing was logged to MLflow, because Step 12 evaluates no metric (decision 7). Two questions about ADR 0008 headers on older documents are yours (open questions 2 and 3).
 
 ### The follow-ups of the Step 11 review
@@ -2190,7 +2190,7 @@ Date: 2026-10-25 to 2026-10-26. Status: **approved by Aakrisht on 2026-10-26** (
 
 ### Acceptance criteria
 
-| Criterion (CLAUDE.md Step 12 and your rules of 2026-10-25) | Met | Evidence |
+| Criterion (SPEC.md Step 12 and your rules of 2026-10-25) | Met | Evidence |
 | --- | --- | --- |
 | SHAP global importance and per-prediction drivers for M4 | Yes | `docs/explanations.md` ("What moves the explained log-odds", and the drivers at each timeline point); `trialpulse.explain.drivers`; tests: the values add up to the target within 1e-9, the target is the stop-against-continue log-odds per interval, the expected value and the interval column are not swapped, the simulated drivers rank first with their direction |
 | Three example risk timelines by a seeded draw from test-origin trials: one stopped, one completed, one still open | Yes | `docs/explanations.md`, three figures; the rule is ADR 0033; tests: the draw pinned to an exact triple for a seed, sorted before the draw, lapsed trials and trials at one origin only not eligible, each point explained by its origin's model, and the whole command on two origins with two models |
@@ -2206,7 +2206,7 @@ Date: 2026-10-25 to 2026-10-26. Status: **approved by Aakrisht on 2026-10-26** (
 ### Decisions made without asking
 
 1. **What the SHAP values explain** (ADR 0033): the log-odds of an early stop against continuing, averaged over the horizon's intervals, not the served cumulative incidence, which no additive split of the trees reaches. Exact and cheap enough for Step 13 to store drivers for every open trial each week; the rank agreement says how closely it follows the served risk.
-2. **LightGBM's own TreeSHAP instead of the shap package.** CLAUDE.md lists SHAP in the locked stack; `pred_contrib` runs the same algorithm on these trees, so the package (with numba and llvmlite) is not added.
+2. **LightGBM's own TreeSHAP instead of the shap package.** SPEC.md lists SHAP in the locked stack; `pred_contrib` runs the same algorithm on these trees, so the package (with numba and llvmlite) is not added.
 3. **The explained models are refitted, not saved by the locked run**, and are used only if they reproduce every saved score (they do, with a difference of 0.0). Cached in `data/explain/`.
 4. **A seeded sample of 20,000 evaluation rows per origin** for the importance and the rank agreement, and a direction only for number features, from the 12-month explanation of the 2018 sample, with a rank correlation of at least 0.1 in size.
 5. **The timeline rule:** trials with evaluation rows at both test origins (the 2020 stress origin is not used), outcome stopped, completed or open at the cutoff, lapsed trials excluded, ids sorted, the project's seed, the order stopped, completed, open.
@@ -2249,7 +2249,7 @@ Rejected by the refuters: N8 (citing the proposed ADR 0033 in the card without a
 
 ### Files touched
 
-New: `src/trialpulse/explain/__init__.py`, `drivers.py`, `timelines.py`, `report.py`; `tests/explain/conftest.py`, `test_drivers.py`, `test_timelines.py`, `test_report.py`; `tests/test_cards.py`; `docs/explanations.md` (generated) and `docs/figures/explain_importance_12m.png`, `explain_timeline_1.png` to `explain_timeline_3.png` (generated); `docs/model_card.md`; `docs/data_card.md`; ADRs 0030 to 0033. Changed: `src/trialpulse/eval/results.py`, `tests/eval/test_results.py`, `docs/results.md` (regenerated), `src/trialpulse/eda/figures.py`, `.gitattributes`, `.github/workflows/ci.yml` (full history for the record test), `CLAUDE.md` (Amendments: ADRs 0030 to 0032), `README.md`, `docs/progress.md`, `docs/interview_notes.md`.
+New: `src/trialpulse/explain/__init__.py`, `drivers.py`, `timelines.py`, `report.py`; `tests/explain/conftest.py`, `test_drivers.py`, `test_timelines.py`, `test_report.py`; `tests/test_cards.py`; `docs/explanations.md` (generated) and `docs/figures/explain_importance_12m.png`, `explain_timeline_1.png` to `explain_timeline_3.png` (generated); `docs/model_card.md`; `docs/data_card.md`; ADRs 0030 to 0033. Changed: `src/trialpulse/eval/results.py`, `tests/eval/test_results.py`, `docs/results.md` (regenerated), `src/trialpulse/eda/figures.py`, `.gitattributes`, `.github/workflows/ci.yml` (full history for the record test), `SPEC.md` (Amendments: ADRs 0030 to 0032), `README.md`, `docs/progress.md`, `docs/interview_notes.md`.
 
 Commits: `25beca7` (ADRs 0030 to 0032), `4d21615` (the generator fix and the regenerated results), `146fad2` (the explanation code, ADR 0033), `6fa59ca` (number display and timeline ticks), `9ef3a23` (the explanations and the cards), `306a5b9` (LF for the explanations), `016b674` (ADR 0033's estimate), `da146f0` (the review's code and test fixes), `95098c0` (a checkpoint), and the documents commit of this report.
 
@@ -2446,7 +2446,7 @@ A second reviewer then checked every claim and number in these documents against
 ### Files touched
 
 - New: `docs/adr/0034-scoring-between-landmarks-and-beyond-landmark-6.md`, `docs/adr/0035-a-cheaper-exact-driver-pass.md`, `docs/scoring_checks.md`, `alembic/versions/0003_served_scores.py`, `src/trialpulse/scoring/{__init__,rows,features,checks,score,champion,serving}.py`, `tests/features/test_served_keys.py`, `tests/scoring/{conftest,test_rows,test_checks,test_score,test_predict,test_champion,test_serving,test_publish,test_parity}.py`.
-- Changed: `CLAUDE.md` (Amendments), `docs/model_card.md`, `docs/explanations.md`, `docs/progress.md`, `docs/interview_notes.md`, `docs/calibration_diagnosis.md` and `src/trialpulse/eval/diagnosis.py` (the Step 12 follow-up), `src/trialpulse/cohort/landmarks.py`, `src/trialpulse/features/{states,build}.py`, `src/trialpulse/dates.py`, `src/trialpulse/explain/drivers.py`, `tests/explain/test_drivers.py`, `tests/test_cards.py`, `tests/warehouse/test_migrations.py`, `.github/workflows/ci.yml`.
+- Changed: `SPEC.md` (Amendments), `docs/model_card.md`, `docs/explanations.md`, `docs/progress.md`, `docs/interview_notes.md`, `docs/calibration_diagnosis.md` and `src/trialpulse/eval/diagnosis.py` (the Step 12 follow-up), `src/trialpulse/cohort/landmarks.py`, `src/trialpulse/features/{states,build}.py`, `src/trialpulse/dates.py`, `src/trialpulse/explain/drivers.py`, `tests/explain/test_drivers.py`, `tests/test_cards.py`, `tests/warehouse/test_migrations.py`, `.github/workflows/ci.yml`.
 
 ### Verify (PowerShell)
 
@@ -2556,10 +2556,10 @@ Two independent reviewers with distinct lenses (numbers and point-in-time; opera
 | N1 (high): an open trial censored at the data date itself got no weight in partial-horizon grades and on the horizon's last day (the gate's window end): AUC of stops against completions only | Confirmed (synthetic: 0.9652 against the true 0.9978) | Open trials censored at the end of the data date; a test through `live_outcomes` that fails on the old code (`3bd5b9a`) |
 | N2 (medium): the replay and the window kept rows whose trial the final cohort had ended or censored by the prediction date (1,431,639 of 6,181,236 replay rows) | Confirmed (the landmark rows leave them out) | Left out and counted; replay regraded locally: 12-month AUC 0.7521 to 0.7506 (`3bd5b9a`) |
 | N3 (low): a live lapse is final in grading, unlike ADR 0014's cohort rule | A difference ADR 0077 states | None |
-| N4 and F1 (low): "53 features" in the drift module's text | Confirmed (CLAUDE.md was already current) | `6485d33` |
+| N4 and F1 (low): "53 features" in the drift module's text | Confirmed (SPEC.md was already current) | `6485d33` |
 | F3 (high): the challenger's run did not log meta.json, so a by-hand promotion would break the daily fetch | Confirmed (`retrain.py` logged `meta["files"]` only) | Logged with the bundle; tested (`a231310`) |
 | F4 (medium): an error in the Alerts step failed a successful daily run | Confirmed | `continue-on-error`; `always()` on the step and the job tested (mutant M6 survived before) (`fe4f84c`) |
-| F6 (medium): CLAUDE.md's Step 17 verify commands name modules and a workflow that do not exist | Confirmed | ADR 0082, proposed for Aakrisht (`6485d33`) |
+| F6 (medium): SPEC.md's Step 17 verify commands name modules and a workflow that do not exist | Confirmed | ADR 0082, proposed for Aakrisht (`6485d33`) |
 | F2 (medium): the masking of unexpected errors missed IP literals, libpq's server names, keyword passwords, user:password@host, onrender.com | Confirmed | Masked, each form tested (`718bd82`) |
 | F5 (low): the network guard missed psycopg's C sockets and asyncio's Windows loop for IP literals | Confirmed (the reviewer's probe) | Both guarded and tested; UDP and gethostbyname stated as outside (`d80e041`) |
 | M3 (low): migration 0007's grant to the API role is untested | Confirmed; the role's default privileges cover the views too | None |
@@ -2805,7 +2805,7 @@ Aakrisht at the laptop (charger in). His decisions of 2026-11-08: ADR 0075 (spon
 
 ### Done before item A
 
-- **ADR 0075** (`docs/adr/0075-the-overlap-check-counts-sponsor-renames-by-cause.md`, Accepted) and its line in CLAUDE.md's amendments; ADR 0074's status set to Accepted, with its amendment line; CLAUDE.md's Step 15 verify line now maps `-p 8000:10000` (`1e333f8`).
+- **ADR 0075** (`docs/adr/0075-the-overlap-check-counts-sponsor-renames-by-cause.md`, Accepted) and its line in SPEC.md's amendments; ADR 0074's status set to Accepted, with its amendment line; SPEC.md's Step 15 verify line now maps `-p 8000:10000` (`1e333f8`).
 - **`gap.compare`** (`1e333f8`): `classify_sponsor` reads the two releases' raw lead sponsor names for the same version (a changed name is a registry rename made without a new version; the same name, a name on one side, another Unicode form or no raw row is unexplained); `sponsor_renames` counts them, the renamed trials and their gap rows; `verdict` holds the three conditions; the overlap also reports the agreement on the feature columns other than the sponsor's. 15 tests in `tests/gap/test_compare.py` (6 new cases of the classifier, the counts, the agreement without the sponsor, the verdict).
 - **The gap source cited** in the README and the data card: `anamnesis-data/clinical_trials_history` at v2026.11.04 (commit `2b7c8b0e4c00`), published by Anamnesis Data, its card's citation, the same CC BY-NC 4.0 terms; no contact address (`ed5f3a0`).
 - **The seed date of ADR 0074 as code** (`3d89db6`): `rebootstrap.seed_date` takes the latest tail day on which the API pull holds no record the release lacks, and parity 5b writes it with the lacking records posted before the first daily pull would start (2 tests).
@@ -2839,7 +2839,7 @@ Unattended run on the laptop (charger in). No Neon write, no deployment, `daily.
 
 ### Track 1: ADR 0073 (accepted by Aakrisht on 2026-11-08), done
 
-- **ADR 0073** (`docs/adr/0073-the-gap-release-read-under-the-pinned-rules.md`), in CLAUDE.md's amendments: the eight unlisted columns as built; failed-review versions keep the pinned rule (dated at their reset notice) on pinned and gap rows; an intervention without a name (missing or empty) is left out on both paths.
+- **ADR 0073** (`docs/adr/0073-the-gap-release-read-under-the-pinned-rules.md`), in SPEC.md's amendments: the eight unlisted columns as built; failed-review versions keep the pinned rule (dated at their reset notice) on pinned and gap rows; an intervention without a name (missing or empty) is left out on both paths.
 - **Adapter** (`gap/adapter.py`): a version with an empty post date and a reset notice is now kept at its reset notice and counted; neither date, or a public version with a reset notice, is still refused. Merged registrations kept and counted: 106 versions of 31 trials in the release (2 after the cutoff); 104 versions of 29 trials in the pinned warehouse, with 29 outcome rows, 80 landmark rows and 6 test-origin evaluation rows.
 - **Nameless interventions:** `distinct_intervention_types` and `intervention_lists_sql` leave out a pair whose name is missing or empty; the census compares raw pairs without such entries and counts the records listing one. Tests on both paths, the SQL twin and the census.
   - The pinned config has 0 such entries (0 missing, 0 empty, 0 blank of 9,401,447 rows): the warehouse is unchanged and was not rebuilt. The slow test `tests/features/test_intervention_lists_on_the_warehouse.py` passes.
@@ -2935,7 +2935,7 @@ Nothing was deployed and no account was touched. Sources: Render's documentation
 - **The dashboard on Streamlit Community Cloud:** entry `app/Home.py`, Python 3.12, the secret `API_URL`. `app/requirements.txt` already holds only `httpx`, `plotly` and `streamlit` at `uv.lock`'s versions (held by `tests/app/test_imports.py`); Community Cloud reads the entry point's folder before the repository's root, so it wins over the root's `uv.lock`. **Local check** against the local API (port 8501): Overview, Portfolio, Trial detail (score card, drivers, timeline), Landscape, Why trials stop and Model health all loaded, each with the notice and the attribution. With the API stopped, a new trial showed "The API service is starting (it sleeps when idle); retrying in 5 seconds.", and after about 3 minutes "The API did not answer within about 3 minutes..." with a "Try again" button, no traceback.
 - **`docs/deploy.md`:** the click-by-click runbook for Render and Community Cloud with placeholders only, where each secret goes, and what to check after each step.
 
-Decisions made on my own: region `virginia` (from the Neon host's region token, read without printing the URL); `autoDeployTrigger: checksPass` rather than `commit`; the default port moved to 10000. Note: CLAUDE.md's Step 15 verify line (`docker run --rm -p 8000:8000 ...`) predates ADR 0065; with the image's port it is `-p 8000:10000`.
+Decisions made on my own: region `virginia` (from the Neon host's region token, read without printing the URL); `autoDeployTrigger: checksPass` rather than `commit`; the default port moved to 10000. Note: SPEC.md's Step 15 verify line (`docker run --rm -p 8000:8000 ...`) predates ADR 0065; with the image's port it is `-p 8000:10000`.
 
 ## Step 14, the gap read of ADR 0041 (2026-11-07): stopped at item 3, the schema comparison
 
@@ -3002,7 +3002,7 @@ Aakrisht's decisions of 2026-11-07: the census's 2% bound approved; storage opti
 | 0070 | Display rows of served trials only; the job prunes after publication, the bulk command keeps served trials | Test: with an unserved trial planted under a named sponsor and an area, no GET route shows its title, its id appears only in its own timeline, and its risk is 404 (a fault that drops the API's served filter fails it). The dashboard reaches only the API (`tests/app/test_imports.py`) | `310745d` |
 | 0071 | The census's registry bound (approved), recorded | Its tests landed in `ae57c89` | `f8a75d2` |
 
-CLAUDE.md's Amendments gain the four lines. Also built: `uv run python -m trialpulse.live.registry --attach-decisions`, which logs Step 13's result file to the champion's run only if its SHA-256 is the one the day-0 check validated (`fe8d035`). The full suite with Postgres required: 1,511 passed (626 s), and the 2 tests of that command.
+SPEC.md's Amendments gain the four lines. Also built: `uv run python -m trialpulse.live.registry --attach-decisions`, which logs Step 13's result file to the champion's run only if its SHA-256 is the one the day-0 check validated (`fe8d035`). The full suite with Postgres required: 1,511 passed (626 s), and the 2 tests of that command.
 
 ### The estimate with the options in place: 683.9 MB, under the 700 MB line
 
@@ -3163,7 +3163,7 @@ Combinations: 1 + 3 gives 720.2 MB (still over); **1 + 3 + 4 gives 676.5 MB** (3
 
 **W1 or W2.** Without the measurement, my recommendation stays W1 (one transaction, as built and tested), on one condition: the probe projects the 167.6 MB write at under 10 minutes. The transaction is active for the whole copy, so Neon's 5-minute limit on sessions idle in a transaction (ADR 0058) does not apply; the risk of W1 is a dropped connection during a long copy, which leaves nothing written and is simply run again. If the projection is past 10 minutes, W2.
 
-### Phase B report: the three checks of CLAUDE.md Section 4
+### Phase B report: the three checks of SPEC.md Section 4
 
 **1. Met, with evidence?** Item 1 done (`SPONSOR_ID_KEY` in `.env`, 256 bits, never printed). Item 2 done: nine fixable findings, all held, all fixed with tests (`ae57c89`, `c37c7fd`); three wording findings corrected here; 17 of 17 mutants killed; full suite 1,504 passed with Postgres required. Item 3 met: both feeds pass with no difference at any of 10 checkpoints. Item 4 done: 867.3 MB, over the line, with options and measured savings. Item 5 blocked (above).
 
@@ -3185,7 +3185,7 @@ Each replay takes about 75 minutes and 8 GB with the charger in, and replaces th
 
 Aakrisht's phase A, item by item, on this laptop and the local Postgres only (nothing on Neon). His two decisions came first: the seeded test database draws its risks from integers, and the stubs were recorded again once (`b7edd2a`; the stub test passes here and in CI, 1,410 passed on Linux); the bootstrap writes in one transaction with every row prepared first (W1), timed on the local Postgres first, and if the write to Neon would take more than about 2 minutes, the work stops for him before any switch to W2.
 
-### Phase A report: the three checks of CLAUDE.md Section 4
+### Phase A report: the three checks of SPEC.md Section 4
 
 **1. Were the acceptance criteria met, with evidence?**
 
@@ -3265,7 +3265,7 @@ The bootstrap needs `SPONSOR_ID_KEY` in `.env`. The replay replaces the local da
 3. The DuckDB cap of 10 GB and 8 threads in the build: a resource setting that does not change the output (the guard and the second build show it).
 4. **Docker Desktop was repaired.** After the laptop restarted at 19:36, Docker Desktop's backend crashed on start: it could not move aside a dead socket file from 31 October in `%LOCALAPPDATA%\docker-secrets-engine`, which Windows reports as inaccessible (error 1920), and it offered only Quit or Reset to factory defaults. A reset would have deleted the local Postgres volume, so instead I quit it and renamed that folder to `docker-secrets-engine.stale-20261104` (reversible). Docker Desktop then started, and the local Postgres came up healthy with its data. The renamed folder can be deleted once Windows lets go of the file.
 
-**Files touched.** `b7edd2a..970cf9e`, 25 files: `CLAUDE.md` (two Amendments lines); `docs/adr/0066-the-content-hash-covers-the-submitted-status.md` and `docs/adr/0067-intervention-types-join-the-canonical-version-schema.md` (new); `docs/data_audit.md`, `docs/eda.md`, `docs/features.md`, `docs/progress.md`; `src/trialpulse/contracts/versions.py`, `src/trialpulse/features/registry.py`, `src/trialpulse/live/contract.py`, `src/trialpulse/live/export.py`, `src/trialpulse/live/pull.py`, `src/trialpulse/nlp/distill.py`, `src/trialpulse/warehouse/audit.py`, `src/trialpulse/warehouse/build.py`, `src/trialpulse/warehouse/compare.py` (new); `tests/contracts/test_versions.py`, `tests/features/conftest.py`, `tests/live/test_contract.py`, `tests/nlp/test_distill.py`, `tests/warehouse/conftest.py`, `tests/warehouse/test_build.py`, `tests/warehouse/test_compare.py` (new), `tests/warehouse/test_migrations.py`, `tests/warehouse/test_parity.py`. After the check (`e9491a5`, `6baa094`, `893776f`): `src/trialpulse/warehouse/compare.py`, `src/trialpulse/contracts/versions.py`, `docs/adr/0067-...`, `tests/warehouse/test_compare.py`, `tests/contracts/test_versions.py`, `tests/features/test_intervention_lists_on_the_warehouse.py` (new).
+**Files touched.** `b7edd2a..970cf9e`, 25 files: `SPEC.md` (two Amendments lines); `docs/adr/0066-the-content-hash-covers-the-submitted-status.md` and `docs/adr/0067-intervention-types-join-the-canonical-version-schema.md` (new); `docs/data_audit.md`, `docs/eda.md`, `docs/features.md`, `docs/progress.md`; `src/trialpulse/contracts/versions.py`, `src/trialpulse/features/registry.py`, `src/trialpulse/live/contract.py`, `src/trialpulse/live/export.py`, `src/trialpulse/live/pull.py`, `src/trialpulse/nlp/distill.py`, `src/trialpulse/warehouse/audit.py`, `src/trialpulse/warehouse/build.py`, `src/trialpulse/warehouse/compare.py` (new); `tests/contracts/test_versions.py`, `tests/features/conftest.py`, `tests/live/test_contract.py`, `tests/nlp/test_distill.py`, `tests/warehouse/conftest.py`, `tests/warehouse/test_build.py`, `tests/warehouse/test_compare.py` (new), `tests/warehouse/test_migrations.py`, `tests/warehouse/test_parity.py`. After the check (`e9491a5`, `6baa094`, `893776f`): `src/trialpulse/warehouse/compare.py`, `src/trialpulse/contracts/versions.py`, `docs/adr/0067-...`, `tests/warehouse/test_compare.py`, `tests/contracts/test_versions.py`, `tests/features/test_intervention_lists_on_the_warehouse.py` (new).
 
 **The check of this item** (an independent agent, read-only, with mutation testing on a scratch clone; 7 findings, none fatal; each verified before acting):
 
@@ -3652,7 +3652,7 @@ What the API needs: a container (`Dockerfile.api`) or a Python ASGI app; outboun
 | Docker or Python | Docker from a Dockerfile at any path (`Dockerfile.api` as is), or a native Python runtime | Python (ASGI, FastAPI detected) as serverless functions; no Docker; bundle limit 500 MB, 300 s per request | Docker | Docker Spaces need a paid plan to create |
 | Payment card | Not required: without a payment method, free services are suspended for the month when the bandwidth is used up | Not required | **Required** (a $29 authorization hold) | PRO for a Docker Space |
 | Sleep and wake | Spins down after 15 minutes without inbound traffic; spinning up takes about a minute, and browsers see a loading page meanwhile (the dashboard's client now waits out such a page, ADR 0063); 750 free instance hours a month | Serverless: an instance starts on demand (its start time not measured here); in-process state (the answer cache, the data clock, the rate limit) lives per instance and may vanish between requests | Scales to zero after 1 hour, wakes in 1 to 5 seconds (Koyeb's scale-to-zero page, as quoted by a search; not read directly) | Sleeps after a period without use |
-| Terms | Free instances are for hobby and test projects ("do not use them for production"); the terms grant use "for own use only" and forbid reselling the service | Hobby is restricted to "non-commercial, personal use only", which matches CLAUDE.md Section 2 | Not checked | Not checked |
+| Terms | Free instances are for hobby and test projects ("do not use them for production"); the terms grant use "for own use only" and forbid reselling the service | Hobby is restricted to "non-commercial, personal use only", which matches SPEC.md Section 2 | Not checked | Not checked |
 
 **Recommendation: Render's free web service, built from `Dockerfile.api`.** It is the only option checked that meets every condition with the image as built: outbound 5432 is open, no card is needed, and its one-minute wake fits inside the dashboard's 3-minute budget. Vercel is the alternative if Render's terms or limits change. It needs no card and its terms match the project's non-commercial rule, but its serverless model defeats ADR 0049's in-process cache and rate limit (each instance keeps its own), and every cold instance reaches Neon. It also needs a deployment that installs only the `api` group, since the project's default dependencies would exceed the 500 MB bundle. Koyeb is out because it needs a card. Spaces are out because of the port rule, and a Docker Space now needs PRO.
 
@@ -3883,7 +3883,7 @@ CI failed on both runs of the first push of the pull request, in an older slow t
 
 ### Files touched
 
-- `CLAUDE.md`, `docs/adr/0052` to `0057`, `docs/progress.md`, `docs/interview_notes.md`
+- `SPEC.md`, `docs/adr/0052` to `0057`, `docs/progress.md`, `docs/interview_notes.md`
 - `app/` (new: `Home.py`, `requirements.txt`, `dashboard/__init__.py`, `client.py`, `ui.py`, `charts.py`, and `pages/overview.py`, `portfolio.py`, `trial.py`, `landscape.py`, `reasons.py`, `model_health.py`), `.streamlit/config.toml` (new)
 - `pyproject.toml`, `uv.lock`, `.gitignore`, `.github/workflows/ci.yml`, `.pre-commit-config.yaml`
 - `tests/app/` (new: `conftest.py`, `stubbed_api.py`, `stubs.json`, `test_stubs.py`, `test_pages.py`, `test_client.py`, `test_imports.py`), `tests/conftest.py`, `tests/test_workflows.py`
@@ -4039,7 +4039,7 @@ The image's dependency group holds no model or dataset package, and importing th
 
 ### Files touched
 
-- `CLAUDE.md`, `docs/adr/0046` to `0051`, `docs/model_statement.json`, `docs/progress.md`, `docs/interview_notes.md`
+- `SPEC.md`, `docs/adr/0046` to `0051`, `docs/model_statement.json`, `docs/progress.md`, `docs/interview_notes.md`
 - `alembic/versions/0005_api_tables.py`, `config/project.yaml`, `.env.example`, `pyproject.toml`, `uv.lock`, `Dockerfile.api`, `.dockerignore`, `scripts/api_load_test.py`
 - `src/trialpulse/config.py`, `src/trialpulse/api/` (new: `__init__`, `areas`, `db`, `guards`, `main`, `schemas`), `src/trialpulse/live/` (`display`, `reasons`, `statement`, `api_role` new; `daily`, `store` changed)
 - `tests/api/` (new), `tests/live/test_display.py`, `test_reasons.py`, `test_api_role.py` (new), `tests/live/test_daily.py`, `tests/test_workflows.py`, `tests/warehouse/test_migrations.py`
@@ -4070,7 +4070,7 @@ Then open http://localhost:8000/docs. The container reaches the local Postgres o
 
 Status: **the parts that need neither `data/` nor Neon are built and tested in a cloud session; waiting for review.** Aakrisht decided the options below on 2026-11-01: Option 3, Parity C, Grades 1 with replay rows on the laptop, compact rows with the export adapter, his reading of rule 2 (the retrain and the gate move to the laptop), Gap (b), the census on four conditions, markers with the risk line from go-live, keyed sponsor ids with a display-name rule, and the defaults of decisions 10 to 14 (backups by a weekly scheduled task on the laptop). The session had no `data/`, no laptop and no Neon. Evidence below is from its shell on Linux with Postgres 16; it is not a claim about the laptop.
 
-**ADRs first.** ADRs 0037 to 0045 record the 14 decisions, each with its Amendments line in CLAUDE.md, in the first commit of the branch (`e47cbf2`), before any code.
+**ADRs first.** ADRs 0037 to 0045 record the 14 decisions, each with its Amendments line in SPEC.md, in the first commit of the branch (`e47cbf2`), before any code.
 
 **What was built**
 
@@ -4289,7 +4289,7 @@ uv run python -m trialpulse.live.retention --target neon
 
 ### The options (2026-11-01, before the decisions)
 
-Date: 2026-11-01. Status: **options only, waiting for Aakrisht's decisions (rule 1 of his review).** Nothing is built: no code, migration, workflow or ADR, and no Neon project exists. "Measured" below means run on this laptop on real data, or against the public API. Nothing has run on Neon or on a GitHub runner. Neon's and GitHub's limits were read on their own pages on 2026-10-31 and 2026-11-01. Sizes assume go-live on 2026-12-01, 67 days after the data cutoff. "Part N" is a part of this section, "Section N" a section of CLAUDE.md, and "item N" an item of "Guidance for later steps" above.
+Date: 2026-11-01. Status: **options only, waiting for Aakrisht's decisions (rule 1 of his review).** Nothing is built: no code, migration, workflow or ADR, and no Neon project exists. "Measured" below means run on this laptop on real data, or against the public API. Nothing has run on Neon or on a GitHub runner. Neon's and GitHub's limits were read on their own pages on 2026-10-31 and 2026-11-01. Sizes assume go-live on 2026-12-01, 67 days after the data cutoff. "Part N" is a part of this section, "Section N" a section of SPEC.md, and "item N" an item of "Guidance for later steps" above.
 
 The evidence is a design pass, four attacks on it (parity, failure, sizing, fairness of the options), a census of API v2 and two rounds of independent checks of this text. None gives a reason to change a recommendation below.
 
@@ -4721,7 +4721,7 @@ Aakrisht decided not to label the gold set by hand. It now holds **reference lab
 
 **Built:**
 
-- `docs/adr/0010-reference-labels-from-an-adjudicated-model-panel.md`, and its line in the CLAUDE.md Amendments section (nothing else in CLAUDE.md changed).
+- `docs/adr/0010-reference-labels-from-an-adjudicated-model-panel.md`, and its line in the SPEC.md Amendments section (nothing else in SPEC.md changed).
 - `docs/labeling_guide.md`: the careful-annotator rules in "How to label", and "How the reference labels are made". The label definitions and tie-break rules are unchanged. Committed in `b076f71` before the panel ran.
 - `src/trialpulse/nlp/panel.py`:
   - prepares the panel inputs (opaque ids, text only);
@@ -4861,7 +4861,7 @@ Aakrisht approved the eight panel decisions and asked for two follow-ups, then f
 - **Sample-size edge cases.** `--sample 0` passed the final-prompt check, a first `--sample N` with a small N built a small sample, and a small N overwrote the teacher labels. Now N must be 1 to 10,000, the sample file is always the full 10,000, and the labels file always holds every sample text labeled so far.
 - **The distilled model's one test scoring could be misspent.** Stale test predictions could be scored under a newer model's metadata, and nothing stopped a provisional model from using the single scoring. `--predict-test` now records the model's file hash and training size, and both it and `evaluate --test distilled` refuse a provisional model or a mismatch.
 - **The once-only rule rested on a gitignored file.** Test results are now saved in `docs/results/` and committed, and a second scoring is refused if the file exists or ever existed in git history. The LLM's result moved there.
-- **Smaller fixes.** `confidence` is numeric in the Parquet file. The printed interval names the configured level. `distill` with no flag trains, so the CLAUDE.md Step 6 verify command works. In the docs: business precision is 0.848 (it had been rounded twice), efficacy (not "scientific labels") is the weakest label, and v2's rules are described as drawn from the dev errors, not from the guide.
+- **Smaller fixes.** `confidence` is numeric in the Parquet file. The printed interval names the configured level. `distill` with no flag trains, so the SPEC.md Step 6 verify command works. In the docs: business precision is 0.848 (it had been rounded twice), efficacy (not "scientific labels") is the weakest label, and v2's rules are described as drawn from the dev errors, not from the guide.
 
 **Blocked or deferred:**
 
@@ -4967,7 +4967,7 @@ Also from the review: ADR 0009 (the tag must be on origin), and the 1% bootstrap
 **Decisions approved (Aakrisht, 2026-09-23, PR #1 review):**
 
 1. **Dependency group.** lifelines and scikit-learn are in the dev group, since only tests use them so far; the first model step that needs them moves them to runtime dependencies. lifelines requires pandas below 3, so pandas moved from 3.0.6 to 2.3.3. The Streamlit tests pass.
-2. **ADR number.** ADR 0009 is numbered after main's 0005 to 0008. On merge, ADR 0009 is added to the Amendments section of CLAUDE.md.
+2. **ADR number.** ADR 0009 is numbered after main's 0005 to 0008. On merge, ADR 0009 is added to the Amendments section of SPEC.md.
 3. **Stricter origin check.** The lock requires the same annotated tag object on origin, not only the same commit. That is stricter than requested; the review found that a re-created tag would otherwise pass with an unpublished hash.
 
 **Also approved** (the three remaining decisions, approved later on 2026-09-23):
@@ -5010,7 +5010,7 @@ One line per finished item. On resume, continue after the last line.
 - [x] Item 0: Docker check recorded (Aakrisht's machine: container healthy on 127.0.0.1:15432); Step 1 marked fully verified.
 - [x] Item 1: docs/fallback_options.md written (AACT monthly archives from January 2017, other sources, internal-endpoint cost estimate, ranked recommendation), every claim linked to its source (commit f44abc2).
 - [x] Item 2: ADR 0006 (phase stated in the versioned title; current-record phase only in a sensitivity analysis) and ADR 0007 (versioned count of all open interventional trials) drafted with status Proposed; the cached part g pull holds no titles, so the title evidence waits for Step 7.
-- [x] Item 3: 'Amendments' section appended to the end of CLAUDE.md listing accepted ADRs 0002 to 0005 (9 lines added, none changed).
+- [x] Item 3: 'Amendments' section appended to the end of SPEC.md listing accepted ADRs 0002 to 0005 (9 lines added, none changed).
 - [x] Item 4: this report written.
 
 ### Report (break run)
@@ -5025,7 +5025,7 @@ One line per finished item. On resume, continue after the last line.
   - A rebuild through the internal endpoint would take an estimated 109 to 123 days for the full cohort, or 5.2 to 5.9 days for a 20,000-trial sample, at 20 requests per minute.
   - Ranking: AACT first, waiting for Hugging Face second, an internal-endpoint sample third.
 - ADR 0006 (phase) and ADR 0007 (competition) drafted as Proposed.
-- CLAUDE.md now ends with an Amendments section for ADRs 0002 to 0005.
+- SPEC.md now ends with an Amendments section for ADRs 0002 to 0005.
 
 No code changed, the provisional branch and PR #1 were not touched, and the internal history endpoint was not called. Page fetches were polite, one at a time, and cached under `data/research_cache/`.
 
@@ -5046,7 +5046,7 @@ No code changed, the provisional branch and PR #1 were not touched, and the inte
 
 Aakrisht read the [ClinicalTrials.gov terms and conditions](https://clinicaltrials.gov/about-site/terms-conditions). Anyone publishing or distributing the data should attribute the source as ClinicalTrials.gov, keep the data current, clearly display the date the data were processed by ClinicalTrials.gov, and state any modifications.
 
-New requirement (ADR 0008, accepted; listed in the CLAUDE.md Amendments section). The README, the data card (Step 12) and every dashboard page (Step 16) show:
+New requirement (ADR 0008, accepted; listed in the SPEC.md Amendments section). The README, the data card (Step 12) and every dashboard page (Step 16) show:
 
 - the source attribution;
 - a "data as of" date (the date ClinicalTrials.gov processed the data);
@@ -5054,7 +5054,7 @@ New requirement (ADR 0008, accepted; listed in the CLAUDE.md Amendments section)
 
 The README now states the attribution and the note. It will show a data-as-of date once data or results are published.
 
-- [x] Follow-up: terms recorded; ADR 0008 written; README, CLAUDE.md Amendments and this log updated.
+- [x] Follow-up: terms recorded; ADR 0008 written; README, SPEC.md Amendments and this log updated.
 
 ## Overnight run of 2026-11-17 (Step 18, unattended)
 
@@ -5098,7 +5098,7 @@ The quickstart worked on the first pass, so the README needed no fix. Not run: t
 | 4. CHANGELOG.md | One entry per step with its date, from the status table and the ADRs | `9c281a3` |
 | 6. Demo GIF | `docs/figures/demo.gif`, 9 frames, 283 KB, recorded by `scripts/demo_gif.py` from the local dashboard on the live API: Overview, Pfizer's Portfolio, NCT06447662's risk, drivers and timeline, Model health; each page checked for the notice and for personal titles (none). The frames show the API's data as 4 days old on 2026-11-17 (data date 2026-11-13: GitHub had not started the scheduled runs of 2026-11-16 by then) | `c969014` |
 | 7. Links | `scripts/check_links.py`: 71 relative links and anchors in 107 documents, 0 broken; the 45 external links all answered when asked by hand (HEAD, then GET); `tests/test_links.py` (3 tests, offline) | `2bd45d2` |
-| 8. ADRs | Every ADR file has a status. ADR 0001 (accepted) was missing from CLAUDE.md's Amendments and is listed now. **Still Proposed: ADR 0027** (the recalibration of M4), whose measurement failed its rule (ADR 0032 records that nothing was adopted); its status is Aakrisht's to change | `6224507` |
+| 8. ADRs | Every ADR file has a status. ADR 0001 (accepted) was missing from SPEC.md's Amendments and is listed now. **Still Proposed: ADR 0027** (the recalibration of M4), whose measurement failed its rule (ADR 0032 records that nothing was adopted); its status is Aakrisht's to change | `6224507` |
 | 9. Resume bullets | `docs/resume_bullets.md`, 5 bullets, every number on the source line its comment cites (checked by grep) | `6b04441` |
 | 10. Cards | Model card: a section "The live system: monitoring, not registered results" (the served `trialpulse-m4/1`, grading, the replay, drift and its sensitivity, the gate) and two limitations (failed-review versions, versions the live feed never sees). Data card: the live API v2 feed since 2026-11-08 and item 10, what it hides (parity 5b). The registered numbers unchanged; `tests/test_cards.py` reads the monitoring numbers from ADRs 0076, 0078 and 0041, which now record them | `609b73e`, `3db5a9d` |
 | 11. Interview guide | `docs/interview_guide.md`: a 2-minute pitch, a 10-minute walkthrough, 25 questions, a numbers sheet with each number's source line (checked by grep) | `50601bf` |
@@ -5108,13 +5108,13 @@ The quickstart worked on the first pass, so the README needed no fix. Not run: t
 
 Verified by Aakrisht before this run: ruff and mypy clean, `pytest -q` 1,457 passed in 246 s, the 70 targeted tests pass, CI green on `4e20314`, the last 3 daily runs succeeded, the fresh clone deleted. No Neon in this run (Wi-Fi).
 
-**The 109 documents.** `scripts/check_links.py` reads README.md, CLAUDE.md, CHANGELOG.md and every `.md` under docs/. All 109 are tracked by git; no untracked local file is read. The overnight report's 107 was the count at `2bd45d2` (item 7, when the checker was written); items 9 and 11 then added `docs/resume_bullets.md` and `docs/interview_guide.md`, and the report repeated the old number.
+**The 109 documents.** `scripts/check_links.py` reads README.md, SPEC.md, CHANGELOG.md and every `.md` under docs/. All 109 are tracked by git; no untracked local file is read. The overnight report's 107 was the count at `2bd45d2` (item 7, when the checker was written); items 9 and 11 then added `docs/resume_bullets.md` and `docs/interview_guide.md`, and the report repeated the old number.
 
 | Item | Result | Commit |
 | --- | --- | --- |
-| 1. Drift alert on the top features | `alerts.drift_top_features` in config/project.yaml (enrollment_count, sponsor_stop_rate, planned_duration_months, landmark_index, sponsor_class); `monitor.alerts.check` raises `drift` when one of them drifted, at any share, and names it in the log; `sponsor_stop_rate`, which has no drift row, counts through its three inputs. 6 new tests (the table's top 5 against the config, every top feature watched by a reference column, both rules, the inputs of the sponsor rate, the drifted columns read from `monitoring.drift`). ADR 0081 amended and CLAUDE.md's line updated. ADR 0076's realistic cases through the alert logic, on the 88,759 trials served on 2026-11-09: **drift alert** for `enrollment_count` x1.2, `planned_duration_months` +3 and all four at once (the top rule; the share rule alone fires on none); **no alert** for `n_versions` +1 (not a top feature) and for either risk x1.2 (not features) | `cc5e39e`, `fdc8222`, `4335ca7` |
+| 1. Drift alert on the top features | `alerts.drift_top_features` in config/project.yaml (enrollment_count, sponsor_stop_rate, planned_duration_months, landmark_index, sponsor_class); `monitor.alerts.check` raises `drift` when one of them drifted, at any share, and names it in the log; `sponsor_stop_rate`, which has no drift row, counts through its three inputs. 6 new tests (the table's top 5 against the config, every top feature watched by a reference column, both rules, the inputs of the sponsor rate, the drifted columns read from `monitoring.drift`). ADR 0081 amended and SPEC.md's line updated. ADR 0076's realistic cases through the alert logic, on the 88,759 trials served on 2026-11-09: **drift alert** for `enrollment_count` x1.2, `planned_duration_months` +3 and all four at once (the top rule; the share rule alone fires on none); **no alert** for `n_versions` +1 (not a top feature) and for either risk x1.2 (not features) | `cc5e39e`, `fdc8222`, `4335ca7` |
 | 2. Dependency upgrades | pillow 12.3.0 to 13.0.0, filelock 4.0.1 to 4.2.11, virtualenv 21.10.0 to 21.15.7, pyasn1 0.6.4 to 0.6.5, certifi 2026.7.22 to 2026.10.23, gitpython 3.2.0 to 3.2.1, opentelemetry-api 1.45.1 to 1.45.2 (with opentelemetry-sdk 1.45.2 and semantic conventions 0.66b2), by `uv lock --upgrade-package`, one lock for every group. Streamlit 1.64 requires pillow below 13, so streamlit moved to 1.67.0 (app/requirements.txt follows), toml and httptools left streamlit's tree (uvicorn still brings httptools to the API image). Changelogs: pillow 13's breaking changes (Python 3.10 dropped, I-mode PNG, fromarray's mode, removed private and long-deprecated names) touch nothing here (matplotlib writes RGBA PNGs; our scripts open, resize, quantize and save GIFs); streamlit 1.65 to 1.67 broke one test, since AppTest now reads a single query parameter as a str (streamlit PR 17191), so its assertion takes that shape; its new agent API and MCP endpoint are off unless `server.enableAgentApi` is set, which .streamlit/config.toml does not. The API image changes in opentelemetry-api only; built and run locally against local Postgres: `/health` 200, `/docs` 200 (12 paths), a scored trial's risk 200 with `trialpulse-m4/1` and drivers. pip-audit again: **no known vulnerabilities** in the main groups (126 packages) or the drift group (82). Drift environment: 17 passed. No registered figure regenerated | `8f61666` |
-| 3. ADR 0027 | Status: Rejected 2026-11-17 by Aakrisht (the measurement failed its own rule; ADR 0032 took over), the original status kept below it. It was never listed in CLAUDE.md's Amendments, so that list is unchanged | `f556c74` |
+| 3. ADR 0027 | Status: Rejected 2026-11-17 by Aakrisht (the measurement failed its own rule; ADR 0032 took over), the original status kept below it. It was never listed in SPEC.md's Amendments, so that list is unchanged | `f556c74` |
 | 4. Resume bullets | Aakrisht's 5 bullets verbatim, the dashboard note at the top, each followed by a comment citing its source lines. Rounding checked: 4,444,542 to 4.4M holds; **604,583 to 604K does not round that way** (it rounds to 605K; 604K cuts it to its thousands); 0.730 and 0.723 to 0.72 to 0.73, 3.23 and 3.06 to 3.1 to 3.2x, 88,667 to about 89,000, 0.7506 to 0.75, 0.842 and 0.769 to 0.84 and 0.77 all hold | `3d5d672` |
 | 5. Next step line | Fixed (the line above) | `ad6f70e` and this commit |
 
@@ -5136,9 +5136,9 @@ Verified by Aakrisht before this run: ruff and mypy clean, `pytest -q` 1,463 pas
 | Item | Result | Commit |
 | --- | --- | --- |
 | 1. Resume fix | The first bullet reads "about 605K trials" (604,583 rounded to the nearest thousand), its comment updated. Full suite on that tree 1,721 passed, 3 skipped, 674 s; pushed | `075eb09` |
-| 2. DeepHit skipped | Stretch item 1 is not built (decided by Aakrisht 2026-11-17): it adds PyTorch and a long training job, a gain over the discrete-time LightGBM on these tabular features is unlikely, and any comparison would be on the development origins only, since the locked test is spent. ADR 0083, listed in CLAUDE.md's Amendments | this commit |
+| 2. DeepHit skipped | Stretch item 1 is not built (decided by Aakrisht 2026-11-17): it adds PyTorch and a long training job, a gain over the discrete-time LightGBM on these tabular features is unlikely, and any comparison would be on the development origins only, since the locked test is spent. ADR 0083, listed in SPEC.md's Amendments | this commit |
 | 3. Alert issues | An alert's issue gets a comment only when its state changes (raised, cleared, raised again) or the key of its details changes, never twice for the same state. `monitor.alerts` writes `alert_states` (every kind, raised or not, with a key that leaves out daily noise: the stale data date, the drift rules and top features, the graded prediction date, no key for a quarantine); `monitor.alert_issues` (standard library and the GitHub CLI only) reads the last state from a hidden marker in the bot's own issue or comments and writes only on a change; the alerts job runs whenever the alerts step answered, so a clear is recorded, and an unreadable step changes nothing. 22 new tests (19 for the helper: the decision table, a many-run simulation on an in-memory GitHub where a lasting alert is one issue and no comment, separate kinds, closed issues, issues from before the change, foreign markers, unreadable states, a standard-library-only import; 2 for the keys; 1 for the workflow), the command test extended to the new output, and the install test allowing that one command. ADR 0081 amended | `cc2e02a`, `a7eedfd`, `3649da4` |
-| 4. The crons | `daily.yml` at 21:43 and 00:47 UTC (was 21:30 and 00:30), same order and the same second-cron rule. The backup waits out 21:43 to 00:47 UTC, the retrain 21:43 to 08:00 UTC; a new test holds both scripts to the crons. ADR 0045 amended; CLAUDE.md Section 12 and its ADR 0045 line, docs/deploy.md Parts 4 and 5 updated. No retention reminder names a time (none was built, line 3034). Records of earlier days that name 21:30 are left as written. **The effect is measured over the next two weeks**: the start times of the scheduled runs from 2026-11-18 to 2026-12-01 against the 3.6 to 7.1 hours of delay seen at :30 (`gh run list --workflow daily.yml --event schedule --json createdAt,startedAt`) | `51a0ac6`, `7077708` |
+| 4. The crons | `daily.yml` at 21:43 and 00:47 UTC (was 21:30 and 00:30), same order and the same second-cron rule. The backup waits out 21:43 to 00:47 UTC, the retrain 21:43 to 08:00 UTC; a new test holds both scripts to the crons. ADR 0045 amended; SPEC.md Section 12 and its ADR 0045 line, docs/deploy.md Parts 4 and 5 updated. No retention reminder names a time (none was built, line 3034). Records of earlier days that name 21:30 are left as written. **The effect is measured over the next two weeks**: the start times of the scheduled runs from 2026-11-18 to 2026-12-01 against the 3.6 to 7.1 hours of delay seen at :30 (`gh run list --workflow daily.yml --event schedule --json createdAt,startedAt`) | `51a0ac6`, `7077708` |
 | 5. API latency | `scripts/api_latency.py` (by hand, never in tests): 50 different scored trials of one portfolio, one request every 1.2 s after a warm-up, from one client machine: **p50 250 ms, p95 305 ms, maximum 837 ms**, minimum 240 ms, 50 of 50 answered 200 scored. Cold start not observed: after 16 minutes without requests 1,763 ms (a redeploy at 09:44:37 UTC had left the instance about 13 minutes idle), and after 17 minutes with nothing deployed 1,328 ms; the instance had not spun down. Recorded in ADR 0065 and the README's Status table | `34f4106`, `f2175c0` |
 | 6. Risk memo plan | `docs/memo_plan.md`: nine numbered decisions, each with options and a recommendation (a separate `memo.yml`; the top 100 unflagged plus movers of 0.05, regenerated on a payload hash of the values as shown; Groq `openai/gpt-oss-120b` at about 1,800 tokens a memo, about 110 a day under the free 200,000; stored values only; a deterministic number, date and language check; the latest memo only, about 1 MB; a collapsed, labeled section on Trial detail; offline tests with fabricated memos; 3 to 4 sessions). No code | `f73d171` |
 
@@ -5172,7 +5172,7 @@ Approved by Aakrisht on 2026-11-17: all nine recommendations of docs/memo_plan.m
 
 ### memo_v2, after the failed review (2026-11-18)
 
-Aakrisht's review of data/memo_review/2026-11-17.md failed (decision 2026-11-18; the flag stays off): every number checked out, but memos 1, 16 and 18 said no record change was held while their payloads listed several, memo 17 contradicted itself, memo 6 attached the wrong change kinds to dates, memo 19 was garbled, and the memos restated raw feature names. ADR 0084 is amended with the findings and the memo_v2 design (`cb0b58e`), and CLAUDE.md's entry with it.
+Aakrisht's review of data/memo_review/2026-11-17.md failed (decision 2026-11-18; the flag stays off): every number checked out, but memos 1, 16 and 18 said no record change was held while their payloads listed several, memo 17 contradicted itself, memo 6 attached the wrong change kinds to dates, memo 19 was garbled, and the memos restated raw feature names. ADR 0084 is amended with the findings and the memo_v2 design (`cb0b58e`), and SPEC.md's entry with it.
 
 - **Built** (`28bedfc`, `85e17cc`): `trialpulse.memo.labels`, a committed table of a plain-English label and a display kind for each of the 54 served features (and the 17 fields whose before and after values a memo shows), written from the registry's descriptions; `trialpulse.memo.template`, paragraphs 1 and 3 from the payload; payload version 2 (each driver's label and display value, each field change's label and displayed values, the count of record changes and `memo.values_held_from`, 2026-11-08); prompt `memo_v2.md`, which sends the model only the 12-month drivers (label, value, effect) and asks for `{"sentences": [...]}`; the check's template rule, per-sentence rule and new normalization; memos of another prompt version deleted; `--dry-run N` (reads one snapshot, writes nothing); the review file limited to the current prompt version; the API's note on the memo says which paragraph a model wrote.
 - **Tests:** `tests/memo` 59 to 288: the label table (every served feature has an entry, every registry level is covered, displays deterministic, no label holds a digit or a refused word, no label is part of another feature's label or display, a faithful sentence about every value of every feature passes the full check), the template (the review's memos 1, 6, 17 and 19 as cases), the check (the five review failures, a swapped direction, a swapped driver order, an extra label, another driver's number, every Unicode hyphen and special space), and the run (the stored memo is the normalized text, a v1 memo is deleted and written again, the dry run writes nothing).
@@ -5188,7 +5188,7 @@ Aakrisht's review of data/memo_review/2026-11-17.md failed (decision 2026-11-18;
   - "The record changed on N dates" counts only the dates on which a field a feature reads changed, so it contradicts "Versions posted is N" in the same memo (memos 4 and 5).
   - A trial's first change after go-live has no held version before it, so its before and after values cannot be shown, and the template then says no change is held (memos 6 and 14); the dates group also covers `status_verified_date` and the date precisions and type, which are not among the shown fields, so "(dates)" can be a re-verification.
   - Label wording (medium): a date "slip" shown as "N months earlier", the registration lag measured to the current start (counting a start slip twice), "earlier suspension" for any suspension including the current one, "landmark step", "ended" against "stopped" trials by the sponsor, the smoothed sponsor rate shown as the sponsor's own, and an enrollment count without its type.
-  - The check holds a sentence's numbers to its driver's display value, not its words (as ADR 0084 says); a flipped "earlier" or category word would pass. CLAUDE.md's summary of the amendment said more and is corrected.
+  - The check holds a sentence's numbers to its driver's display value, not its words (as ADR 0084 says); a flipped "earlier" or category word would pass. SPEC.md's summary of the amendment said more and is corrected.
 ### memo_v3 and the first posting (2026-11-18)
 
 Aakrisht's decisions of 2026-11-18 on the audit (A to D), with two choices asked during the build: the API reads first-post dates through a view (migration 0009), and the dates code is named exactly only where two held versions show which field moved.
@@ -5203,7 +5203,7 @@ Aakrisht's decisions of 2026-11-18 on the audit (A to D), with two choices asked
 
 ### memo_v4: the template builds every paragraph (2026-11-19)
 
-Aakrisht's decision of 2026-11-19 after the memo_v3 audit (ADR 0085): with the memo_v3 check, the model's paragraph 2 equaled the template's sentence, so the language model is retired from the memo. The deviation from Stretch item 2's "written by an LLM" is recorded in CLAUDE.md's Amendments.
+Aakrisht's decision of 2026-11-19 after the memo_v3 audit (ADR 0085): with the memo_v3 check, the model's paragraph 2 equaled the template's sentence, so the language model is retired from the memo. The deviation from Stretch item 2's "written by an LLM" is recorded in SPEC.md's Amendments.
 
 - **Built:** `template.paragraph_two` (one sentence per 12-month driver, "The <label> is <value>, which raises the risk."), and a sentence for trials chosen for a move ("They explain the current level of the 12-month score, not its change."); the generator without a model, a provider or a prompt (`memo.version: memo_v4`, stored `model` "template", `memo.cap_per_run` 2,000, `--dry-run N` prints check results); `memo.yml` without `GROQ_API_KEY`; the memo prompt files and their test removed; payload version 4; the API's memo label and note and the Trial detail caption say a fixed template built the memo.
 - **Wording fixes from the memo_v3 audit:** no label holds a comma; the sponsor counts say what each counts (every count leaves the trial itself out; registrations are other interventional trials first posted under the sponsor; ended and stopped trials are the other trials listed under the sponsor, trials first posted under another sponsor included, as features/sponsor.py counts them); the rate is the "early-stop rate used for the sponsor", shown with how it is made, including the class rate alone for a sponsor without a track record; "no earlier value is held for this trial" without go-live as the cause, and no double colon; the landmark as "stage 4 of 6, a stage every 6 months after the first posting"; a missing age limit as "no upper limit" or "no lower limit" (the registry's N/A); "the phase named in the title is none"; "the past or current suspension is recorded"; a new lead-in ("name the features that contributed most to the model's 12-month score").

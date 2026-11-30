@@ -1,6 +1,6 @@
 # 0085. The memo is built by a template; the language model is retired
 
-- Status: **Accepted.** Decided by Aakrisht on 2026-11-19, after the audit of the memo_v3 memos. Amends ADR 0084 and deviates from CLAUDE.md's Stretch item 2, which asks for a memo "written by an LLM". **Amended 2026-11-19** (memo_v5, below): the sponsor rate says exactly how it was made, from inputs the daily job stores with each score (migration 0010), and the memo flag is turned on only if the audit of the regenerated memos finds no high or medium problem. **Amended again 2026-11-21** (memo_v6, below): the rate sentence says what its ended trials count, the change list uses the label's own words, every class reads naturally, and a change without an earlier version says so plainly.
+- Status: **Accepted.** Decided by Aakrisht on 2026-11-19, after the audit of the memo_v3 memos. Amends ADR 0084 and deviates from SPEC.md's Stretch item 2, which asks for a memo "written by an LLM". **Amended 2026-11-19** (memo_v5, below): the sponsor rate says exactly how it was made, from inputs the daily job stores with each score (migration 0010), and the memo flag is turned on only if the audit of the regenerated memos finds no high or medium problem. **Amended again 2026-11-21** (memo_v6, below): the rate sentence says what its ended trials count, the change list uses the label's own words, every class reads naturally, and a change without an earlier version says so plainly.
 
 ## Context
 
@@ -48,7 +48,7 @@ With the memo_v3 check, the only text the model could store was the text a templ
 ## Consequences
 
 - A memo is a pure function of its payload: reproducible, free and not limited per day. Building takes milliseconds a memo, and each stored memo is one insert on Neon; no secret or outside service is involved.
-- Stretch item 2's "written by an LLM" is not met. The deviation is recorded in CLAUDE.md's Amendments, with this history as the reason.
+- Stretch item 2's "written by an LLM" is not met. The deviation is recorded in SPEC.md's Amendments, with this history as the reason.
 - The memo can say no more than the label table and the template say. Its wording is now entirely the table's, and the tests hold the table.
 - One known limit stays. Some of the model's drivers state one fact twice (the past or current suspension beside the suspension status; the start as now recorded beside the start date's move; the enrollment count beside its ratio to the first target). The memo states each driver as the model ranked it, and the lead-in says the drivers are not reasons.
 

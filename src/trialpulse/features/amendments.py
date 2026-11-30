@@ -1,4 +1,4 @@
-"""Amendment signals as of the landmark (CLAUDE.md Section 8, amendment family).
+"""Amendment signals as of the landmark (SPEC.md Section 8, amendment family).
 
 Each entry is a SQL expression over one row of `states.AT_LANDMARK_TABLE`: the version in
 effect at the landmark, the running values of its history, and the first version's dates

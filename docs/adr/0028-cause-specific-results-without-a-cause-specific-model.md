@@ -2,7 +2,7 @@
 
 - Date: 2026-10-21
 - Status: **Accepted.** Decided by Aakrisht in the review of the Step 10 follow-up and the pre-registration draft on 2026-10-21, option (b) of section 5.2 of the draft: "Report the H3 analysis as the cause-specific results of Step 11 and fit no cause-specific model; record the change to Section 6's secondary target as an ADR."
-- Changes CLAUDE.md Section 6 (the secondary target) and Step 11 (what "cause-specific results" means in `docs/results.md`).
+- Changes SPEC.md Section 6 (the secondary target) and Step 11 (what "cause-specific results" means in `docs/results.md`).
 
 ## Context
 

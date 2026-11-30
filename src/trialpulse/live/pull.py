@@ -1,4 +1,4 @@
-"""The API v2 delta pull of the daily job (CLAUDE.md Sections 7 and 12, ADR 0045).
+"""The API v2 delta pull of the daily job (SPEC.md Sections 7 and 12, ADR 0045).
 
 - **The date of a run** is the date of API v2's `dataTimestamp` (`/version`), read once.
 - **The pull** asks for every record whose last update was posted from `since` through d

@@ -1,4 +1,4 @@
-"""The stop-reason taxonomy (CLAUDE.md Section 11). docs/labeling_guide.md explains each
+"""The stop-reason taxonomy (SPEC.md Section 11). docs/labeling_guide.md explains each
 label with examples; the operational and scientific groups come from config/project.yaml."""
 
 from typing import Literal

@@ -1,4 +1,4 @@
-"""Person-period rows for the discrete-time models (CLAUDE.md Section 6).
+"""Person-period rows for the discrete-time models (SPEC.md Section 6).
 
 Each landmark row expands into up to four 6-month intervals after L: interval j covers
 (L + 6(j - 1) months, L + 6j months], with the same calendar arithmetic as the harness's

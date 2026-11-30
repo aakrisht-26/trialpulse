@@ -1,4 +1,4 @@
-"""Choosing a model's settings (CLAUDE.md Section 9), on simulated rows. No real data."""
+"""Choosing a model's settings (SPEC.md Section 9), on simulated rows. No real data."""
 
 import datetime as dt
 import json

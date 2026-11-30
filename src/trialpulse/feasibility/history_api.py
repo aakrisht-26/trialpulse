@@ -1,6 +1,6 @@
 """ClinicalTrials.gov's undocumented internal history endpoint. VERIFICATION ONLY.
 
-CLAUDE.md Section 7 allows it only for small verification samples in Step 2, at 20
+SPEC.md Section 7 allows it only for small verification samples in Step 2, at 20
 requests per minute or less, and never as a production dependency. Only part f of the
 spike uses it. No module outside trialpulse.feasibility may import this one (tested).
 
@@ -22,8 +22,8 @@ from trialpulse.feasibility.fetch import JsonCache, JsonFetcher, RateLimiter, Re
 
 INT_STUDIES_URL = "https://clinicaltrials.gov/api/int/studies"
 REQUESTS_PER_MINUTE = 20
-MAX_RUNTIME_MINUTES = 60  # CLAUDE.md Section 3: jobs over about an hour need a cheaper plan
-MAX_CHANGE_SHARE = 0.03  # CLAUDE.md Section 8, rule 2: allowed if changed in under 3%
+MAX_RUNTIME_MINUTES = 60  # SPEC.md Section 3: jobs over about an hour need a cheaper plan
+MAX_CHANGE_SHARE = 0.03  # SPEC.md Section 8, rule 2: allowed if changed in under 3%
 AUDITED_FIELDS: tuple[str, ...] = (
     "phases",
     "phase_group",

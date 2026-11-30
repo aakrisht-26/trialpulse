@@ -5,7 +5,7 @@
 
 ## Context
 
-CLAUDE.md's Stretch list names DeepHit (pycox) as an extra challenger inside the same walk-forward harness, to be built after Step 18 and before the risk memo (Stretch item 2).
+SPEC.md's Stretch list names DeepHit (pycox) as an extra challenger inside the same walk-forward harness, to be built after Step 18 and before the risk memo (Stretch item 2).
 
 ## Decision
 
@@ -25,4 +25,4 @@ Reasons:
 ## Consequences
 
 - PyTorch and pycox stay out of the dependencies.
-- The model ladder ends at M4 (ADRs 0024 to 0026), and CLAUDE.md's Stretch item 1 is recorded as skipped in its Amendments.
+- The model ladder ends at M4 (ADRs 0024 to 0026), and SPEC.md's Stretch item 1 is recorded as skipped in its Amendments.

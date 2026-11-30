@@ -2,7 +2,7 @@
 
 - Date: 2026-10-07, alias rule revised on 2026-10-08 after the independent review of Step 7
 - Status: **Accepted** by Aakrisht on 2026-10-10 (review of Step 7): the rule as built, with the one-year wait. He had asked for the rule to be recorded as an ADR (Step 2 review, guidance item 5; Step 7 instructions). The rule differs from the wording of guidance item 5, for the reason measured under Context; his review: "My original wording (names that replace each other are aliases) was wrong: it chains into one giant sponsor."
-- Refines CLAUDE.md Section 8 (sponsor family): "Sponsor identity is the normalized lead sponsor name (lowercase, punctuation stripped); no fuzzy entity resolution in v1."
+- Refines SPEC.md Section 8 (sponsor family): "Sponsor identity is the normalized lead sponsor name (lowercase, punctuation stripped); no fuzzy entity resolution in v1."
 
 ## Context
 

@@ -1,1 +1,1 @@
-"""Models of the ladder in CLAUDE.md Section 9."""
+"""Models of the ladder in SPEC.md Section 9."""

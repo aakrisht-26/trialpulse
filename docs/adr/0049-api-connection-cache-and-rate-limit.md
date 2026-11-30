@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 15 decision 4: option a, with three additions).
-- Refines CLAUDE.md Sections 13 and 17 (a new secret, `API_DATABASE_URL`), and decision 13 of Step 14.
+- Refines SPEC.md Sections 13 and 17 (a new secret, `API_DATABASE_URL`), and decision 13 of Step 14.
 
 ## Context
 

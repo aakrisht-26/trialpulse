@@ -1,4 +1,4 @@
-"""The served champion (CLAUDE.md Step 13, ADR 0034 decision 5).
+"""The served champion (SPEC.md Step 13, ADR 0034 decision 5).
 
     uv run python -m trialpulse.scoring.champion
 

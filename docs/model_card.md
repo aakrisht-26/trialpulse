@@ -8,7 +8,7 @@ An elevated early-stop risk is an operational statement about a registry record.
 
 ## Model details
 
-- **What it predicts:** for an open interventional trial on a prediction date, the probability that the trial stops early (terminated or withdrawn) within the next 12 and 24 months, with completion treated as a competing event (CLAUDE.md Section 6). The prediction dates of the evaluation are landmarks: registration and every 6 months after it, up to 3 years.
+- **What it predicts:** for an open interventional trial on a prediction date, the probability that the trial stops early (terminated or withdrawn) within the next 12 and 24 months, with completion treated as a competing event (SPEC.md Section 6). The prediction dates of the evaluation are landmarks: registration and every 6 months after it, up to 3 years.
 - **Model:** M4, the champion (ADR 0026). A discrete-time model: LightGBM, with a multiclass objective, predicts for each 6-month interval after the prediction date whether the trial continues, stops early or completes, and the probability of an early stop within a horizon follows from those interval hazards. It reads 54 features, all as of the prediction date: the trial's design, its amendment signals (date slips, enrollment changes, status, update activity), its sponsor's class and track record, the number of open interventional trials, and its time since registration ([features.md](features.md)). It reads no eligibility criteria or summary text (ADR 0026); the only feature taken from text is the phase a title states (ADR 0006).
 - **Training:** one model per walk-forward origin, on the landmarks before the origin, with every outcome cut off at the origin (ADR 0016), and with the settings tuned on the development origins (`config/tuned/m4.json`, ADR 0025). At the 2018 and 2019 origins it trained on 567,423 and 653,603 landmark rows and grew 1,046 and 1,146 boosting rounds.
 - **Explanations:** the five drivers of each prediction, from exact TreeSHAP values (ADR 0033, below).
@@ -27,7 +27,7 @@ The served scores (Step 13, ADR 0034) are asked for on any date, while the evalu
 - **Who is scored:** on a date, every trial first posted since 2008 whose version in effect that day is interventional, open (SUSPENDED included) and not lapsed under the registry's rule (ADR 0014).
 - **A date between landmarks:** every feature is computed as of the date, the two time features are held at the last landmark passed, and the horizon starts on the date. On rows 3 months after a landmark this ranked better than the score of the last landmark row: AUC at 12 months 0.7190 against 0.7035 at the 2016 origin, 0.7117 against 0.6975 at the 2017 origin.
 - **Trials 42 to 119 months after registration** are scored as at landmark 6 and flagged "outside the validated range". Their development AUC at 12 months, averaged over the two origins, was 0.7336 (42 to 59 months) and 0.7271 (60 to 119 months), against 0.7161 at landmark 6. Their mean predicted risk was above the observed risk at every origin (for example 4.2% against 2.8% for 60 to 119 months at the 2017 origin), so these scores may overstate the risk. Flagged scores never enter a headline number, and Step 17 grades them as their own group.
-- **Not scored, with a reason code:** trials 120 months or older (no development row reaches that age) and trials with a status reversal visible on the date (CLAUDE.md Section 6 excludes them).
+- **Not scored, with a reason code:** trials 120 months or older (no development row reaches that age) and trials with a status reversal visible on the date (SPEC.md Section 6 excludes them).
 
 ## The live system: monitoring, not registered results
 
@@ -50,7 +50,7 @@ Since 2026-11-08 the served champion scores every open trial each day (Steps 14 
 
 ## Evaluation
 
-**Protocol.** Walk-forward evaluation (CLAUDE.md Section 6). The model, the hypotheses and every prediction with its acceptable range were registered before any test result existed, and the locked origins were evaluated once: 2018 and 2019 (the test) and 2020 (the COVID stress test, reported separately). The metrics weight each row by the inverse probability of censoring, estimated within the lead sponsor class (ADR 0017). Intervals are 95% cluster-bootstrap intervals over trials, 1,000 resamples.
+**Protocol.** Walk-forward evaluation (SPEC.md Section 6). The model, the hypotheses and every prediction with its acceptable range were registered before any test result existed, and the locked origins were evaluated once: 2018 and 2019 (the test) and 2020 (the COVID stress test, reported separately). The metrics weight each row by the inverse probability of censoring, estimated within the lead sponsor class (ADR 0017). Intervals are 95% cluster-bootstrap intervals over trials, 1,000 resamples.
 
 **Headline** (pooled over the landmark indices):
 

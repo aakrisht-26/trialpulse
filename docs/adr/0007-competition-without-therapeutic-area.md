@@ -6,7 +6,7 @@
 
 ## Context
 
-CLAUDE.md Section 8 defines the competition family as the number of open interventional trials sharing at least one therapeutic area (MeSH browse branch, if allowed), overall and within the same phase group. Step 2 found that the therapeutic area cannot be measured point-in-time from the planned sources:
+SPEC.md Section 8 defines the competition family as the number of open interventional trials sharing at least one therapeutic area (MeSH browse branch, if allowed), overall and within the same phase group. Step 2 found that the therapeutic area cannot be measured point-in-time from the planned sources:
 
 - API v2 returns no MeSH browse branches: 0 of 50 full records checked, and 0 of 420,073 cohort trials in the part g pull.
 - API v2 does return NLM's MeSH condition terms (77.5% of cohort trials) and their ancestors (76.0%). But NLM derives them from the current conditions, and conditions changed after version 0 in 8.0% of sampled trials (part f). The version snapshots carry no derived section, so these terms have no history to audit.
@@ -26,6 +26,6 @@ The competition family is the **count of all open interventional trials at the l
 
 ## Consequences
 
-- CLAUDE.md Section 8, competition family, changes to the single versioned count.
+- SPEC.md Section 8, competition family, changes to the single versioned count.
 - An overall count mostly tracks registry growth over calendar time, so it may add little beyond the registration year and landmark date. The Step 10 ablation shows whether it earns its place.
 - The Landscape dashboard page (Section 13) cannot show risk by therapeutic area until an area source exists. It would show the overall open-trial count instead.

@@ -1,6 +1,6 @@
 name: Daily live run
 
-# CLAUDE.md Section 12 and ADR 0045. The job reads API v2 and Neon only: no Hugging Face
+# SPEC.md Section 12 and ADR 0045. The job reads API v2 and Neon only: no Hugging Face
 # token, no dataset and no dataset module ever reach this runner (ADR 0040, held by
 # tests/test_workflows.py).
 on:

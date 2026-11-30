@@ -1,4 +1,4 @@
-"""Create the live, serving and monitoring schemas with empty tables (CLAUDE.md Step 3).
+"""Create the live, serving and monitoring schemas with empty tables (SPEC.md Step 3).
 
 - live: canonical versions from API v2 (the same columns as the offline versions table, see
   trialpulse.contracts.versions), their normalized texts, each trial's current state, status

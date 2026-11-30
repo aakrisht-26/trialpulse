@@ -43,7 +43,7 @@ def _set_nested(values: dict[str, Any], dotted_key: str, new_value: Any) -> None
 
 
 def test_committed_config_matches_locked_definitions() -> None:
-    """Smoke test: the committed config loads and matches CLAUDE.md Section 6.
+    """Smoke test: the committed config loads and matches SPEC.md Section 6.
 
     These values are locked. If this test fails, the change needs an approved
     ADR before the test is updated.

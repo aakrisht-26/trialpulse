@@ -1,4 +1,4 @@
-"""Sponsor identity without people's names (CLAUDE.md Sections 2 and 8, Step 3).
+"""Sponsor identity without people's names (SPEC.md Sections 2 and 8, Step 3).
 
 A sponsor is an individual when its class is INDIV, when its name carries a personal
 degree title (PhD, MD, MPH and similar) and no organization word (ADR 0012), or when its
@@ -7,7 +7,7 @@ name opens with a personal title (Dr, Prof, Mr and similar) and holds no organiz
 Step 7's sponsor track record falls back to the class-level rate for it.
 
 Other sponsors keep a display name (HTML unescaped, emails scrubbed) and a key: the name in
-lowercase with punctuation removed and whitespace collapsed (CLAUDE.md Section 8: no fuzzy
+lowercase with punctuation removed and whitespace collapsed (SPEC.md Section 8: no fuzzy
 entity resolution in v1).
 
 **Identity for the track record (Step 7, ADR 0018).** A stored key is not always a sponsor

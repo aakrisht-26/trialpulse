@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 15 decision 5: option a, counts only).
-- Refines CLAUDE.md Section 13 (`/v1/reasons/summary`, the "Why trials stop" page) and decision 10 of Step 14.
+- Refines SPEC.md Section 13 (`/v1/reasons/summary`, the "Why trials stop" page) and decision 10 of Step 14.
 
 ## Decision
 

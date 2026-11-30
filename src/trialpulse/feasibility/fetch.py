@@ -13,7 +13,7 @@ from tenacity import Retrying, retry_if_exception, stop_after_attempt, wait_rand
 from tenacity.wait import wait_base
 
 # Keys that hold names or contact details of people. They are removed before anything
-# is cached or written (CLAUDE.md Section 2: never store investigator or contact data).
+# is cached or written (SPEC.md Section 2: never store investigator or contact data).
 PERSONAL_DATA_KEYS = frozenset(
     {
         "centralContacts",

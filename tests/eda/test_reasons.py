@@ -1,4 +1,4 @@
-"""The reasons addendum of docs/eda.md (CLAUDE.md Step 6), on the made-up world of the EDA
+"""The reasons addendum of docs/eda.md (SPEC.md Step 6), on the made-up world of the EDA
 tests with made-up reason labels."""
 
 import json

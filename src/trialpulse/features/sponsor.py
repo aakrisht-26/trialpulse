@@ -1,4 +1,4 @@
-"""The sponsor's track record as of the landmark (CLAUDE.md Section 8, ADR 0018).
+"""The sponsor's track record as of the landmark (SPEC.md Section 8, ADR 0018).
 
 For the sponsor of a landmark row, three counts over the sponsor's other interventional
 trials, from versions posted strictly before the landmark:

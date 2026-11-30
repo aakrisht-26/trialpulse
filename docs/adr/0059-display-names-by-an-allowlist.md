@@ -6,7 +6,7 @@
 
 ## Context
 
-ADR 0044 hid a sponsor's name only when its class was OTHER, UNKNOWN or AMBIG and the name was two or three plain words with no organization word; every other name was stored and shown by the API and the dashboard. The review of Steps 14 to 16 found that this blocklist showed people's names: a middle initial ("Jane A. Example"), a surname first ("Example, Jane"), degrees outside ADR 0012's list (MSc, PharmD, MBBS), four or more words, and any plain two-word name under INDUSTRY, NETWORK, OTHER_GOV or FED. On 20,000 of the 222,417 live API v2 records, 31 distinct person-like names would have been shown (counted by masked shape only). CLAUDE.md Section 2 forbids storing or displaying the names of people.
+ADR 0044 hid a sponsor's name only when its class was OTHER, UNKNOWN or AMBIG and the name was two or three plain words with no organization word; every other name was stored and shown by the API and the dashboard. The review of Steps 14 to 16 found that this blocklist showed people's names: a middle initial ("Jane A. Example"), a surname first ("Example, Jane"), degrees outside ADR 0012's list (MSc, PharmD, MBBS), four or more words, and any plain two-word name under INDUSTRY, NETWORK, OTHER_GOV or FED. On 20,000 of the 222,417 live API v2 records, 31 distinct person-like names would have been shown (counted by masked shape only). SPEC.md Section 2 forbids storing or displaying the names of people.
 
 ## Decision
 

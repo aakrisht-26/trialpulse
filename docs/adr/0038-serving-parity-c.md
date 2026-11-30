@@ -3,7 +3,7 @@
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 14 decision 2: Parity C).
 - Amended 2026-11-10 (decided by Aakrisht): layer 5a compares the risks with an absolute tolerance of 1e-12 (see "Amendment of 2026-11-10").
-- Refines CLAUDE.md Section 12 ("Serving parity") and the Step 14 acceptance.
+- Refines SPEC.md Section 12 ("Serving parity") and the Step 14 acceptance.
 
 ## Context
 

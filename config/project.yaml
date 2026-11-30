@@ -1,6 +1,6 @@
 # TrialPulse project configuration.
 #
-# Holds every tunable constant from CLAUDE.md Section 6. Code reads these values
+# Holds every tunable constant from SPEC.md Section 6. Code reads these values
 # through trialpulse.config.load_project_config() and never hardcodes them.
 # Environment variables cannot override this file. Changing a locked definition
 # requires an ADR approved by Aakrisht.
@@ -71,7 +71,7 @@ evaluation:
   # origin shares one pooled curve with the other small classes, at every landmark index.
   censoring_min_rows: 200
 
-# Point-in-time features (CLAUDE.md Section 8).
+# Point-in-time features (SPEC.md Section 8).
 features:
   recent_versions_months: 6     # "versions in the last 6 months"
   sponsor_prior_weight: 10      # empirical Bayes weight of the class rate in the sponsor's rate
@@ -81,7 +81,7 @@ features:
   text_hash_bits: 18            # the hashed vocabulary has 2^18 columns (ADR 0019)
   leakage_test_landmarks: 500   # landmarks sampled by the future-perturbation test
 
-# Hyperparameter tuning (CLAUDE.md Section 9): a fixed budget of Optuna trials per model,
+# Hyperparameter tuning (SPEC.md Section 9): a fixed budget of Optuna trials per model,
 # on the development origins only. A trial is fitted on a seeded share of the training
 # trials (all landmark rows of a drawn trial), so that tuning a model stays under an hour
 # (one trial of M4 on a tenth of the trials of both development origins takes about a
@@ -105,7 +105,7 @@ live:
   kill_minutes: 90
   recent_post_days: 185          # post dates kept on the wide row (the longest window is 184)
   page_size: 1000                # API v2 clamps larger values
-  requests_per_minute: 40        # CLAUDE.md Section 7
+  requests_per_minute: 40        # SPEC.md Section 7
   retention_alert_mb: [600, 700]
   retention_months: 12           # score history kept on Neon (ADR 0045)
   version_retention_months: 6    # live.study_versions kept on Neon (ADR 0069)

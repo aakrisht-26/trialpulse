@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Rules set by Aakrisht on 2026-11-01 with the Step 16 decisions.
-- Refines CLAUDE.md Section 13 (the Landscape and Why trials stop pages) with ADRs 0028, 0046 and 0050.
+- Refines SPEC.md Section 13 (the Landscape and Why trials stop pages) with ADRs 0028, 0046 and 0050.
 
 ## Context
 

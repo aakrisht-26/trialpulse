@@ -17,7 +17,7 @@ The census reads each differing record's raw values from API v2 through `API_V2_
 ## Alternatives
 
 - **A second, hand-written path table for the census.** Written from the same documentation by the same author, so not independent; the recorded records are.
-- **A sample checked against the internal history endpoint.** That endpoint is for small verification samples only (CLAUDE.md Section 7), and the bound already catches the systematic error.
+- **A sample checked against the internal history endpoint.** That endpoint is for small verification samples only (SPEC.md Section 7), and the bound already catches the systematic error.
 
 ## Consequences
 

@@ -13,7 +13,7 @@ API_BASE = "https://clinicaltrials.gov/api/v2"
 STUDIES_URL = f"{API_BASE}/studies"
 VERSION_URL = f"{API_BASE}/version"
 MAX_PAGE_SIZE = 1000  # larger values are silently clamped by the API
-REQUESTS_PER_MINUTE = 40  # guidance is about 50 per minute per IP (CLAUDE.md Section 7)
+REQUESTS_PER_MINUTE = 40  # guidance is about 50 per minute per IP (SPEC.md Section 7)
 
 _PS = "protocolSection"
 _STATUS = f"{_PS}.statusModule"

@@ -1,4 +1,4 @@
-"""The future-perturbation check (CLAUDE.md Section 8, rule 5).
+"""The future-perturbation check (SPEC.md Section 8, rule 5).
 
     uv run python -m trialpulse.features.leakage
 

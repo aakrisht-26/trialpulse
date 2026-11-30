@@ -8,7 +8,7 @@ each early stop by the probability of still being event-free just before it:
 
 where S is the all-cause Kaplan-Meier survival and n the number at risk.
 
-M0 (CLAUDE.md Section 9) is this estimator fitted per stratum (phase group, or sponsor
+M0 (SPEC.md Section 9) is this estimator fitted per stratum (phase group, or sponsor
 class if phase is not allowed): it asks whether there is any signal beyond base rates.
 """
 

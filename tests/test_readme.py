@@ -3,7 +3,7 @@
 Every decimal, and every number written with a thousands separator, in the README must be a
 number of docs/results.md or the model card, matched as a whole number, as tests/test_cards.py
 checks the cards. Code blocks are left out. Fixed phrases hold the rules of the Step 11 review
-(H1, H3 and H4 stated as falsified) and of CLAUDE.md Section 2 and ADR 0008."""
+(H1, H3 and H4 stated as falsified) and of SPEC.md Section 2 and ADR 0008."""
 
 import re
 

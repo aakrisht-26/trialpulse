@@ -1,1 +1,1 @@
-"""Point-in-time features (CLAUDE.md Section 8, Step 7)."""
+"""Point-in-time features (SPEC.md Section 8, Step 7)."""

@@ -68,7 +68,7 @@ COPIED: tuple[str, ...] = tuple(
 )
 # The canonical fields each compact field is made from: the copied ones from themselves, the
 # derived ones from their sources. A test holds every source to the feature whitelist of
-# `features.registry` (CLAUDE.md Section 8, rule 2), as for the offline `versions` view.
+# `features.registry` (SPEC.md Section 8, rule 2), as for the offline `versions` view.
 SOURCES: dict[str, tuple[str, ...]] = {
     **{name: (name,) for name in COPIED},
     "status": ("overall_status", "last_known_status"),

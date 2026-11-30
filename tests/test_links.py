@@ -1,5 +1,5 @@
 """The documents' links (scripts/check_links.py, Step 18), offline: every relative link and
-anchor in README.md, CLAUDE.md, CHANGELOG.md and docs/ resolves. External links are checked
+anchor in README.md, SPEC.md, CHANGELOG.md and docs/ resolves. External links are checked
 by hand (`--external`), never here."""
 
 import importlib.util

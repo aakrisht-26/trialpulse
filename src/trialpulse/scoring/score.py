@@ -1,4 +1,4 @@
-"""score(as_of_date): the served scores of every open trial on a date (CLAUDE.md Step 13,
+"""score(as_of_date): the served scores of every open trial on a date (SPEC.md Step 13,
 ADR 0034).
 
     uv run python -m trialpulse.scoring.score --as-of 2019-06-30
@@ -197,7 +197,7 @@ def write(scored: Scored, day: dt.date, folder: Path = SCORES_DIR) -> dict[str, 
 
 def publish_refusal(day: dt.date, bundle: Bundle, with_drivers: bool) -> str | None:
     """Why a run must not reach the serving tables, or None. Scores without drivers are not
-    served (CLAUDE.md Section 13, ADR 0033). Nor are the scores of a date before the data
+    served (SPEC.md Section 13, ADR 0033). Nor are the scores of a date before the data
     cutoff of the bundle's training rows: the served champion was fitted on outcomes after
     that date, so its scores there are in-sample, a check of the pipeline, not predictions."""
     if not with_drivers:

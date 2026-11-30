@@ -1,4 +1,4 @@
-"""The registry, the whitelist and the future-perturbation test (CLAUDE.md Section 8, rules
+"""The registry, the whitelist and the future-perturbation test (SPEC.md Section 8, rules
 2 to 5). The three mandatory leakage tests are here:
 
 1. `test_features_at_a_landmark_ignore_every_later_version`: for 500 sampled landmarks,

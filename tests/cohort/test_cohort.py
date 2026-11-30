@@ -1,4 +1,4 @@
-"""The cohort rules on hand-built mini histories (CLAUDE.md Step 4 acceptance, ADRs 0013 and
+"""The cohort rules on hand-built mini histories (SPEC.md Step 4 acceptance, ADRs 0013 and
 0014). T0 is 2015-01-01; month(n) is T0 plus n calendar months."""
 
 import datetime as dt

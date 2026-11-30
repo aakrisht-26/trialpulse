@@ -1,4 +1,4 @@
-"""Regenerate docs/eda.md and the figures in docs/figures/ (CLAUDE.md Step 5).
+"""Regenerate docs/eda.md and the figures in docs/figures/ (SPEC.md Step 5).
 
     uv run python -m trialpulse.eda.report
 

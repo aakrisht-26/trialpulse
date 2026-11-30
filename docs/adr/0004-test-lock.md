@@ -5,7 +5,7 @@
 
 ## Context
 
-CLAUDE.md Section 10 allows evaluating the locked origins (2018 and 2019 test, 2020 COVID stress) only with the `--unlock-test` flag and a `docs/preregistration.md` committed before the run. A header stub of that file has been in git history since Step 1, so a check of the form "the file was committed before the run" is already satisfied, and the lock would protect nothing. The lock needs a condition that a stub or a half-written draft cannot meet by accident, and that leaves an auditable record of exactly what was registered.
+SPEC.md Section 10 allows evaluating the locked origins (2018 and 2019 test, 2020 COVID stress) only with the `--unlock-test` flag and a `docs/preregistration.md` committed before the run. A header stub of that file has been in git history since Step 1, so a check of the form "the file was committed before the run" is already satisfied, and the lock would protect nothing. The lock needs a condition that a stub or a half-written draft cannot meet by accident, and that leaves an auditable record of exactly what was registered.
 
 ## Decision
 

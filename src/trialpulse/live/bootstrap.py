@@ -1,4 +1,4 @@
-"""The bootstrap of the live system (CLAUDE.md Section 12, ADRs 0037, 0040, 0043 to 0045):
+"""The bootstrap of the live system (SPEC.md Section 12, ADRs 0037, 0040, 0043 to 0045):
 the live state as of the data cutoff, computed from the warehouse and written once.
 
     uv run python -m trialpulse.live.bootstrap --target local

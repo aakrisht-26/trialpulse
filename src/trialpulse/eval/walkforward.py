@@ -1,4 +1,4 @@
-"""Walk-forward evaluation runner (CLAUDE.md Section 6).
+"""Walk-forward evaluation runner (SPEC.md Section 6).
 
     uv run python -m trialpulse.eval.walkforward --model m0 --origins dev
 

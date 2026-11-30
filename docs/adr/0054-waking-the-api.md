@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 16 decision 3: option a, with no keep-alive workflow).
-- Refines CLAUDE.md Section 13 ("It calls the API only and handles API cold starts gracefully") and ADR 0049.
+- Refines SPEC.md Section 13 ("It calls the API only and handles API cold starts gracefully") and ADR 0049.
 
 ## Context
 

@@ -2,11 +2,11 @@
 
 - Date: 2026-09-30
 - Status: **Accepted** by Aakrisht on 2026-10-05, as written. He decided the principle on 2026-09-30 (Step 2 review, "Guidance for later steps", item 1); the details in Decision items 3 to 5 were set in Step 4.
-- Changes CLAUDE.md Section 6 ("Population", "Landmarks").
+- Changes SPEC.md Section 6 ("Population", "Landmarks").
 
 ## Context
 
-CLAUDE.md Section 6 defines the population as study_type = INTERVENTIONAL and study_first_post_date on or after 2008-01-01, without saying which version's study type counts. Study type changes between versions: among the 556,296 trials first posted on or after 2008-01-01 (revision v2026.09.26), 422,927 are interventional in at least one version, 416,592 in every version, and 6,335 change between interventional and another value (observational, expanded access, or empty while a record is withheld).
+SPEC.md Section 6 defines the population as study_type = INTERVENTIONAL and study_first_post_date on or after 2008-01-01, without saying which version's study type counts. Study type changes between versions: among the 556,296 trials first posted on or after 2008-01-01 (revision v2026.09.26), 422,927 are interventional in at least one version, 416,592 in every version, and 6,335 change between interventional and another value (observational, expanded access, or empty while a record is withheld).
 
 Taking the study type from the latest version would decide past landmarks with information published later: a trial relabeled observational after it stopped would vanish from the past, and one relabeled interventional late would appear in landmarks when the public still saw an observational study. Both are the kind of leak the project exists to avoid (Section 1, point-in-time correctness).
 

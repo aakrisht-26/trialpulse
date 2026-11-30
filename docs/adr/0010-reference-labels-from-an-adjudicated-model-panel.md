@@ -1,7 +1,7 @@
 # 0010. Gold set: reference labels from an adjudicated model panel
 
 - Date: 2026-09-23
-- Status: Accepted (decided by Aakrisht on 2026-09-23). Changes CLAUDE.md Section 11 (the gold set) and the Step 6 build list.
+- Status: Accepted (decided by Aakrisht on 2026-09-23). Changes SPEC.md Section 11 (the gold set) and the Step 6 build list.
 
 ## Context
 

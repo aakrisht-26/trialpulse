@@ -2,7 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 15 decision 6: option a, with the size measured).
-- Refines CLAUDE.md Section 13 and the Neon sizing of Step 14 (Part 3).
+- Refines SPEC.md Section 13 and the Neon sizing of Step 14 (Part 3).
 
 ## Decision
 

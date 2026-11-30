@@ -5,7 +5,7 @@
 
 ## Context
 
-CLAUDE.md's Stretch item 2: a per-trial risk memo written by an LLM strictly from stored SHAP drivers and version diffs, with an automated fabrication check (every number and date in the memo must appear in the source payload). Section 2 holds: operational early-stop risk only, "elevated early-stop risk", never "will fail", nothing about whether a treatment works, no advice to patients, no personal data. The plan and its alternatives are in docs/memo_plan.md.
+SPEC.md's Stretch item 2: a per-trial risk memo written by an LLM strictly from stored SHAP drivers and version diffs, with an automated fabrication check (every number and date in the memo must appear in the source payload). Section 2 holds: operational early-stop risk only, "elevated early-stop risk", never "will fail", nothing about whether a treatment works, no advice to patients, no personal data. The plan and its alternatives are in docs/memo_plan.md.
 
 ## Decision
 

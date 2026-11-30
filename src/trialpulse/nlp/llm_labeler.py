@@ -1,4 +1,4 @@
-"""LLM labeling of why_stopped texts (CLAUDE.md Section 11, ADR 0010).
+"""LLM labeling of why_stopped texts (SPEC.md Section 11, ADR 0010).
 
 The prompt is a file in src/trialpulse/nlp/prompts/, sent verbatim as the system message.
 The user message holds only the batch ({"id", "text"} items). Before any call:

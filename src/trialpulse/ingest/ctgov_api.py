@@ -1,6 +1,6 @@
 """ClinicalTrials.gov API v2 client: rate limited, retrying, cursor-paginated, cached.
 
-A minimal first version of the Step 14 client (CLAUDE.md Section 16). Step 6 uses it to
+A minimal first version of the Step 14 client (SPEC.md Section 16). Step 6 uses it to
 pull the current records of the cohort's early stops for the gold set.
 
 - Requests stay at 40 per minute or less; 429, 5xx and network errors are retried with
@@ -9,7 +9,7 @@ pull the current records of the cohort's early stops for the gold set.
   interrupted pull resumes.
 - Callers request only the fields they need through the fields parameter, and personal-data
   keys are also removed before a page is cached, so nothing cached holds names or contact
-  details of people (CLAUDE.md Section 2).
+  details of people (SPEC.md Section 2).
 """
 
 import gzip
@@ -28,10 +28,10 @@ API_BASE = "https://clinicaltrials.gov/api/v2"
 STUDIES_URL = f"{API_BASE}/studies"
 VERSION_URL = f"{API_BASE}/version"
 MAX_PAGE_SIZE = 1000  # larger values are silently clamped by the API
-REQUESTS_PER_MINUTE = 40  # guidance is about 50 per minute per IP (CLAUDE.md Section 7)
+REQUESTS_PER_MINUTE = 40  # guidance is about 50 per minute per IP (SPEC.md Section 7)
 
 # Keys that hold names or contact details of people. They are removed before any page is
-# cached, even when the fields parameter already excludes them (CLAUDE.md Section 2).
+# cached, even when the fields parameter already excludes them (SPEC.md Section 2).
 PERSONAL_DATA_KEYS = frozenset(
     {
         "centralContacts",
@@ -72,7 +72,7 @@ def _is_retryable(exc: BaseException) -> bool:
 
 def capped_rate(configured: float, requested: float | None) -> float:
     """The request rate of a command: the configured one, or a lower one asked for on the
-    command line. A rate above the configured one (CLAUDE.md Section 7) is refused."""
+    command line. A rate above the configured one (SPEC.md Section 7) is refused."""
     if requested is None:
         return configured
     if not 0 < requested <= configured:

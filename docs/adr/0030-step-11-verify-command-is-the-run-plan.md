@@ -2,11 +2,11 @@
 
 - Date: 2026-10-25
 - Status: **Accepted.** Decided by Aakrisht in the review of Step 11 on 2026-10-25 (open question 2 of the Step 11 report).
-- Changes the Verify block of CLAUDE.md Step 11.
+- Changes the Verify block of SPEC.md Step 11.
 
 ## Context
 
-CLAUDE.md Step 11 lists `uv run python -m trialpulse.eval.walkforward --model all --origins test --unlock-test` as its verify command. The harness has no `--model all`: it fits one model per run. The registration's run plan (section 4 of `docs/preregistration.md`), approved before the unlock, ran the locked origins as one job per model and origin and one job per comparison pair, all from the commit tagged `prereg-v1` with a clean tree. That is how the locked run of 2026-10-21 to 2026-10-23 was made.
+SPEC.md Step 11 lists `uv run python -m trialpulse.eval.walkforward --model all --origins test --unlock-test` as its verify command. The harness has no `--model all`: it fits one model per run. The registration's run plan (section 4 of `docs/preregistration.md`), approved before the unlock, ran the locked origins as one job per model and origin and one job per comparison pair, all from the commit tagged `prereg-v1` with a clean tree. That is how the locked run of 2026-10-21 to 2026-10-23 was made.
 
 ## Decision
 
@@ -19,4 +19,4 @@ Step 11's verify command is replaced by the approved run plan's jobs: one walk-f
 ## Consequences
 
 - A step report's verify block names `trialpulse.eval.results` (which needs the locked result files) or the per-job commands of the run plan, never `--model all`.
-- The Amendments section of CLAUDE.md records the change.
+- The Amendments section of SPEC.md records the change.

@@ -82,7 +82,7 @@ def test_report_with_blocked_dataset_parts(cfg: ProjectConfig) -> None:
     assert delta_row in text
     assert "Reason: access to the gated dataset has not been granted" in text
     assert "Not yet measured (part f has not completed)." in text
-    assert "—" not in text  # no em dashes (CLAUDE.md writing style)
+    assert "—" not in text  # no em dashes (SPEC.md writing style)
 
 
 def _e_result(
@@ -220,7 +220,7 @@ def test_parse_parts() -> None:
 
 @pytest.mark.slow  # over half a second; CI runs every test
 def test_no_module_outside_feasibility_uses_the_internal_endpoint() -> None:
-    """CLAUDE.md Step 2 acceptance: nothing outside feasibility/ may import code that
+    """SPEC.md Step 2 acceptance: nothing outside feasibility/ may import code that
     calls the internal history endpoint."""
     src = REPO_ROOT / "src" / "trialpulse"
     feasibility = src / "feasibility"

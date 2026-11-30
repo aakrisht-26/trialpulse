@@ -2,7 +2,7 @@
 
 - Date: 2026-10-25
 - Status: **Accepted.** Decided by Aakrisht in the review of Step 11 on 2026-10-25 (rules 2 and 4 for Step 12).
-- Refines CLAUDE.md Sections 13 and 14 (Steps 12 and 17).
+- Refines SPEC.md Sections 13 and 14 (Steps 12 and 17).
 
 ## Context
 

@@ -1,4 +1,4 @@
-"""Build the point-in-time features (CLAUDE.md Step 7, Section 8).
+"""Build the point-in-time features (SPEC.md Step 7, Section 8).
 
     uv run python -m trialpulse.features.build
 

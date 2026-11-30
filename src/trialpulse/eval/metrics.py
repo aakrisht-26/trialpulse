@@ -1,4 +1,4 @@
-"""Metrics at a horizon (CLAUDE.md Section 6): IPCW time-dependent AUC, IPCW Brier score,
+"""Metrics at a horizon (SPEC.md Section 6): IPCW time-dependent AUC, IPCW Brier score,
 calibration (by risk decile against Aalen-Johansen, plus slope and intercept) and lift.
 
 All functions take time (days since the landmark), event (0 censored, 1 early stop,

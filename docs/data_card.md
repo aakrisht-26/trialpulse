@@ -22,9 +22,9 @@ TrialPulse uses v2026.09.26, the last release at `brbk/clinical_trials_history`,
 ## Licenses and terms
 
 - **The gap source**, the later release published by Anamnesis Data, carries the same license and the same gated terms (cite it, attribute the records to ClinicalTrials.gov, no commercial use). Its files stay in `data/` on the laptop, and only the live state's rows derived from them leave it (ADR 0040).
-- **The dataset** is licensed CC BY-NC 4.0, and access to it is gated by terms that ask users to cite it, to attribute the underlying data to ClinicalTrials.gov, and not to use the files commercially. TrialPulse is non-commercial, always (CLAUDE.md Section 2). The raw files are never redistributed: they stay in the gitignored `data/` folder.
+- **The dataset** is licensed CC BY-NC 4.0, and access to it is gated by terms that ask users to cite it, to attribute the underlying data to ClinicalTrials.gov, and not to use the files commercially. TrialPulse is non-commercial, always (SPEC.md Section 2). The raw files are never redistributed: they stay in the gitignored `data/` folder.
 - **ClinicalTrials.gov records** are used under the [ClinicalTrials.gov terms and conditions](https://clinicaltrials.gov/about-site/terms-conditions): every page that shows registry data names the source, says when ClinicalTrials.gov processed the data ("data as of") and says that TrialPulse changed it (ADR 0008).
-- **TrialPulse's code** is MIT licensed ([LICENSE](../LICENSE)). TrialPulse publishes and uses the derived scores for non-commercial purposes only (CLAUDE.md Section 2), as the dataset's license and access terms require of TrialPulse.
+- **TrialPulse's code** is MIT licensed ([LICENSE](../LICENSE)). TrialPulse publishes and uses the derived scores for non-commercial purposes only (SPEC.md Section 2), as the dataset's license and access terms require of TrialPulse.
 
 ## Citation
 
@@ -54,7 +54,7 @@ Registry records: ClinicalTrials.gov, U.S. National Library of Medicine, https:/
 
 ## What the data covers
 
-- **Population** (CLAUDE.md Section 6, ADR 0013): interventional trials first posted on or after 2008-01-01. Whether a trial is interventional is decided at each landmark from the version in effect then.
+- **Population** (SPEC.md Section 6, ADR 0013): interventional trials first posted on or after 2008-01-01. Whether a trial is interventional is decided at each landmark from the version in effect then.
 - **Cohort** ([data_audit.md](data_audit.md), part 2): 330,121 trials with at least one landmark row, and 1,448,969 landmark rows. Through the data cutoff, 22,446 of these trials were terminated and 11,809 withdrawn (the early stops), 176,659 completed, 28,013 are censored under the UNKNOWN rule (ADR 0014) and 91,194 were open at the cutoff. 3,065 trials whose terminal status was later replaced by an open one are excluded (Section 6).
 - **Fields:** single-value protocol fields that have a version history (Section 8): design, dates, enrollment, status, sponsor class and versioned text. The core config has no per-version phase, condition, arm or location field, so the model reads no phase (only the phase a title states, ADR 0006) and no therapeutic area (ADR 0007). Interventions come from the `interventions` config (ADR 0020).
 
@@ -71,7 +71,7 @@ Registry records do name people: investigators, study contacts and some sponsors
 
 ## Known biases and limitations
 
-1. **Self-reported data.** Sponsors register and update their own records. Updates can be late, incomplete or never made, so a record can show a trial as open long after it ended. The version clock (CLAUDE.md Section 6) dates each change by when the public could see it, not by when it happened.
+1. **Self-reported data.** Sponsors register and update their own records. Updates can be late, incomplete or never made, so a record can show a trial as open long after it ended. The version clock (SPEC.md Section 6) dates each change by when the public could see it, not by when it happened.
 2. **A US-centric mandate.** The 2007 FDAAA law made registration mandatory for many trials under US jurisdiction, and the 2017 Final Rule tightened what must be reported and when. Trials outside that mandate register voluntarily or in other registries, so coverage and reporting habits differ by country and sponsor, and they changed over time, which is a source of drift.
 3. **Estimated post dates before 2018.** Every version posted from 2008 to 2016, and 11.9% of those posted in 2017, carry an ESTIMATED post date: about the submission date plus one day, derived by the registry rather than recorded ([eda.md](eda.md), Table 11). Event times and point-in-time features in those years are correct to within days, not exactly.
 4. **UNKNOWN statuses.** The registry shows 55,942 of the eligible trials as UNKNOWN in their latest version: their completion date passed without a status verification in 2 years. TrialPulse derives the same state from the registry's rule (ADR 0014) and censors the 64,040 eligible trials whose last state is lapsed at the data cutoff at that state's status verified date, rather than counting them as stopped or completed. 28,013 of them are cohort trials (see What the data covers). For 35,938 that date is on or before registration, so they have no landmark row, and the remaining 89 have none because they are lapsed or not interventional at every landmark ([data_audit.md](data_audit.md), cohort funnel). Counting them as early stops instead (the sensitivity analysis of ADR 0029) lowers the champion's AUC at 12 months from 0.730 and 0.723 to 0.667 and 0.655 on the test origins ([results.md](results.md)). Some of these trials may have stopped without their record saying so.

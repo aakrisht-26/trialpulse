@@ -1,4 +1,4 @@
-"""The gold set for reason labeling (CLAUDE.md Section 11).
+"""The gold set for reason labeling (SPEC.md Section 11).
 
 400 distinct why_stopped texts from the current ClinicalTrials.gov records (API v2) of the
 cohort's early stops (TERMINATED or WITHDRAWN, non-blank why_stopped). Labeling does not

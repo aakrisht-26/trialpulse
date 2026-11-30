@@ -1,4 +1,4 @@
-"""The served scores in Postgres (CLAUDE.md Steps 12 and 13, ADR 0034).
+"""The served scores in Postgres (SPEC.md Steps 12 and 13, ADR 0034).
 
 `publish` writes one scoring run to the serving schema, in one transaction:
 
@@ -12,7 +12,7 @@
 - `serving.trials_not_scored`: the open trials without a score on the run's date, with their
   reason code.
 
-A run publishes one date, and scores without drivers are refused (CLAUDE.md Section 13). The
+A run publishes one date, and scores without drivers are refused (SPEC.md Section 13). The
 tables move forward in time: a run dated before the latest published date is refused
 (`EarlierDateError`), so the history stays in date order.
 
@@ -183,7 +183,7 @@ def latest_frame(scored: Scored) -> pd.DataFrame:
     frame = scored.scores.rename(columns={"true_index": "true_landmark_index"}).copy()
     frame["as_of_date"] = pd.to_datetime(frame["as_of_date"]).dt.date
     if "drivers" not in frame or frame["drivers"].isna().any():
-        raise ValueError("scores without drivers are not served (CLAUDE.md Section 13)")
+        raise ValueError("scores without drivers are not served (SPEC.md Section 13)")
     arrays = [compact_drivers(str(payload)) for payload in frame["drivers"]]
     for i, column in enumerate(DRIVER_COLUMNS):
         frame[column] = [a[i] for a in arrays]

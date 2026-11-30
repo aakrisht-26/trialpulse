@@ -1,4 +1,4 @@
-# One daily labeling batch of Step 6 (CLAUDE.md Section 11): label the next texts of the
+# One daily labeling batch of Step 6 (SPEC.md Section 11): label the next texts of the
 # 10,000-text LLM sample until the provider's daily limit stops the run. The run is
 # resumable and keeps every label it got. Output goes to data\logs\labeling\, one file per
 # day (data\ is not committed).
