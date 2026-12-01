@@ -45,7 +45,7 @@ If any condition fails at either origin, M4 stays as it is, and Step 11 evaluate
 
 (Added after the measurement; nothing above this line changes.)
 
-**Not adopted.** Measured once, on 2026-10-20, from commit `af27a17` with a clean tree (MLflow run `recalibration-dev`, run id `b8a10a86`; result file `data/results/recalibration/dev.json`). The candidate failed condition 2 at both origins and condition 4 at origin 2017, so M4 stays as it is and Step 11 evaluates it without a recalibration.
+**Not adopted.** Measured once, on 2026-10-20, from commit `af27a17` (now `4166755`) with a clean tree (MLflow run `recalibration-dev`, run id `b8a10a86`; result file `data/results/recalibration/dev.json`). The candidate failed condition 2 at both origins and condition 4 at origin 2017, so M4 stays as it is and Step 11 evaluates it without a recalibration.
 
 | Condition | 2016, without | 2016, with | 2017, without | 2017, with |
 | --- | --- | --- | --- | --- |

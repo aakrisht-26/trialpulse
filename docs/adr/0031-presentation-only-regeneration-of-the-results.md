@@ -10,9 +10,9 @@ Section 4 of the registration says that `docs/results.md` cites the commit tagge
 
 ## Decision
 
-1. **The record stays.** `docs/results.md` as committed in `4991ea5` is the record of the locked run.
+1. **The record stays.** `docs/results.md` as committed in `4991ea5` (now `7762415`) is the record of the locked run.
 2. **The generator is changed for presentation only:** it names the commits that hold the record (the first commit after the tag that added `docs/results.md`, and the first that changed the registration, which filled its Results blocks), and it writes each comparison of a condition as it came out ("-0.0013 is not above 0"). It reads the same result files, runs the same checks and formats the same numbers.
-3. **A note at the top** of the regenerated file says that only the presentation changed and how to compare it with the record (`git diff 4991ea5 -- docs/results.md`).
+3. **A note at the top** of the regenerated file says that only the presentation changed and how to compare it with the record (`git diff 4991ea5 -- docs/results.md`; `4991ea5` is `7762415` since the history rewrite of 2026-11-30, ADR 0086).
 4. **A test** holds the regenerated file to the record: the same numbers in the same order, outside the note and the record line.
 
 ## Alternatives

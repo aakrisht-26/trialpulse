@@ -1,7 +1,7 @@
 # 0009. Test lock: the prereg-v1 tag must also be on origin
 
 - Date: 2026-09-23
-- Status: Accepted (requested by Aakrisht in the review of PR #1 on 2026-09-23). Extends ADR 0004.
+- Status: Accepted (requested by Aakrisht in the review of PR #1 on 2026-09-23). Extends ADR 0004. The tag GitHub serves was re-created on 2026-11-30, so it is not the tag object the results record: see ADR 0086.
 
 ## Context
 

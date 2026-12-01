@@ -9,7 +9,7 @@ Research demo. Not medical advice. Not for patient decision-making.
 | Item | Value |
 | --- | --- |
 | Texts | 400 gold texts (100 dev, 300 test) from `data/nlp/gold_sample.csv`, ClinicalTrials.gov API v2 pulled 2026-09-23 |
-| Labeling standard | `docs/labeling_guide.md` at commit `b076f71` (blob `981a5b4`), unchanged during the run |
+| Labeling standard | `docs/labeling_guide.md` at commit `b076f71` (now `3373299`) (blob `981a5b4`), unchanged during the run |
 | Panel model | `claude-opus-5-5` (Claude, Anthropic) for every agent, read from each agent's transcript |
 | Labelers | 12 agents: 4 batches of 100 texts, 3 independent labelers per batch |
 | Adjudicator | 1 agent that labeled nothing, run at effort `xhigh` |

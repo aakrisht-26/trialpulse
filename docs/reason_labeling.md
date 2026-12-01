@@ -16,7 +16,7 @@ This page reports how the stop reasons of early-stopped trials are labeled. Ever
 | --- | --- |
 | Model | `openai/gpt-oss-120b` on Groq (OpenAI-compatible API), reasoning effort medium |
 | Request | temperature 0, strict JSON-schema output validated again in code, 25 texts per request |
-| Prompt | `src/trialpulse/nlp/prompts/reason_v2.md`, frozen in commit `16ba93f` before any test item was labeled |
+| Prompt | `src/trialpulse/nlp/prompts/reason_v2.md`, frozen in commit `16ba93f` (now `baf61dd`) before any test item was labeled |
 | Protections | the rendered prompt is checked for gold-test texts before any call; the model is checked against the panel's family; test items need the committed final prompt; each model is scored on test once (the result is kept in `docs/results/`, tracked in git), with aggregate results only |
 | Code | `trialpulse.nlp.llm_labeler`, `trialpulse.nlp.evaluate`, `trialpulse.nlp.distill` |
 

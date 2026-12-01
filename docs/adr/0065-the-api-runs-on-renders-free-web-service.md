@@ -18,9 +18,9 @@ The research of 2026-11-01 (docs/progress.md, "Finding 2: where the API can run"
 
 ## Measured (2026-11-10)
 
-**The symptom.** On the deployed service (commit `6ceaf9e`), `scripts/measure_forwarded.py` sent 70 requests to `/v1/model` in 23 s and got 70 answers of 200, no 429: the per-client limit of ADR 0049 did not hold.
+**The symptom.** On the deployed service (commit `6ceaf9e` (now `5e5e2c5`)), `scripts/measure_forwarded.py` sent 70 requests to `/v1/model` in 23 s and got 70 answers of 200, no 429: the per-client limit of ADR 0049 did not hold.
 
-**The diagnostic.** A temporary log line on `/v1/` requests (`api.forwarded_diagnostic`, commit `41df250`, deployed by Render's auto-deploy and shown live on the service's events page) recorded the shape of the headers only: the number of X-Forwarded-For entries, whether CF-Connecting-IP and True-Client-IP were present, the X-Forwarded-For position (from the end) equal to CF-Connecting-IP, and whether each value stayed the same as the previous request's. No address and no hash of one was logged. Three runs from the laptop, a minute apart, read in Render's application log:
+**The diagnostic.** A temporary log line on `/v1/` requests (`api.forwarded_diagnostic`, commit `41df250` (now `3dc5220`), deployed by Render's auto-deploy and shown live on the service's events page) recorded the shape of the headers only: the number of X-Forwarded-For entries, whether CF-Connecting-IP and True-Client-IP were present, the X-Forwarded-For position (from the end) equal to CF-Connecting-IP, and whether each value stayed the same as the previous request's. No address and no hash of one was logged. Three runs from the laptop, a minute apart, read in Render's application log:
 
 | Run | Answers | Shape in the log |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ The research of 2026-11-01 (docs/progress.md, "Finding 2: where the API can run"
 
 The diagnostic is turned off (`api.forwarded_diagnostic: false`); its code stays, off by default, for a later change of host.
 
-**Verified on the deployed fix** (commit `fa7d056`, live on Render 2026-11-10). ADR 0049's limit is a token bucket: 60 requests of burst, refilled at one a second. A run of 70 requests in 19 s therefore stays within 60 + 19 tokens and shows no 429 even with a stable key, so the first symptom alone proved nothing; the header shapes above are the evidence of the cause. The runs below send 130 requests, more than the bucket refills in their span:
+**Verified on the deployed fix** (commit `fa7d056` (now `418dd64`), live on Render 2026-11-10). ADR 0049's limit is a token bucket: 60 requests of burst, refilled at one a second. A run of 70 requests in 19 s therefore stays within 60 + 19 tokens and shows no 429 even with a stable key, so the first symptom alone proved nothing; the header shapes above are the evidence of the cause. The runs below send 130 requests, more than the bucket refills in their span:
 
 | Run (130 requests to `/v1/model`) | Answers | Expected with one stable key |
 | --- | --- | --- |

@@ -2,6 +2,13 @@
 
 One entry per roadmap step (SPEC.md, Section 18), newest first. Dates are the dates a step was approved or, for the live system, went live. The evidence for each entry is in [docs/progress.md](docs/progress.md), and every decision has an ADR in [docs/adr/](docs/adr/).
 
+## After the roadmap: the history rewrite (2026-11-30, recorded 2026-12-01)
+
+- The history of main was rewritten to remove commit metadata that credited an AI coding assistant: a trailer on 508 commits, and the author of 45, which now name the owner. Every commit and the prereg-v1 tag have new IDs; files, dates and the rest of each message are unchanged. ADR 0086 records it, the break with ADR 0004's rule that the tag never moves, and how to check the registration against the original.
+- The original history and tag stay public as the tags `archive/pre-rewrite` and `archive/prereg-v1-original`, and `config/commit_map.tsv` maps every old ID to its new one.
+- `eval.results`, `eval.results_dev` and `explain.report` read recorded commits through the map, and the documents cite a commit made before the rewrite as old (now new).
+- The charter CLAUDE.md is now SPEC.md. The registration and the record of the locked run keep their text as committed.
+
 ## Stretch item 2: the per-trial risk memo (built 2026-11-17, memo_v4 2026-11-19)
 
 - A memo for the top 100 trials by 12-month risk and the trials whose risk moved, built after each daily run by `memo.yml` from a payload of stored values only, and stored only if a deterministic fabrication check passes. It stays off the API (`api.memo_public` false) until the owner's review (ADR 0084).

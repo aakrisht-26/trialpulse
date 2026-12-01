@@ -1,7 +1,7 @@
 # 0004. Test lock: an annotated prereg-v1 tag on a completed preregistration
 
 - Date: 2026-09-23
-- Status: Accepted (specified by Aakrisht on 2026-09-23). Implemented in Step 8.
+- Status: Accepted (specified by Aakrisht on 2026-09-23). Implemented in Step 8. The tag was re-created on 2026-11-30, against this ADR's rule that it never moves: see ADR 0086.
 
 ## Context
 
