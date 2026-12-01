@@ -12,6 +12,7 @@ from typing import Any
 import pytest
 
 from trialpulse.cli import RefusedError
+from trialpulse.commits import current
 from trialpulse.config import load_project_config
 from trialpulse.eval import results
 
@@ -576,6 +577,48 @@ def test_the_record_is_named_and_a_note_says_only_the_presentation_changed(root:
     assert again.split("- **Origins:**")[1] == first.split("- **Origins:**")[1]
 
 
+REWRITTEN = {  # IDs before and after the history rewrite of 2026-11-30 (ADR 0086)
+    "commit": (
+        "2ee8498a2fce6ffeceb486f679310a9cecab7005",
+        "9b3ea16d49bdddb4035a74f248e875769782a733",
+    ),
+    "tag_object": (
+        "b2af9c072fd1adeb43f266962684c02b66ab5f32",
+        "7dcee6dd11f1205bbc961806384fd50e48aaaada",
+    ),
+    "results": (
+        "4991ea5d82b546b768de9de2b09cdc8d848c3073",
+        "7762415daac264925ceb6c05f0840de5190171f7",
+    ),
+    "blocks": (
+        "9c635aacf45fccd537fc0b0ec85e7c70e97d2747",
+        "e65a5db0ede0c723ee44dc94940a6247b16d9204",
+    ),
+}
+
+
+def test_ids_from_before_the_history_rewrite_are_cited_as_old_now_new() -> None:
+    """The result files name the registration's old IDs; the note and the Record line cite
+    each rewritten ID as old (now new), and a command in the note uses the current ID."""
+    unlock = {**UNLOCK, "tag_object": REWRITTEN["tag_object"][0], "commit": REWRITTEN["commit"][0]}
+    record = results.Record(REWRITTEN["results"][1], REWRITTEN["blocks"][1])
+    note = results._note(record, unlock)[0]
+    assert "this file as committed in `4991ea5` (now `7762415`)" in note
+    assert "`git diff 7762415 -- docs/results.md`" in note
+    assert (
+        "the registration is tag object `b2af9c072fd1` (now `7dcee6dd11f1`) on commit "
+        "`2ee8498a2fce` (now `9b3ea16d49bd`). The rewrite kept the commit's files and dates "
+        "and the tag's tagger, date and message."
+    ) in note
+    assert results._record_line(record) == [
+        "- **Record:** the results were committed in `4991ea5d82b5` (now `7762415daac2`), and "
+        "the Results blocks of the registration were filled in `9c635aacf45f` (now "
+        "`e65a5db0ede0`)."
+    ]
+    # IDs the rewrite did not touch are cited alone, and the note says nothing of it.
+    assert "rewrite" not in results._note(results.Record("a" * 40, None), UNLOCK)[0]
+
+
 def _git(repo: Path, *args: str) -> str:
     done = subprocess.run(
         ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.org", *args],
@@ -639,3 +682,50 @@ def test_the_regenerated_document_changes_no_number_of_the_record() -> None:
     new = results.DOC_PATH.read_text(encoding="utf-8")
     assert _numbers(new) == _numbers(old)
     assert len(_numbers(old)) > 500
+
+
+@pytest.mark.slow  # draws the calibration figures; CI runs every test
+def test_the_command_reads_the_registration_and_the_record_through_the_current_id(
+    root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The result files name the registration as it was before the history rewrite (ADR
+    0086). The command reads the registration, and looks for the record, from the commit's
+    current ID; the Registration line keeps the recorded IDs."""
+    old, new = REWRITTEN["commit"]
+    unlock = {**UNLOCK, "tag_object": REWRITTEN["tag_object"][0], "commit": old}
+    monkeypatch.setattr(results, "check_one_commit", lambda files: unlock)
+    seen: dict[str, list[str]] = {"registration": [], "record": []}
+
+    def registration(commit: str, repo: Path = results.REPO_ROOT) -> str:
+        seen["registration"].append(commit)
+        return _registration()
+
+    def record(commit: str, repo: Path = results.REPO_ROOT) -> results.Record:
+        seen["record"].append(commit)
+        return results.Record(REWRITTEN["results"][1], REWRITTEN["blocks"][1])
+
+    monkeypatch.setattr(results, "registration_at", registration)
+    monkeypatch.setattr(results, "record_of", record)
+    doc = tmp_path / "results.md"
+    args = ["--results", str(root), "--doc", str(doc), "--figures", str(tmp_path / "figures")]
+    assert results.main(args) == 0
+    assert seen == {"registration": [new], "record": [new]}
+    text = doc.read_text(encoding="utf-8")
+    assert "tag `prereg-v1` (tag object `b2af9c072fd1`) on commit `2ee8498a2fce`. Every" in text
+    assert "the results were committed in `4991ea5d82b5` (now `7762415daac2`)" in text
+
+
+def test_the_record_of_the_locked_run_is_found_from_the_current_id() -> None:
+    """From the registration's current ID, the record is the commit that added
+    docs/results.md and the one that filled the Results blocks. From its old ID, which is not
+    an ancestor of HEAD, git would walk the whole history and name the first commit that ever
+    changed the registration (ADR 0086). Skipped where the history is shallow."""
+    repo = results.REPO_ROOT
+    old, new = REWRITTEN["commit"]
+    record = results.record_of(new, repo)
+    if record is None:
+        pytest.skip("the record of the locked run is not in this clone's history")
+    assert record == results.Record(REWRITTEN["results"][1], REWRITTEN["blocks"][1])
+    assert current(old) == new
+    walked = results.record_of(old, repo)  # None where the old history is not fetched
+    assert walked is None or walked.blocks != record.blocks

@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from trialpulse.cli import RefusedError, run
+from trialpulse.commits import cite
 from trialpulse.config import REPO_ROOT, ProjectConfig, load_project_config
 from trialpulse.eval.compare import PAIRS, TREND
 from trialpulse.models import discrete_time
@@ -877,7 +878,7 @@ def _runs_section(
                     what,
                     info["store_description"],
                     f"`{info['run_name']}` in `{info['experiment']}`, id `{info['run_id']}`",
-                    f"`{info['git_commit'][:7]}`",
+                    cite(info["git_commit"], 7),  # old (now new) across the rewrite, ADR 0086
                     "yes" if info["git_dirty"] == "yes" else "no",
                 ]
             )

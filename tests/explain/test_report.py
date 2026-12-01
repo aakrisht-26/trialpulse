@@ -24,6 +24,10 @@ from trialpulse.models.discrete_time import DiscreteTimeBoosting
 from .conftest import simulated_rows
 
 COMMIT = "c" * 40
+REGISTRATION = (  # the registration commit before and after the history rewrite (ADR 0086)
+    "2ee8498a2fce6ffeceb486f679310a9cecab7005",
+    "9b3ea16d49bdddb4035a74f248e875769782a733",
+)
 
 
 @pytest.fixture(scope="module")
@@ -146,6 +150,14 @@ def test_the_saved_scores_must_be_the_locked_runs(
     assert len(report.saved_scores(cfg, origin, COMMIT)) == 1
     with pytest.raises(RefusedError, match="not made from the tagged commit"):
         report.saved_scores(cfg, origin, "d" * 40)
+    # A file made before the history rewrite names the tagged commit's old ID, and the lock
+    # gives its new one (ADR 0086): the same commit.
+    old, new = REGISTRATION
+    written({**record, "tracking": {"git_commit": old, "git_dirty": "no"}})
+    assert len(report.saved_scores(cfg, origin, new)) == 1
+    with pytest.raises(RefusedError, match="not made from the tagged commit"):
+        report.saved_scores(cfg, origin, COMMIT)
+    written(record)
     written({**record, "tracking": {"git_commit": COMMIT, "git_dirty": "yes"}})
     with pytest.raises(RefusedError, match="not made from the tagged commit"):
         report.saved_scores(cfg, origin, COMMIT)
@@ -212,6 +224,10 @@ def test_the_document_says_what_it_is(cfg: ProjectConfig, tmp_path: Path) -> Non
     assert "![explain_timeline_1](figures/explain_timeline_1.png)" in text
     assert chr(0x2014) not in text  # no em dash
     assert chr(0x2013) not in text  # no en dash
+    assert "fitted it from commit `cccccccccccc`, and used" in text
+    # The lock gives the tagged commit's current ID; the line cites it as old (now new).
+    text = report.document(cfg, records, explained, REGISTRATION[1], figures)
+    assert "fitted it from commit `2ee8498a2fce` (now `9b3ea16d49bd`), and used" in text
 
 
 @pytest.mark.slow  # draws four figures; CI runs every test

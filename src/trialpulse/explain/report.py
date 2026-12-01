@@ -38,6 +38,7 @@ import numpy as np
 import pandas as pd
 
 from trialpulse.cli import RefusedError, run
+from trialpulse.commits import cite, current
 from trialpulse.config import REPO_ROOT, Origin, ProjectConfig, load_project_config
 from trialpulse.eval.lock import TestLockError, require_unlock
 from trialpulse.eval.rows import (
@@ -105,14 +106,21 @@ class TimelineExplained:
 
 def saved_scores(cfg: ProjectConfig, origin: Origin, unlock_commit: str) -> pd.DataFrame:
     """The scores the locked run saved for an origin's evaluation rows, after checking that
-    its result file names the tagged commit and that the file's SHA-256 is the recorded one."""
+    its result file names the tagged commit and that the file's SHA-256 is the recorded one.
+    The file names the commit as it was before the history rewrite of 2026-11-30, so both
+    IDs are compared as they are today (ADR 0086)."""
     year = origin.date.year
     path = RESULTS_DIR / f"{CHAMPION}_{year}.json"
     if not path.is_file():
         raise RefusedError(f"{path} not found: the locked run of {CHAMPION} at {year} is missing")
     result = json.loads(path.read_text(encoding="utf-8"))
     tracking = result.get("tracking") or {}
-    if tracking.get("git_commit") != unlock_commit or tracking.get("git_dirty") != "no":
+    recorded = tracking.get("git_commit")
+    if (
+        not isinstance(recorded, str)
+        or current(recorded) != current(unlock_commit)
+        or tracking.get("git_dirty") != "no"
+    ):
         raise RefusedError(f"{path} was not made from the tagged commit with a clean tree")
     (record,) = [o for o in result["origins"] if o["origin"] == origin.date.isoformat()]
     scores = PREDICTIONS_DIR / record["predictions"]["path"]
@@ -354,7 +362,7 @@ def document(
         "TrialPulse normalizes the records and derives every score and driver here; these are "
         "not part of ClinicalTrials.gov (ADR 0008).",
         f"- **Model:** the champion, M4 (ADR 0026), of each locked test origin ({origins}), "
-        f"fitted again as the locked run fitted it from commit `{unlock_commit[:12]}`, and used "
+        f"fitted again as the locked run fitted it from commit {cite(unlock_commit, 12)}, and used "
         "because it reproduces every score that run saved.",
         "",
         "## How the drivers are computed",

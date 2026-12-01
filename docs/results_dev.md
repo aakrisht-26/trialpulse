@@ -628,26 +628,26 @@ A run is logged to MLflow with the commit it started from, the dataset revision,
 
 | Run | Logged to | MLflow run | Commit | Uncommitted changes at the time |
 | --- | --- | --- | --- | --- |
-| M0, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m0-dev` in `trialpulse-development`, id `83926cea26a8449aa6e75ec029612327` | `27d2e9a` | no |
-| M1, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m1-dev` in `trialpulse-development`, id `31f5c589106644dfa4aed864f3f6628c` | `9e97555` | no |
-| M2, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m2-dev` in `trialpulse-development`, id `266acb592f7f4b969796051e90e57208` | `9e97555` | no |
-| M3, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m3-dev` in `trialpulse-development`, id `986e149e5e984b14a621eee52650bb42` | `9e97555` | no |
-| M4, origin 2016 | the MLflow server named by MLFLOW_TRACKING_URI | `m4-2016` in `trialpulse-development`, id `5400939007d44fe6a63c61c84297811b` | `af27a17` | no |
-| M4, origin 2017 | the MLflow server named by MLFLOW_TRACKING_URI | `m4-2017` in `trialpulse-development`, id `b4c9ae4b72064ce7a007112d324186bb` | `af27a17` | no |
-| M4-DESIGN, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m4-design-dev` in `trialpulse-development`, id `4891bfd5f1cc4562aa520cd1b4f457ae` | `9e97555` | no |
-| M4-AMENDMENTS, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m4-amendments-dev` in `trialpulse-development`, id `22537d9ce3ef4a51a987c7b85549072d` | `9e97555` | no |
-| M4-TEXT, origin 2016 | the MLflow server named by MLFLOW_TRACKING_URI | `m4-text-2016` in `trialpulse-development`, id `6bd982818e9845f3893c29c49868a182` | `af27a17` | no |
-| M4-TEXT, origin 2017 | the MLflow server named by MLFLOW_TRACKING_URI | `m4-text-2017` in `trialpulse-development`, id `8abd731d3af443c28a6aea6ef889d256` | `af27a17` | no |
-| Paired differences: M2 minus M0 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-dev` in `trialpulse-development`, id `10f78aece7854c5f98e40e3999b9b91a` | `085a6b8` | no |
-| Paired differences: M3 minus M2 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m3-vs-m2` in `trialpulse-development`, id `55849e463e09448b8d3d768bf4036829` | `008b42d` | no |
-| Paired differences: M4-AMENDMENTS minus M4-DESIGN | the MLflow server named by MLFLOW_TRACKING_URI | `compare-dev` in `trialpulse-development`, id `10f78aece7854c5f98e40e3999b9b91a` | `085a6b8` | no |
-| Paired differences: M4-TEXT minus M4 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m4-text-vs-m4` in `trialpulse-development`, id `4a47d33e57f24031baead52808c4fadf` | `af27a17` | no |
-| Paired differences: M4 minus M0 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m4-vs-m0` in `trialpulse-development`, id `e42d1ed69cf244cc8c9824ebc803c2b5` | `af27a17` | no |
-| Paired differences: M4 minus M1 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m4-vs-m1` in `trialpulse-development`, id `4650b4666d3d41e58156f472c998656d` | `082a380` | no |
-| Paired differences: M4 minus M3 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m4-vs-m3` in `trialpulse-development`, id `31ebb5774d794af8a5c3b5b98965e03b` | `af27a17` | no |
-| Paired differences: M4 minus M4-AMENDMENTS | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m4-vs-m4-amendments` in `trialpulse-development`, id `b7b5f7f5986e481c895224edd54be4cc` | `af27a17` | no |
-| Cox models at landmark 0 | the MLflow server named by MLFLOW_TRACKING_URI | `cox-l0` in `trialpulse-development`, id `c80457344dc74209a5c964dd89ff7b34` | `6d36e97` | no |
-| Calibration diagnosis of M0 | the MLflow server named by MLFLOW_TRACKING_URI | `m0-calibration-diagnosis` in `trialpulse-development`, id `47607c6f6c954fa69a741c63535bd5a0` | `6d36e97` | no |
-| Tuning of M2 | the MLflow server named by MLFLOW_TRACKING_URI | `tune-m2` in `trialpulse-development`, id `590141fa6ff54bc685a05f29653f0cf5` | `89581b4` | no |
-| Tuning of M3 | the MLflow server named by MLFLOW_TRACKING_URI | `tune-m3` in `trialpulse-development`, id `265eb60a47a747e8992212ec40995e23` | `89581b4` | no |
-| Tuning of M4 | the MLflow server named by MLFLOW_TRACKING_URI | `tune-m4` in `trialpulse-development`, id `8c09aca8c271403e82647dc6ae0a0a37` | `89581b4` | no |
+| M0, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m0-dev` in `trialpulse-development`, id `83926cea26a8449aa6e75ec029612327` | `27d2e9a` (now `6f04482`) | no |
+| M1, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m1-dev` in `trialpulse-development`, id `31f5c589106644dfa4aed864f3f6628c` | `9e97555` (now `92f9faf`) | no |
+| M2, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m2-dev` in `trialpulse-development`, id `266acb592f7f4b969796051e90e57208` | `9e97555` (now `92f9faf`) | no |
+| M3, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m3-dev` in `trialpulse-development`, id `986e149e5e984b14a621eee52650bb42` | `9e97555` (now `92f9faf`) | no |
+| M4, origin 2016 | the MLflow server named by MLFLOW_TRACKING_URI | `m4-2016` in `trialpulse-development`, id `5400939007d44fe6a63c61c84297811b` | `af27a17` (now `4166755`) | no |
+| M4, origin 2017 | the MLflow server named by MLFLOW_TRACKING_URI | `m4-2017` in `trialpulse-development`, id `b4c9ae4b72064ce7a007112d324186bb` | `af27a17` (now `4166755`) | no |
+| M4-DESIGN, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m4-design-dev` in `trialpulse-development`, id `4891bfd5f1cc4562aa520cd1b4f457ae` | `9e97555` (now `92f9faf`) | no |
+| M4-AMENDMENTS, development origins | the MLflow server named by MLFLOW_TRACKING_URI | `m4-amendments-dev` in `trialpulse-development`, id `22537d9ce3ef4a51a987c7b85549072d` | `9e97555` (now `92f9faf`) | no |
+| M4-TEXT, origin 2016 | the MLflow server named by MLFLOW_TRACKING_URI | `m4-text-2016` in `trialpulse-development`, id `6bd982818e9845f3893c29c49868a182` | `af27a17` (now `4166755`) | no |
+| M4-TEXT, origin 2017 | the MLflow server named by MLFLOW_TRACKING_URI | `m4-text-2017` in `trialpulse-development`, id `8abd731d3af443c28a6aea6ef889d256` | `af27a17` (now `4166755`) | no |
+| Paired differences: M2 minus M0 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-dev` in `trialpulse-development`, id `10f78aece7854c5f98e40e3999b9b91a` | `085a6b8` (now `b8beaba`) | no |
+| Paired differences: M3 minus M2 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m3-vs-m2` in `trialpulse-development`, id `55849e463e09448b8d3d768bf4036829` | `008b42d` (now `abf24ed`) | no |
+| Paired differences: M4-AMENDMENTS minus M4-DESIGN | the MLflow server named by MLFLOW_TRACKING_URI | `compare-dev` in `trialpulse-development`, id `10f78aece7854c5f98e40e3999b9b91a` | `085a6b8` (now `b8beaba`) | no |
+| Paired differences: M4-TEXT minus M4 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m4-text-vs-m4` in `trialpulse-development`, id `4a47d33e57f24031baead52808c4fadf` | `af27a17` (now `4166755`) | no |
+| Paired differences: M4 minus M0 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m4-vs-m0` in `trialpulse-development`, id `e42d1ed69cf244cc8c9824ebc803c2b5` | `af27a17` (now `4166755`) | no |
+| Paired differences: M4 minus M1 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m4-vs-m1` in `trialpulse-development`, id `4650b4666d3d41e58156f472c998656d` | `082a380` (now `fc9524d`) | no |
+| Paired differences: M4 minus M3 | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m4-vs-m3` in `trialpulse-development`, id `31ebb5774d794af8a5c3b5b98965e03b` | `af27a17` (now `4166755`) | no |
+| Paired differences: M4 minus M4-AMENDMENTS | the MLflow server named by MLFLOW_TRACKING_URI | `compare-m4-vs-m4-amendments` in `trialpulse-development`, id `b7b5f7f5986e481c895224edd54be4cc` | `af27a17` (now `4166755`) | no |
+| Cox models at landmark 0 | the MLflow server named by MLFLOW_TRACKING_URI | `cox-l0` in `trialpulse-development`, id `c80457344dc74209a5c964dd89ff7b34` | `6d36e97` (now `172c50e`) | no |
+| Calibration diagnosis of M0 | the MLflow server named by MLFLOW_TRACKING_URI | `m0-calibration-diagnosis` in `trialpulse-development`, id `47607c6f6c954fa69a741c63535bd5a0` | `6d36e97` (now `172c50e`) | no |
+| Tuning of M2 | the MLflow server named by MLFLOW_TRACKING_URI | `tune-m2` in `trialpulse-development`, id `590141fa6ff54bc685a05f29653f0cf5` | `89581b4` (now `a32d9f9`) | no |
+| Tuning of M3 | the MLflow server named by MLFLOW_TRACKING_URI | `tune-m3` in `trialpulse-development`, id `265eb60a47a747e8992212ec40995e23` | `89581b4` (now `a32d9f9`) | no |
+| Tuning of M4 | the MLflow server named by MLFLOW_TRACKING_URI | `tune-m4` in `trialpulse-development`, id `8c09aca8c271403e82647dc6ae0a0a37` | `89581b4` (now `a32d9f9`) | no |

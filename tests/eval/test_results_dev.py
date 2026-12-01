@@ -346,6 +346,18 @@ def test_the_diagnosis_and_the_cox_models_are_summarized_when_their_files_exist(
     assert "exists only on the machine that produced it" in runs
 
 
+def test_a_commit_from_before_the_history_rewrite_is_cited_as_old_now_new(
+    tmp_path: Path,
+) -> None:
+    """ADR 0086: a run logged before the rewrite names the commit's old ID."""
+    cfg = load_project_config()
+    root = tmp_path / "results"
+    tracking = {**_tracking("m0"), "git_commit": "27d2e9ab552c383065ded68c92ca357d45f1046f"}
+    _write(root, "m0", _result("m0", 0.54, tracking=tracking))
+    runs = _section(results_dev.document(cfg, results_dev.load_results(root), root), "## Runs")
+    assert "| `27d2e9a` (now `6f04482`) | no |" in runs
+
+
 def test_runs_that_are_nowhere_on_the_server_are_said_to_be(tmp_path: Path) -> None:
     cfg = load_project_config()
     root = tmp_path / "never"
