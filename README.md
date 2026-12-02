@@ -14,7 +14,7 @@
 
 ### What makes this different
 
-- **Point-in-time reconstruction:** every trial is rebuilt from its version history as it stood on the prediction date, and a leakage test proves no later version moves a feature ([features](docs/features.md)).
+- **Point-in-time reconstruction:** every trial is rebuilt from its version history as it stood on the prediction date, and a leakage test samples 500 landmarks, rewrites every version posted after each, and checks that no feature at the landmark moves ([features](docs/features.md)).
 - **A pre-registered, git-tagged locked test:** hypotheses with numeric ranges were tagged before the test origins could be scored, and the falsified ones are published ([pre-registration](docs/preregistration.md), [ADR 0009](docs/adr/0009-test-lock-requires-published-tag.md)).
 - **Competing risks, censoring-weighted evaluation:** open trials count as censored, completion competes with an early stop, and metrics are IPCW-weighted ([ADR 0017](docs/adr/0017-ipcw-censoring-weights-by-sponsor-class.md)).
 - **Live against offline parity:** the live rows are scored again offline and compared with what was served ([ADR 0038](docs/adr/0038-serving-parity-c.md)).
