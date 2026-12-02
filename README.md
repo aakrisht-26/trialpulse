@@ -164,6 +164,13 @@ uv run streamlit run app/Home.py
 
 On an empty local database the pages show what exists and say what does not.
 
+**The dashboard, locally, against the live API.** No database and no local API are needed; the first page may wait a minute or more while the API wakes:
+
+```powershell
+$env:TRIALPULSE_API_URL = "https://trialpulse-api.onrender.com"
+uv run streamlit run app/Home.py
+```
+
 ## Limitations
 
 - **Registry metadata only.** Safety and efficacy stops are scientific outcomes that registry metadata cannot anticipate. The claims are about operational early-stop risk, and H3 was falsified.
