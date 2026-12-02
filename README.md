@@ -4,7 +4,7 @@
 
 > Research demo. Not medical advice. Not for patient decision-making.
 
-**TrialPulse ranks every open interventional trial on ClinicalTrials.gov by its risk of stopping early (terminated or withdrawn) within 12 and 24 months, so that clinical operations and portfolio teams at sponsors and contract research organizations know which trials to review first; a high score means elevated early-stop risk for operational planning, never a statement about whether a treatment works.**
+**TrialPulse ranks open interventional trials on ClinicalTrials.gov, those first posted since 2008, by their risk of stopping early (terminated or withdrawn) within 12 and 24 months, so that clinical operations and portfolio teams at sponsors and contract research organizations know which trials to review first; a high score means elevated early-stop risk for operational planning, never a statement about whether a treatment works.**
 
 **Headline, from a pre-registered locked test** ([results](docs/results.md)): a 12-month AUC of 0.730 (0.719 to 0.741) at the 2018 test origin and 0.723 (0.712 to 0.734) at 2019; the tenth of trials with the highest predicted risk held 3.23 (3.06 to 3.45) and 3.06 (2.89 to 3.25) times the average early-stop rate. Three of the five registered hypotheses were falsified, and are published as such.
 
@@ -23,7 +23,7 @@
 
 ## What it does
 
-For every open interventional trial, TrialPulse estimates the probability of an early stop within the next 12 and 24 months, names the five features that moved each score, and updates the estimates every day as sponsors amend their records. It reads registry metadata only and holds no patient data. The dashboard reads only the API; it also runs locally against the live API (Quickstart).
+For each open interventional trial first posted since 2008 (88,759 were scored on 2026-11-09), TrialPulse estimates the probability of an early stop within the next 12 and 24 months, names the five features that moved each score, and updates the estimates every day as sponsors amend their records. It reads registry metadata only and holds no patient data. The dashboard reads only the API; it also runs locally against the live API (Quickstart).
 
 For the top 100 trials by 12-month risk and the trials whose risk moved, the Trial detail page shows a risk memo, a short summary that a fixed template builds from the trial's stored score, drivers and record changes (no language model writes it), and that an automated check verifies before it is shown, so that every number and date in it comes from those stored values ([ADR 0085](docs/adr/0085-the-memo-is-built-by-a-template.md)).
 
@@ -170,7 +170,7 @@ On an empty local database the pages show what exists and say what does not.
 - **Calibration.** The 24-month calibration is below the registered range, and the slope fell at each later locked origin for a reason not established. Scores rank trials better than they state absolute risk.
 - **At registration** M4 and the static classifier M1 rank trials about equally (H1). The amendment signals add more the longer a trial has been registered (H2); the static classifier scores registration only, so there is no comparison with it after registration.
 - **Self-reported, US-centric data**, with estimated post dates before 2018 and records that go stale ([docs/data_card.md](docs/data_card.md)).
-- **Older trials.** Trials 42 to 119 months after registration are scored outside the validated range and flagged; in development their scores ran above the observed risk ([docs/model_card.md](docs/model_card.md), served scope).
+- **Older trials.** Trials 42 to 119 months after registration are scored outside the validated range and flagged; in development their scores ran above the observed risk. Trials 120 months or more after registration, and trials whose record shows a status reversal, get a reason code and no score ([docs/model_card.md](docs/model_card.md), served scope).
 - **Live outcomes are young.** The live system started on 2026-11-08, so no live prediction has a matured 12-month outcome before November 2027; until then graded performance is partial-horizon, and the replay of 2023 and 2024 is monitoring evidence, not a registered result.
 - **Free hosting.** The API sleeps when idle and takes about a minute to wake; the database runs on a free plan with a storage cap ([docs/deploy.md](docs/deploy.md)).
 

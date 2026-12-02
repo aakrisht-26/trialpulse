@@ -31,7 +31,7 @@ The served scores (Step 13, ADR 0034) are asked for on any date, while the evalu
 
 ## The live system: monitoring, not registered results
 
-Since 2026-11-08 the served champion scores every open trial each day (Steps 14 and 15); Step 17 watches it. Nothing in this section is a registered result, and nothing here changes one.
+Since 2026-11-08 the served champion scores every open trial in its served scope each day (Steps 14 and 15), 88,759 trials on 2026-11-09 (ADR 0076); Step 17 watches it. Nothing in this section is a registered result, and nothing here changes one.
 
 - **The risk memo** (ADRs 0084 and 0085): since 2026-11-21 the Trial detail page shows, for the top 100 trials by 12-month risk and the trials whose risk moved, a summary that a fixed template builds from the stored score, drivers and record changes, checked so that every number and date in it comes from them; it describes a served score and is not a result.
 - **Grading.** A monthly workflow grades the served predictions against the outcomes that have arrived, matured or partial-horizon, with the harness's metrics, flagged trials as their own group (ADR 0077). No live prediction has a matured 12-month outcome before November 2027.
