@@ -265,7 +265,6 @@ trialpulse/
   tests/                    unit and integration tests, recorded API fixtures
   docs/
     progress.md
-    interview_notes.md
     adr/
     feasibility_report.md
     data_dictionary_history.md
@@ -302,7 +301,7 @@ Build:
 - GitHub Actions CI running lint, types and tests on push and pull request.
 - docker-compose.yml with Postgres 16 and a healthcheck.
 - .gitignore covering data/, .env, mlruns/, *.parquet, *.duckdb; .env.example; a README stub; MIT LICENSE (Aakrisht Yadav, 2026).
-- docs/progress.md, docs/interview_notes.md, docs/adr/0001-record-architecture-decisions.md, and docs/preregistration.md (header only).
+- docs/progress.md, docs/adr/0001-record-architecture-decisions.md, and docs/preregistration.md (header only).
 
 Acceptance: lint, format, types and tests clean; a smoke test loads the config; the Postgres container is healthy; pre-commit passes on all files; the public GitHub repo exists and CI is green.
 
@@ -638,7 +637,6 @@ Build:
 
 - The README: problem, users, headline results with CIs, a Mermaid architecture diagram, how point-in-time reconstruction, landmarks and competing risks work, a quickstart for Windows PowerShell, live links, limitations, license and dataset citation.
 - Complete ADRs, a CHANGELOG and a demo GIF.
-- Resume bullets drafted from results.md, with numbers copied exactly.
 
 Acceptance: a fresh clone follows the README quickstart successfully on Windows; all links work; CI is green.
 
