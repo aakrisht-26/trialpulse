@@ -1,7 +1,7 @@
 # 0024. The model ladder nests: the sponsor class is in M2 and M3
 
 - Date: 2026-10-10
-- Status: **Accepted.** Decided by Aakrisht in the review of Steps 4 and 5 on 2026-10-07 ("Step 10: sponsor class enters M2 and M3, so that each rung of the ladder contains the one before", recorded as guidance item 8 with an ADR promised for Step 10) and repeated in the review of Step 9 on 2026-10-10 ("Sponsor class goes into M2 and M3 so the ladder nests (M0 sponsor class, M2 plus design, M3 plus amendment signals, M4 plus everything else). Record it as the ADR promised in Step 5."). Decisions 2 and 3 are how Claude built it; they are flagged in the Step 10 report.
+- Status: **Accepted.** Decided by Aakrisht in the review of Steps 4 and 5 on 2026-10-07 ("Step 10: sponsor class enters M2 and M3, so that each rung of the ladder contains the one before", recorded as guidance item 8 with an ADR promised for Step 10) and repeated in the review of Step 9 on 2026-10-10 ("Sponsor class goes into M2 and M3 so the ladder nests (M0 sponsor class, M2 plus design, M3 plus amendment signals, M4 plus everything else). Record it as the ADR promised in Step 5."). Decisions 2 and 3 are how it was built; they are flagged in the Step 10 report.
 - Changes SPEC.md Section 9 (the model ladder) and names the rungs of the Step 10 ablation.
 
 ## Context

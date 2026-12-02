@@ -131,7 +131,7 @@ Added on 2026-10-07, from Aakrisht's review of the follow-up:
 Added on 2026-10-10, from Aakrisht's review of Step 7:
 
 13. **Step 14: intervention types join the canonical version schema,** with a parity test between the dataset path and the API v2 path (ADR 0020).
-14. **Step 6: Claude runs the labeling batch,** once per session, in the background; it stops at the provider's daily limit. When the sample reaches 10,000, Step 6 is finished as specified.
+14. **Step 6: the labeling batch runs once per development session,** in the background; it stops at the provider's daily limit. When the sample reaches 10,000, Step 6 is finished as specified.
 
 Added on 2026-10-10, from Aakrisht's review of Step 9:
 
@@ -170,7 +170,7 @@ Date: 2026-09-23. Status: **approved and fully verified** by Aakrisht on 2026-09
 
 ### Acceptance criteria
 
-Evidence below is from Claude's shell on 2026-09-23. It is not a claim about Aakrisht's machine; the verify commands are the check.
+Evidence below is from the development session's shell on 2026-09-23. It is not a claim about Aakrisht's machine; the verify commands are the check.
 
 | Criterion | Evidence |
 | --- | --- |
@@ -191,7 +191,7 @@ Approved by Aakrisht on 2026-09-23:
 - Create the public repository `aakrisht-26/trialpulse` and push `main`.
 - Repo-local git identity: Aakrisht Yadav with the GitHub noreply email.
 
-Made by Claude, flagged for review:
+Made in the development session, flagged for review:
 
 - Only Step 1 dependencies were added (pydantic, pydantic-settings[yaml]; dev: ruff, mypy, pytest, pytest-cov, pre-commit). The rest of the locked stack is added by the step that first uses it, so each addition is reviewed in context.
 - `project.yaml` also records the status groups, stop-reason groups, calibration bins (10) and lift fraction (0.10), because they are Section 6 constants. The default seed is 42.
@@ -204,7 +204,7 @@ Made by Claude, flagged for review:
 
 ### Blocked, skipped or deferred
 
-- The Postgres health check (`docker compose up -d`, `docker compose ps`) could not be run by Claude. Aakrisht runs it.
+- The Postgres health check (`docker compose up -d`, `docker compose ps`) could not be run in the development session. Aakrisht runs it.
 - 2026-09-23: `docker compose up -d` failed on Aakrisht's machine. A native PostgreSQL 18 service (`postgresql-x64-18`) holds port 5432; 5432 is not in any Windows excluded port range. The container now publishes host port 15432, and the local URL uses it (ADR 0005). Resolved: the health check passed on Aakrisht's machine the same day.
 - The dataset revision and cutoff are deferred to Step 2, by design.
 - Note for Step 8: `docs/preregistration.md` exists in git history from Step 1 as a header stub. The test lock must require a substantive registration (for example, the status line changed and hypotheses present), not just any committed version of the file. (Resolved by ADR 0004 on 2026-09-23.)
@@ -4685,14 +4685,14 @@ The goal is to save labeling time without touching the test set's independence.
   - suggestions load for dev items only;
   - `save_label` refuses `assisted` for any item that is not dev;
   - an app test uses a suggestion file that also holds test-item rows and checks that nothing is shown for them.
-- **Dev suggestions:** Claude suggested labels for the 100 dev texts only, saved in `data/nlp/dev_suggestions.csv` (gitignored). The app shows a suggestion on dev items, and Aakrisht confirms or changes it. `labels/gold_labels.csv` gains an `assisted` column.
+- **Dev suggestions:** the development session suggested labels for the 100 dev texts only, saved in `data/nlp/dev_suggestions.csv` (gitignored). The app shows a suggestion on dev items, and Aakrisht confirms or changes it. `labels/gold_labels.csv` gains an `assisted` column.
 - **One click per text:** clicking a label saves it and moves on. **Back** revises an earlier text, and **Next unlabeled** returns to where labeling stopped.
 
 **How the suggestions were made:**
 
 1. Three independent labelers followed `docs/labeling_guide.md` and worked from a scratch file holding the 100 dev texts only; no test text was shown to them.
 2. 95 of the 100 texts were unanimous, 5 were decided 2 to 1, and none had three different labels. Pairwise agreement was 96 to 97 of 100.
-3. Claude read all 100 and adjudicated the 5 split cases:
+3. The development session read all 100 and adjudicated the 5 split cases:
    - #43 "Change of Trial Sponsor": administrative, keeping the majority;
    - "no patients included": other, keeping the majority and matching the unanimous "Study never recruited";
    - "The study did not enroll participants...": accrual, keeping the majority;
@@ -4711,7 +4711,7 @@ The goal is to save labeling time without touching the test set's independence.
 **Decisions approved (Aakrisht, 2026-09-23, labeling plan):**
 
 1. `assisted` is `true` when a suggestion was shown for the item at the time its label was saved. Revising a dev item keeps it `true`, and test labels are always `false`.
-2. The suggestions came from three independent labelers plus Claude's adjudication, not a single pass.
+2. The suggestions came from three independent labelers plus the development session's adjudication, not a single pass.
 3. A **Next unlabeled** button sits beside **Back**.
 4. The earlier decision that the app hides the split no longer holds in practice: the order and the suggestions reveal the split, by design of this plan.
 
@@ -4741,7 +4741,7 @@ Aakrisht decided not to label the gold set by hand. It now holds **reference lab
 1. **Labeling.** 12 labeler agents (`claude-opus-5-5`) worked on 4 batches of 100 texts, 3 per batch, each labeler with its own seeded order. Each labeler returned a label, the deciding words and a one-line justification for every text.
 2. **Adjudication.** A fresh adjudicator agent that labeled nothing decided the 25 splits from the text, the guide and the three justifications, and recorded a rationale for each.
 3. **Consistency.** After that, a fresh labeler relabeled a seeded 10% (40 texts) under the labelers' conditions.
-4. **Isolation.** Every agent was shown only the guide and the text. An audit of all 14 transcripts found only two reads per agent (the guide and its own input file) and no other tool calls. Claude, orchestrating, never viewed a test text or test label: the workflows and collectors returned counts only.
+4. **Isolation.** Every agent was shown only the guide and the text. An audit of all 14 transcripts found only two reads per agent (the guide and its own input file) and no other tool calls. The development session, orchestrating, never viewed a test text or test label: the workflows and collectors returned counts only.
 5. **Order.** The test labels are committed here, before any work on the LLM prompt. No prompt file exists yet.
 
 **Report:**
@@ -4767,7 +4767,7 @@ Aakrisht decided not to label the gold set by hand. It now holds **reference lab
 - **Pairwise agreement** between labelers of the same text: 95.8% (1,150 of 1,200 pairs). All 25 splits were 2 to 1.
 - **Deciding words** were quoted verbatim, as whole words, in 1,200 of 1,200 answers.
 
-**Adjudicator decisions (examples).** The adjudicator decided the 25 split texts: 4 dev and 21 test. The 4 dev decisions are below. The requested 10 are in `data/nlp/panel/adjudicated_examples.md` (gitignored), written by `uv run python -m trialpulse.nlp.panel --report --examples 10`: these 4, the 3 test texts the adjudicator overturned, and a seeded 3 of the 18 test texts where it kept the majority. Claude did not open that file, so the later prompt work never sees a test text.
+**Adjudicator decisions (examples).** The adjudicator decided the 25 split texts: 4 dev and 21 test. The 4 dev decisions are below. The requested 10 are in `data/nlp/panel/adjudicated_examples.md` (gitignored), written by `uv run python -m trialpulse.nlp.panel --report --examples 10`: these 4, the 3 test texts the adjudicator overturned, and a seeded 3 of the 18 test texts where it kept the majority. The development session did not open that file, so the later prompt work never sees a test text.
 
 1. p018, votes safety, safety, accrual; decision **safety** (majority). Text: "Due to unproven issues associated with hydroxychloroquine use and safety, further complicated by media and political misinformation which in effect rendered all global studies on HCQ to stop enrolling participants." Rationale: the stated cause is safety concerns about the study drug; "unproven" qualifies them but does not negate them. "Stop enrolling" is the halt the concerns caused, not a recruitment failure, and COVID-19 is never mentioned.
 2. p170, votes other, other, administrative; decision **other** (majority). Text: "The clinical trial number for this study was previously assigned. This was done in error." Rationale: this describes a registry numbering error, not a reason a trial stopped; no regulatory or paperwork problem stopped a study.
@@ -4785,7 +4785,7 @@ Aakrisht decided not to label the gold set by hand. It now holds **reference lab
 5. **The labeling app is kept** as an optional review tool for the dev texts only, writing to `data/nlp/review_labels.csv`, and `save_label` refuses to overwrite a panel label. Alternative: delete the app, its tests and the dev suggestions.
 6. **Prompt guard.** Prompts live in `src/trialpulse/nlp/prompts/`, and every file there is checked, as written, with escapes decoded and without Markdown line prefixes. In CI, every run of words up to 250 characters (the why_stopped limit) is hashed against the 300 committed test hashes, also with characters fused to its first or last word cut away. Where the gitignored sample is present, the normalized test texts are also searched for directly. It catches verbatim copies, not paraphrases. The Step 6 labeler must also run it on the rendered prompt.
 7. **Model-family check.** `check_graded_model` refuses any model id containing "claude" or "anthropic".
-8. **The 10 examples** (above): 4 dev in this report; the 6 test examples only in a gitignored file that Claude did not open.
+8. **The 10 examples** (above): 4 dev in this report; the 6 test examples only in a gitignored file that the development session did not open.
 
 **Internal review.** Three independent reviewers checked the code and docs before the commit, without access to `data/` or `labels/`. Their confirmed findings are fixed:
 
@@ -4838,7 +4838,7 @@ Aakrisht approved the eight panel decisions and asked for two follow-ups, then f
 | Distilled model (provisional, 1,375 labels) | cross-validated macro-F1 0.748 against the LLM labels; dev macro-F1 0.732 (0.561 to 0.842); not scored on test |
 | All early stops | 35,198 labeled with the provisional model: 27,128 operational, 3,076 scientific, 4,994 other |
 
-**Test isolation:** Claude saw only aggregate test numbers. Dev errors were read for prompt work, as ADR 0010 allows.
+**Test isolation:** the development session saw only aggregate test numbers. Dev errors were read for prompt work, as ADR 0010 allows.
 
 **Decisions made in this step.** Review of 2026-09-26: the report listed seven decisions, and Aakrisht approved its 1 to 5 and 7, which are items 1 to 5 and 7 below (7 together with the move of scikit-learn to the runtime dependencies). The report's decision 6 is item 8. Item 6 was not in the report; Aakrisht approved it on 2026-09-29, together with the exit codes (2 for refusals, 4 for limit or outage stops) and `--status` refusing without a sample.
 
@@ -4897,7 +4897,7 @@ The domain errors subclass both the refusal and their former built-in type, so l
 
 Checked in PowerShell on the real repo: `evaluate --test llm` and `distill --predict-test` each print one `refused:` line and exit with code 2. An independent two-reviewer check after the first version found the gaps fixed here (client errors exiting 4, several missing-input tracebacks, `--status` reaching the network, and an overstated coverage line). The suite has 284 tests. The first push of this fix (`3437ab4` (now `319b919`)) failed CI: two refusal tests depended on the gitignored gold sample, which exists on the development machine but not in CI. `a675571` (now `07d2f10`) fixed it (the most fundamental refusal is checked first, and the tests point the gold-sample path at a missing file). Before that push, the full suite also ran in a clean worktree without `data/` (283 passed, 1 skipped), and CI is green on `a675571` (now `07d2f10`).
 
-**Daily sample labeling.** Aakrisht runs `uv run python -m trialpulse.nlp.llm_labeler --sample 10000` once a day until the sample reaches 10,000. Claude does not run it.
+**Daily sample labeling.** Aakrisht runs `uv run python -m trialpulse.nlp.llm_labeler --sample 10000` once a day until the sample reaches 10,000. The development session does not run it.
 
 **Hugging Face access (checked 2026-09-26): still pending.** One read-only call (`HfApi.auth_check` on `brbk/clinical_trials_history`, the token never printed) raised `GatedRepoError`. Step 2 parts a to d were not run.
 

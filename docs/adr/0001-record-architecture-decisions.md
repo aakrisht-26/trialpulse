@@ -13,7 +13,7 @@ Use Architecture Decision Records in the format described by Michael Nygard.
 
 - Each ADR is a Markdown file in `docs/adr/` named `NNNN-short-title.md`, numbered sequentially and never renumbered.
 - Each ADR has a date, a status (Proposed, Accepted, Superseded by NNNN) and the sections Context, Decision, Alternatives and Consequences.
-- Flow: Claude presents 2 to 3 options with a recommendation, Aakrisht decides, and the accepted decision is recorded in the same roadmap step.
+- Flow: 2 to 3 options are written up with a recommendation, Aakrisht decides, and the accepted decision is recorded in the same roadmap step.
 - An accepted ADR is not rewritten. A new ADR supersedes it, and both are marked.
 
 ## Alternatives

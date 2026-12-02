@@ -43,7 +43,7 @@ Both are over the limit of about 2 hours, the biomedical one by a factor of ten.
 ## Evidence
 
 - The cost check above. Timing script and counts are reproducible; the timing used a throwaway environment and added no dependency to the project.
-- Cost of the replacement, in Claude's shell: hashing all 835,435 distinct texts takes about 2 minutes, once; fitting and applying both fields takes 35 to 60 seconds per origin.
+- Cost of the replacement, on the development machine: hashing all 835,435 distinct texts takes about 2 minutes, once; fitting and applying both fields takes 35 to 60 seconds per origin.
 - `test_text_components_are_fitted_on_the_training_texts_only`: the same training texts give the same components; other training texts give others; a text's components do not depend on what else is transformed.
 - Why one thread and double precision (found in the Step 7 review): the randomized SVD in single precision gave components that differed by up to 3.5e-05 between runs with different numbers of BLAS threads, more than the 6 decimals kept, so the build's checksums depended on the machine.
 - `test_a_cache_that_cannot_be_trusted_is_not_used` and `test_the_build_recomputes_counts_it_cannot_trust_and_reuses_the_rest`: the cache of word counts is one file per field, written beside its place and renamed over it. It records the settings of the vectorizer and the scikit-learn version, and a digest of its contents. Counts made under other settings, a file cut short, and contents that do not match the digest are recomputed.

@@ -1,7 +1,7 @@
 # 0026. The champion leaves out the text families
 
 - Date: 2026-10-19
-- Status: **Accepted.** Decided by Aakrisht in the review of Step 10 on 2026-10-19: "M4 from here on is the full model without the text families; the text families stay in the report as an ablation and leave the production pipeline. The declared selection rule then picks the new M4." Decisions 3 to 5 are how Claude built it; they are flagged in the report of the follow-up.
+- Status: **Accepted.** Decided by Aakrisht in the review of Step 10 on 2026-10-19: "M4 from here on is the full model without the text families; the text families stay in the report as an ablation and leave the production pipeline. The declared selection rule then picks the new M4." Decisions 3 to 5 are how it was built; they are flagged in the report of the follow-up.
 - Changes SPEC.md Section 9 (M4 is no longer "all feature families"), Section 8 (the text families are computed for an ablation only), Section 13 (the drivers shown with a prediction are named features), ADR 0019 (where the text components are used) and ADR 0024 (the rungs of the ablation).
 
 ## Context
