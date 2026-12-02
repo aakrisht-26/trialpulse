@@ -6,7 +6,7 @@ This runbook is for Aakrisht. It deploys the read-only API (Step 15, ADR 0065) a
 
 **Before you start**
 
-- Neon is rebootstrapped and its reference check is equal (docs/progress.md, "the Neon runbook"), and the display, reason and statement loads have run on Neon.
+- Neon is rebootstrapped and its reference check is equal (docs/progress/step-14-go-live.md, "E. The Neon runbook"), and the display, reason and statement loads have run on Neon.
 - The API's read-only role exists on Neon and `API_DATABASE_URL` (Neon's **pooled** URL for role `trialpulse_api`, ADR 0049 and ADR 0064) is in `.env`.
 - CI is green on `main` (`gh run list --limit 1`).
 

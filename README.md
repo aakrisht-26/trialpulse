@@ -118,7 +118,7 @@ Stack: Python, uv, DuckDB, LightGBM, scikit-learn, lifelines, Optuna, MLflow, Po
 | Dashboard on Streamlit Community Cloud (Step 16) | Live since 2026-11-17 at https://trialpulse-demo.streamlit.app, reading only the API; every page checked against the deployed API (8 of 8, the memo section included). The free app sleeps when idle; opening it wakes it, and a page waiting for the API says why ([ADR 0054](docs/adr/0054-waking-the-api.md)) |
 | Monitoring, drift reports, grading of matured predictions, retraining (Step 17) | Live since 2026-11-17: a monthly grading workflow, a replay of 2023 and 2024 (monitoring evidence, never a registered result) on the Model health page, a weekly drift summary in the daily job's full run, the quarterly retrain on the laptop with its promotion gate (no promotion before matured outcomes exist after the champion's training data, about November 2027) and alerts as GitHub issues |
 
-Progress, step by step, with evidence and the open items: [docs/progress.md](docs/progress.md).
+The status of every step, and an index of the step-by-step logs with their evidence: [docs/progress.md](docs/progress.md).
 
 ## Quickstart (Windows PowerShell)
 
@@ -146,7 +146,7 @@ uv run python -m trialpulse.features.build
 uv run python -m trialpulse.eval.walkforward --model m0 --origins dev
 ```
 
-Files go to `data/`, which is gitignored; the dataset is never redistributed. The locked origins stay refused without the published pre-registration tag. The commands of each later step, and what each should print, are in [docs/progress.md](docs/progress.md).
+Files go to `data/`, which is gitignored; the dataset is never redistributed. The locked origins stay refused without the published pre-registration tag. The commands of each later step, and what each should print, are in that step's log in [docs/progress/](docs/progress/), indexed in [docs/progress.md](docs/progress.md).
 
 **The API and the dashboard, locally, without the dataset.** In one window:
 
