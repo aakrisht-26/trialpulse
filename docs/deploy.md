@@ -2,7 +2,7 @@
 
 Research demo. Not medical advice. Not for patient decision-making.
 
-This runbook is for Aakrisht. It deploys the read-only API (Step 15, ADR 0065) and the dashboard (Step 16). Every value below is a placeholder written `<LIKE_THIS>`; real values live only in `.env` on the laptop and in each platform's own secret store. Never paste a secret into a chat, an issue, a commit or a file in the repository.
+This runbook is for Aakrisht. It deploys the read-only API (Step 15, ADR 0065) and the dashboard (Step 16). Every value below is a placeholder written `<LIKE_THIS>`; real values live only in `.env` on the laptop and in each platform's own secret store, apart from `<REPO>`, the folder of the laptop's clone of this repository. Never paste a secret into a chat, an issue, a commit or a file in the repository.
 
 **Before you start**
 
@@ -152,7 +152,7 @@ ADR 0045 (decision 11): a weekly scheduled task on the laptop backs up the live 
 Register the task (PowerShell, once, as Aakrisht; no administrator rights needed):
 
 ```
-$action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File E:\trialpulse\scripts\backup_weekly.ps1" -WorkingDirectory "E:\trialpulse"
+$action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File <REPO>\scripts\backup_weekly.ps1" -WorkingDirectory "<REPO>"
 $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At "19:00"
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 3)
 Register-ScheduledTask -TaskName "TrialPulse weekly backup" -Action $action -Trigger $trigger -Settings $settings -Description "Weekly backup of the live system to data/backups (ADR 0045)"
@@ -165,7 +165,7 @@ See it, run it now, see its last result, and remove it:
 ```
 Get-ScheduledTask -TaskName "TrialPulse weekly backup" | Get-ScheduledTaskInfo
 Start-ScheduledTask -TaskName "TrialPulse weekly backup"
-Get-Content (Get-ChildItem E:\trialpulse\data\logs\backup_*.log | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
+Get-Content (Get-ChildItem <REPO>\data\logs\backup_*.log | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
 Unregister-ScheduledTask -TaskName "TrialPulse weekly backup" -Confirm:$false
 ```
 
@@ -199,7 +199,7 @@ ADR 0080: the retrain and its promotion gate run on the laptop (the dataset stay
 Register the task (PowerShell, once, as Aakrisht; no administrator rights needed):
 
 ```
-schtasks /Create /TN "TrialPulse quarterly retrain" /TR "powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\trialpulse\scripts\retrain_quarterly.ps1" /SC MONTHLY /MO FIRST /D SAT /M JAN,APR,JUL,OCT /ST 19:00
+schtasks /Create /TN "TrialPulse quarterly retrain" /TR "powershell.exe -NoProfile -ExecutionPolicy Bypass -File <REPO>\scripts\retrain_quarterly.ps1" /SC MONTHLY /MO FIRST /D SAT /M JAN,APR,JUL,OCT /ST 19:00
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 12)
 Set-ScheduledTask -TaskName "TrialPulse quarterly retrain" -Settings $settings
 ```
@@ -211,7 +211,7 @@ See it, run it now, see its last log, and remove it:
 ```
 Get-ScheduledTask -TaskName "TrialPulse quarterly retrain" | Get-ScheduledTaskInfo
 Start-ScheduledTask -TaskName "TrialPulse quarterly retrain"
-Get-Content (Get-ChildItem E:\trialpulse\data\logs\retrain_*.log | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
+Get-Content (Get-ChildItem <REPO>\data\logs\retrain_*.log | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
 Unregister-ScheduledTask -TaskName "TrialPulse quarterly retrain" -Confirm:$false
 ```
 
