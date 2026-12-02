@@ -2,6 +2,7 @@
 
 - Date: 2026-11-01
 - Status: **Accepted.** Decided by Aakrisht on 2026-11-01 (Step 16 decision 3: option a, with no keep-alive workflow).
+- Amended 2026-12-02 (decided by Aakrisht): a keep-alive outside this repository opens the dashboard every 6 hours (see "Amendment of 2026-12-02").
 - Refines SPEC.md Section 13 ("It calls the API only and handles API cold starts gracefully") and ADR 0049.
 
 ## Context
@@ -26,3 +27,9 @@ Two waits can stack on a first visit. A Hugging Face Space that slept restarts i
 
 - A first visit after a long idle period can take a minute or more, with the reason on screen.
 - The dashboard is one client address for the API's rate limit (60 requests a minute, ADR 0049); the 15-minute cache keeps a demo's traffic well under it, and a 429 is waited out like a wake.
+
+## Amendment of 2026-12-02: the dashboard kept awake from outside the repository
+
+Decided by Aakrisht on 2026-12-02. That day a visitor met Streamlit's sleep page at https://trialpulse-demo.streamlit.app, and the app took 3 to 4 minutes to wake. Decision 6 changes: from 2026-12-02 a keep-alive outside this repository, a scheduled job in Aakrisht's private repository that already keeps his DocAgent app awake, opens https://trialpulse-demo.streamlit.app every 6 hours. Unlike the scheduled `/health` call weighed above, it opens the dashboard itself, so it also keeps the dashboard's own app from sleeping. This repository gains no workflow and no secret, and nothing in it calls the API or the dashboard on a schedule.
+
+Each visit of the keep-alive also wakes the API on Render and the database on Neon until they idle again. An estimate, not a measurement, from the free-plan facts the project already records: Render's free instance spins down after 15 minutes without traffic, and a workspace has 750 free instance hours a month (docs/deploy.md); Neon's free compute suspends after 5 minutes without a query (ADR 0072), and a compute kept awake all month would use its 100 compute-unit hours by day 16.7 (ADR 0049). Four visits a day keep the API up for about 15 to 20 minutes each, 30 to 40 hours a month, and the compute for about 5 to 10 minutes each, 10 to 20 hours a month, which at that rate is 2.5 to 5 compute-unit hours. The free plans absorb this beside the daily job and real visits.
