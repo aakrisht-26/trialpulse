@@ -8,7 +8,7 @@
 
 **Headline, from a pre-registered locked test** ([results](docs/results.md)): a 12-month AUC of 0.730 (0.719 to 0.741) at the 2018 test origin and 0.723 (0.712 to 0.734) at 2019; the tenth of trials with the highest predicted risk held 3.23 (3.06 to 3.45) and 3.06 (2.89 to 3.25) times the average early-stop rate. Three of the five registered hypotheses were falsified, and are published as such.
 
-**Live:** the [dashboard](https://trialpulse-demo.streamlit.app) and the [API documentation](https://trialpulse-api.onrender.com/docs), updated every day since 2026-11-08 (both sleep when idle and take about a minute to wake).
+**Live:** the [dashboard](https://trialpulse-demo.streamlit.app) (since 2026-11-17) and the [API documentation](https://trialpulse-api.onrender.com/docs) (since 2026-11-08); the scores update every day. Both sleep when idle, so a first visit can take a few minutes while they wake.
 
 ![A walk through the dashboard: Overview, a sponsor's Portfolio, a trial's risk, drivers and timeline, and Model health](docs/figures/demo.gif)
 
