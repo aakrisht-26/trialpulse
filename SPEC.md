@@ -10,8 +10,6 @@ Three things make it more than a classifier:
 2. **Survival framing.** Most open trials have not ended yet (censoring), and a trial can end two ways (completion competes with early stop). TrialPulse uses competing-risks methods instead of pretending unfinished trials succeeded.
 3. **A live loop.** A daily job pulls updated records from the official ClinicalTrials.gov API v2, rescores trials, grades old predictions as real outcomes arrive, monitors drift, and retrains behind a promotion gate.
 
-This is Aakrisht's flagship portfolio project. Every choice should reflect industry practice, not notebook shortcuts. The build is also a learning exercise: briefly explain the "why" behind non-obvious choices as you go.
-
 ## 2. Positioning rules (non-negotiable)
 
 - This is operational risk analytics for trial portfolios. The users are clinical operations and portfolio teams at sponsors and CROs.
@@ -21,33 +19,18 @@ This is Aakrisht's flagship portfolio project. Every choice should reflect indus
 - Non-commercial, always. The version-history dataset is CC-BY-NC-4.0. No monetization, paid features or commercial use.
 - Privacy: API v2 records include names and contact details of investigators and study contacts. Never store, log or display them. Drop those modules at ingestion.
 
-## 3. Working agreements
+## 3. Development process
 
-- Work ONE roadmap step at a time. Never start the next step without explicit approval from Aakrisht.
-- At the start of every session: read this file, then docs/progress.md, and state which step you are on before doing anything else.
-- After completing a step: summarize what was built, list every file touched, give the exact verify commands, update docs/progress.md, then STOP and wait for review.
-- When a decision has meaningful tradeoffs, present 2 to 3 options with a recommendation and ask. Do not silently choose. Record every accepted decision as an ADR in docs/adr/ (NNNN-short-title.md with context, decision, alternatives, consequences).
-- Never weaken a test, threshold, metric definition or acceptance criterion to make something pass. If blocked, stop and report.
-- The locked definitions in Section 6 change only through an ADR that Aakrisht approves.
-- Small conventional commits (feat:, fix:, test:, docs:, chore:, refactor:) per logical change, and at minimum one commit at the end of every step. The commit history is part of the portfolio, so messages stay professional and specific.
-- Never commit secrets or data files. data/ is gitignored. The gated dataset must never be pushed anywhere.
-- Adding a dependency outside the locked stack (Section 15) requires a one-line justification and approval.
-- Interview notes: at the end of every step, append to docs/interview_notes.md: what was built, the key decision and why, the rejected alternative and why not, and one likely interview question with a short answer.
+- Work proceeds one roadmap step at a time (Section 18). Each step ends with a report of what was built, the files touched, the verify commands and the acceptance evidence, and is reviewed before the next step starts.
+- Decisions with real trade-offs are written up with 2 to 3 options and a recommendation before they are made. Every accepted decision is recorded as an ADR in docs/adr/ (NNNN-short-title.md, with context, decision, alternatives and consequences), and an ADR that changes or refines this file is listed under Amendments.
+- The locked definitions in Section 6 change only through an approved ADR. Tests, thresholds, metric definitions and acceptance criteria are never weakened to make something pass.
+- Verify commands run in Windows PowerShell, one command per line, with `uv run` for Python and no bash-only syntax.
+- Jobs are sized for a mid-range laptop without a GPU: DuckDB and Parquet, processing in chunks, cached intermediates. A job expected to take more than about 1 hour gets a cheaper plan proposed first. Tuning may subsample trials (grouped by trial); final fits use all rows.
+- No secrets or data files are committed: data/ is gitignored, and the gated dataset is never pushed anywhere. A dependency outside the locked stack (Section 15) is added only with a stated reason and approval.
+- Commits are small conventional commits (feat:, fix:, test:, docs:, chore:, refactor:), one per logical change. The README, docs, comments, docstrings, commit messages and UI text use plain, precise English, with no hype words and no em dashes.
+- A step is done when ruff, ruff format, mypy and pytest are clean, new logic has tests, docs/progress.md is updated and the work is committed.
 
-Environment and verification:
-
-- Aakrisht works on Windows with PowerShell, Docker Desktop and uv. Every verify command must run in PowerShell, one command per line, using `uv run` for Python. No bash-only syntax.
-- Your shell may not behave like his machine (this caused a real bug in the previous project). Never claim a verify step passed on his machine; he runs the verify commands and reports back.
-- Assume no GPU and a mid-range laptop. Prefer DuckDB and Parquet, process in chunks, and cache expensive intermediates. If any job would take more than about 1 hour, stop and propose a cheaper plan first. Tuning may subsample trials (grouped by trial) to respect this; final fits use all rows.
-
-Writing style (README, docs, comments, docstrings, commit messages, UI text):
-
-- No em dashes anywhere. Use commas, colons, parentheses or separate sentences.
-- Plain, precise English. No hype words.
-
-Definition of done for every step: ruff, ruff format, mypy and pytest all clean; new logic has tests; docs/progress.md and docs/interview_notes.md updated; work committed.
-
-## 4. How Aakrisht reviews each step
+## 4. How each step is reviewed
 
 Three checks on every step report:
 
@@ -55,7 +38,7 @@ Three checks on every step report:
 2. Were any decisions made unilaterally, and are they flagged with reasons?
 3. Is anything blocked, skipped or quietly deferred?
 
-Write every step report so these three answers are easy to find.
+Each step report is written so that these three answers are easy to find.
 
 ## 5. Domain primer
 
