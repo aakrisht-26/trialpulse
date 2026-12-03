@@ -185,6 +185,47 @@ def test_spot_check_status_is_information_only() -> None:
     )
 
 
+def test_spot_check_with_no_result_is_reported_as_not_done(cfg: ProjectConfig) -> None:
+    """ADR 0087: the automated check of ADR 0011 replaced the spot check, left undone."""
+    manual = [{"nct_id": f"NCT{i}", "result": ""} for i in range(10)]
+    e = {
+        **_e_result(900), "spot_check": {
+            "trials": ["NCT0"], "fields": ["overall_status"],
+            "results_file": "docs/feasibility_manual_check.csv",
+            "rows": [{"nct_id": "NCT0", "overall_status": "RECRUITING",
+                      "record_history_url": "https://clinicaltrials.gov/study/NCT0?tab=history"}],
+        },
+    }  # fmt: skip
+
+    text = report.render_report({"e": e}, manual, cfg)
+
+    assert (
+        "Optional human spot check (no criterion depends on it): not done, on purpose "
+        "(ADR 0087), because the automated version check of ADR 0011 replaced it." in text
+    )
+    assert "Spot check not done, on purpose (ADR 0087), because the automated" in text
+    assert text.count("ADR 0011 replaced it.") == 2  # the criteria and part e
+    recorded = report.render_report({"e": e}, [{"nct_id": "NCT0", "result": "pass"}], cfg)
+    assert "ADR 0011 replaced it." not in recorded
+
+
+def test_part_a_writes_the_download_path_relative_to_the_repository(
+    cfg: ProjectConfig,
+) -> None:
+    a = {
+        "status": "done", "revision": "v2026.09.26", "commit": "abc", "configs": ["core"],
+        "files": 9, "bytes": 1_020_400_000,
+        "path": (REPO_ROOT / "data" / "raw" / "history" / "v2026.09.26" / "core").as_posix(),
+    }  # fmt: skip
+
+    text = report.render_report({"a": a}, [], cfg)
+
+    assert "1,020.4 MB, in `data/raw/history/v2026.09.26/core`." in text
+    assert REPO_ROOT.as_posix() not in text
+    outside = report.render_report({"a": {**a, "path": "/elsewhere/core"}}, [], cfg)
+    assert "in `/elsewhere/core`." in outside
+
+
 @pytest.fixture
 def results_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(spike, "RESULTS_DIR", tmp_path)

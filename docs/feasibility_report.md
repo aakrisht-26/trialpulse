@@ -18,7 +18,7 @@ Dataset: `brbk/clinical_trials_history`, config `core`, pinned revision `v2026.0
 | why_stopped present among early stops | >= 80% | 91.5% | Yes |
 | API v2 delta pull works end to end | works | 6,047 records in 7 pages | Yes |
 
-Optional human spot check (no criterion depends on it): 0 of 10 recorded (0 pass).
+Optional human spot check (no criterion depends on it): not done, on purpose (ADR 0087), because the automated version check of ADR 0011 replaced it.
 
 ## Current-record-only fields and the under-3% stability rule
 
@@ -30,7 +30,7 @@ Optional human spot check (no criterion depends on it): 0 of 10 recorded (0 pass
 
 Status: **done**.
 
-- Revision `v2026.09.26` (commit `3007d00a5a0787a75b52b0baa705c5511d73ed04`), 9 Parquet files, 1,020.4 MB, in `E:/trialpulse/data/raw/history/v2026.09.26/core`.
+- Revision `v2026.09.26` (commit `3007d00a5a0787a75b52b0baa705c5511d73ed04`), 9 Parquet files, 1,020.4 MB, in `data/raw/history/v2026.09.26/core`.
 - Configs published at this revision: `core`, `interventions`. Only `core` is used. Adopting `interventions` would need an ADR (SPEC.md Section 7).
 
 ## b. Profile
@@ -218,6 +218,8 @@ Optional human spot check (ADR 0011: no criterion depends on it). For each trial
 | NCT06499207 | [history](https://clinicaltrials.gov/study/NCT06499207?tab=history) | 2024-07-08 | NOT_YET_RECRUITING | INTERVENTIONAL | 2024-07-12 | 2024-07-15 | ESTIMATED | 2025-07-15 | ESTIMATED | 25 | ESTIMATED | OTHER |
 | NCT07346014 | [history](https://clinicaltrials.gov/study/NCT07346014?tab=history) | 2026-01-06 | NOT_YET_RECRUITING | INTERVENTIONAL | 2026-01-16 | 2026-03 | ESTIMATED | 2029-03 | ESTIMATED | 90 | ESTIMATED | OTHER |
 | NCT07381491 | [history](https://clinicaltrials.gov/study/NCT07381491?tab=history) | 2026-01-27 | RECRUITING | INTERVENTIONAL | 2026-02-02 | 2025-11-25 | ACTUAL | 2026-05-25 | ESTIMATED | 38 | ESTIMATED | OTHER |
+
+Spot check not done, on purpose (ADR 0087), because the automated version check of ADR 0011 replaced it.
 
 ## f. Stability audit of list fields
 

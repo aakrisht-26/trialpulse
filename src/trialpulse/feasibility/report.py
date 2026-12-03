@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from trialpulse.config import ProjectConfig
+from trialpulse.config import REPO_ROOT, ProjectConfig
 from trialpulse.feasibility.checks import wilson_interval
 
 Result = Mapping[str, Any] | None
@@ -44,11 +44,33 @@ def read_manual_results(path: Path) -> list[dict[str, str]]:
         return [dict(row) for row in csv.DictReader(fh)]
 
 
+SPOT_CHECK_NOT_DONE = (
+    "not done, on purpose (ADR 0087), because the automated version check of ADR 0011 replaced it"
+)
+
+
+def _spot_check_recorded(manual: list[dict[str, str]]) -> list[dict[str, str]]:
+    return [r for r in manual if r.get("result", "").strip()]
+
+
 def _spot_check_status(manual: list[dict[str, str]]) -> str:
-    """The optional human spot check (ADR 0011): shown for information, never a criterion."""
-    done = [r for r in manual if r.get("result", "").strip()]
+    """The optional human spot check (ADR 0011): shown for information, never a criterion.
+
+    With no result recorded, it says the check was left undone on purpose (ADR 0087)."""
+    done = _spot_check_recorded(manual)
+    if not done:
+        return SPOT_CHECK_NOT_DONE
     passed = sum(1 for r in done if r["result"].strip().casefold() == "pass")
     return f"{len(done)} of {len(manual) or 10} recorded ({passed} pass)"
+
+
+def _repo_relative(path: str) -> str:
+    """A path inside the repository, written relative to it, so the report names no
+    machine's folders; any other path is written as given."""
+    try:
+        return Path(path).relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return path
 
 
 def _version_check_measure(r: Mapping[str, Any]) -> tuple[str, bool | None]:
@@ -174,7 +196,7 @@ def decision_line(results: Mapping[str, Result]) -> str:
 def _part_a(r: Mapping[str, Any]) -> list[str]:
     lines = [
         f"- Revision `{r['revision']}` (commit `{r['commit']}`), {r['files']} Parquet files, "
-        f"{r['bytes'] / 1e6:,.1f} MB, in `{r['path']}`."
+        f"{r['bytes'] / 1e6:,.1f} MB, in `{_repo_relative(r['path'])}`."
     ]
     configs = list(r.get("configs") or [])
     others = [c for c in configs if c != "core"]
@@ -667,4 +689,7 @@ def render_report(
             lines += ["", *renderer(result)]
             if part == "c" and result.get("data_cutoff"):
                 lines.append(catch_up_line(str(result["data_cutoff"]), today))
+            spot = result.get("spot_check") or {}
+            if part == "e" and spot.get("rows") and not _spot_check_recorded(manual):
+                lines += ["", f"Spot check {SPOT_CHECK_NOT_DONE}."]
     return "\n".join(lines) + "\n"
