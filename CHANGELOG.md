@@ -19,7 +19,7 @@ One entry per roadmap step (SPEC.md, Section 18), newest first. Dates are the da
 - memo_v6: the rate sentence says what its ended trials count, every sponsor class reads "the class rate for <its sponsors>", the change list names code 32 "interventions or phase named in the title" in the memo and the API, and a change without an earlier version says there is nothing to compare it with (ADR 0085, amended 2026-11-21).
 - The memos are public since 2026-11-21: the light audit of the memo_v6 memos confirmed 0 high and 0 medium findings; the dashboard check covers the memo section, and the README shows it.
 
-## Step 18: Documentation and polish (approved 2026-11-17, in progress)
+## Step 18: Documentation and polish (approved 2026-11-17, verified 2026-11-17)
 
 - README brought up to date with the live system, Step 17's monitoring and the current limitations; this changelog.
 - The dashboard's public link in the README (https://trialpulse-demo.streamlit.app).
